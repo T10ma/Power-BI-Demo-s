@@ -1,0 +1,9 @@
+expression 'Data Folder' =
+		let
+		    Source = "C:\Users\User\OneDrive\Документы\GitHub\Power BI Demo's\Reports\contractors\Data\Contractors_sample.xlsx" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type text]
+		in
+		    Source
+	lineageTag: d9902804-cf7a-4ec2-bf06-f2cba3a2ec4f
+
+	annotation PBI_ResultType = Text
+

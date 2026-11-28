@@ -1,0 +1,30 @@
+relationship e56a3a53-4844-1a6a-41ff-84e46160b71b
+	fromColumn: Fact_Stock_CAR.Дата
+	toColumn: Calendar.Date
+
+relationship 82003e5a-aad5-2d8f-d021-be8c4a72505b
+	fromColumn: 'Final Demand'.'Basic start date'
+	toColumn: Calendar.Date
+
+relationship 669a5b82-74b8-375d-1f8d-b0fea69d5d64
+	fromColumn: Perfect_Stock_CAR.Date
+	toColumn: Calendar.Date
+
+relationship f45be852-00b9-d41a-4866-8d0bd6c1bdb4
+	fromColumn: 'Final Demand'.Key
+	toColumn: Voc_Car.Key
+
+relationship fea3667e-5c63-b220-ba62-2ca3749bab70
+	fromColumn: Fact_Stock_CAR.Key
+	toColumn: Voc_Car.Key
+
+relationship c71783b6-9d88-0529-82ff-2b96de18be26
+	fromColumn: Perfect_Stock_CAR.Key
+	toColumn: Voc_Car.Key
+
+relationship 714836f6-9e8a-6ac7-70be-fed433fe618e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Min&Max.Key
+	toColumn: Voc_Car.Key
+

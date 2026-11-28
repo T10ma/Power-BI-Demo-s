@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: uk-UA
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Fact Main","Additional_Service","Table_Measure","Volumes","Line_Vocabulary","Shift_Vocabulary","Last Refresh Date","Data Folder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_4081a640-fea3-4d11-a63e-17c138a8e529
+ref table 'Fact Main'
+ref table Table_Measure
+ref table Volumes
+ref table Calendar
+ref table LocalDateTable_0d005e7f-a0ef-4857-9262-facfdd623b7d
+ref table Line_Vocabulary
+ref table Shift_Vocabulary
+ref table 'Last Refresh Date'
+ref table LocalDateTable_db5d3217-ad64-4554-999c-8e856537c60f
+ref table Additional_Service
+
+ref cultureInfo en-US
+

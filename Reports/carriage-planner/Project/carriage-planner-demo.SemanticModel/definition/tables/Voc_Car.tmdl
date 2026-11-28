@@ -1,0 +1,53 @@
+table Voc_Car
+	lineageTag: 503001ec-d14e-4d56-914e-730b78257dc8
+
+	column Key
+		dataType: string
+		lineageTag: 6deba97e-efb5-4d78-ba93-2e1a621137f2
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Формат
+		dataType: int64
+		formatString: 0
+		lineageTag: f3134f99-979d-42b7-8b0b-5073cd7df85e
+		summarizeBy: sum
+		sourceColumn: Формат
+
+		annotation SummarizationSetBy = Automatic
+
+	column Нові/бв
+		dataType: string
+		lineageTag: 1a92a558-0555-4a89-9dea-6e3f2b7d070f
+		summarizeBy: none
+		sourceColumn: Нові/бв
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Коеф Пл'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f882fe2-4ec5-49fe-a417-41486914ad51
+		summarizeBy: sum
+		sourceColumn: Коеф Пл
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Voc_Car = m
+		mode: import
+		queryGroup: 'Data sources'
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Voc_Car", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Формат", Int64.Type}, {"Нові/бв", type text}, {"Коеф Пл", Int64.Type}, {"Key", type text}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

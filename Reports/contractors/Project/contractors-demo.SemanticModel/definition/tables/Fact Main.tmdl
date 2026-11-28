@@ -1,0 +1,115 @@
+table 'Fact Main'
+	lineageTag: 531034a5-c5d0-4a2a-bed9-25f4a6ab4eb0
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0be6af1d-58d8-427e-84af-c19a623a00db
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Дільниця
+		dataType: int64
+		formatString: 0
+		lineageTag: a19016a6-f590-421d-80b0-01cbf8b90c51
+		summarizeBy: sum
+		sourceColumn: Дільниця
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Лінійна структура'
+		dataType: string
+		lineageTag: ad16c4eb-c6b8-4e5f-819e-75c98bb4b0ff
+		summarizeBy: none
+		sourceColumn: Лінійна структура
+
+		annotation SummarizationSetBy = Automatic
+
+	column Лінія
+		dataType: string
+		lineageTag: fe027761-fafc-4a4f-ae10-35126bfa10a0
+		summarizeBy: none
+		sourceColumn: Лінія
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Вид послуг'
+		dataType: string
+		lineageTag: 487dce86-598b-47f7-a568-f4d83b324a07
+		summarizeBy: none
+		sourceColumn: Вид послуг
+
+		annotation SummarizationSetBy = Automatic
+
+	column ПІБ
+		dataType: string
+		lineageTag: 4f047958-7ed0-47f7-a6fa-769f3d850f5a
+		summarizeBy: none
+		sourceColumn: ПІБ
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shift
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ec33ed0-10a9-4f06-ad84-658cd464236a
+		summarizeBy: none
+		sourceColumn: Shift
+
+		annotation SummarizationSetBy = Automatic
+
+	column Бюджет
+		dataType: string
+		lineageTag: 36312c13-6ae7-4c0b-8e52-970fdf12026a
+		summarizeBy: none
+		sourceColumn: Бюджет
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year&Month
+		dataType: double
+		lineageTag: ce1d486e-f501-4a62-a242-95f24eb440cc
+		summarizeBy: sum
+		sourceColumn: Year&Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Department
+		dataType: string
+		lineageTag: db45f87c-68d1-4e69-8f37-79680d316d4d
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO ціна'
+		dataType: double
+		lineageTag: 6a00d48a-c4cb-46a7-8910-5d2b8566a12a
+		summarizeBy: sum
+		sourceColumn: PO ціна
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Fact Main' = m
+		mode: import
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Fact Main", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Date", type date}, {"Дільниця", Int64.Type}, {"Лінійна структура", type text}, {"Лінія", type text}, {"Вид послуг", type text}, {"ПІБ", type text}, {"Shift", Int64.Type}, {"Бюджет", type text}, {"Year&Month", type number}, {"PO ціна", type number}, {"Department", type text}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

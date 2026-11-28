@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "e311d72c18c729856290",
+  "position": {
+    "x": 872,
+    "y": 224,
+    "z": 13500,
+    "height": 376,
+    "width": 376,
+    "tabOrder": 14000
+  },
+  "visualGroup": {
+    "displayName": "Pie Chart",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,35 @@
+relationship 0ea6c981-b92a-4896-b613-3623903b7b98
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_0d005e7f-a0ef-4857-9262-facfdd623b7d.Date
+
+relationship ba72de57-a374-43e5-a193-89b45b73fd20
+	fromColumn: 'Fact Main'.Date
+	toColumn: Calendar.Date
+
+relationship c726f0ed-a37a-49a3-a07f-ad2bfdfae718
+	fromColumn: Volumes.'Basic start date'
+	toColumn: Calendar.Date
+
+relationship ba510462-ce3c-c520-6c1c-0e6fbd9ea048
+	fromColumn: Volumes.'Production Version'
+	toColumn: Line_Vocabulary.Line
+
+relationship 9e0ec4ae-8630-5df1-6107-daec292c6d6b
+	fromColumn: 'Fact Main'.Лінія
+	toColumn: Line_Vocabulary.'Line alt'
+
+relationship beb12afe-3c60-2dcb-45a3-c8d52da63473
+	fromColumn: 'Fact Main'.Shift
+	toColumn: Shift_Vocabulary.Shift
+
+relationship 5fe485cb-5e18-4da0-a696-f41d12f12198
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Last Refresh Date'.Custom
+	toColumn: LocalDateTable_db5d3217-ad64-4554-999c-8e856537c60f.Date
+
+relationship 7af2c60b-bcae-46f9-5aa8-9a3394943c6a
+	toCardinality: many
+	fromColumn: Additional_Service.Year&Month
+	toColumn: Calendar.Year&Month
+

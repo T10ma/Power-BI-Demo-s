@@ -1,0 +1,77 @@
+table Calendar
+	lineageTag: e8c15db4-e5dd-4caf-92e0-60a2e77acf83
+
+	column Date
+		formatString: General Date
+		lineageTag: dc6bfb5d-6b36-4aa6-8b33-e913f36cd9bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 19d1ecaa-7792-40f3-9583-51737e5805de
+			defaultHierarchy: LocalDateTable_e6f3d644-0066-47d4-8e4a-fa32613c09dd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Short = FORMAT('Calendar'[Date], "mmm")
+		lineageTag: d47111ab-9f06-4da7-a3d8-8bfe807a1633
+		summarizeBy: none
+		sortByColumn: Month_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = FORMAT('Calendar'[Date], "q")
+		lineageTag: 59588ca6-2e4f-4fba-986f-757e38148de5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Num = MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: 6c674f73-0535-420d-b97e-954303e06484
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('Calendar'[Date])
+		formatString: 0
+		lineageTag: 261548ef-c0bc-4822-9d7c-1cb28b11453d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYearDate = DATE(YEAR('Calendar'[Date]), MONTH('Calendar'[Date]), 1)
+		formatString: Short Date
+		lineageTag: d9c96d9c-22c6-443c-b0af-ae0d3e1585a3
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: e18f295d-9c7b-4d58-bee3-05fef30a1720
+			defaultHierarchy: LocalDateTable_561236ac-b2bc-495a-8de6-daddfb7be171.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Year Hierarchy'
+		lineageTag: ba95f426-8fff-4040-8813-10b59c4b62b9
+
+		level Year
+			lineageTag: c76c10e0-c329-4f1d-b924-97c3787da2d7
+			column: Year
+
+		level Quarter
+			lineageTag: fc745d12-0bd9-4f6c-9257-aee0c08bc9dd
+			column: Quarter
+
+		level Month_Short
+			lineageTag: 505a0295-c282-46bc-b89d-3a14a2ad96ab
+			column: Month_Short
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDARAUTO()
+
+	annotation PBI_Id = e1cc2afd3e52478a8f1d63c11d8bff37
+

@@ -1,0 +1,24 @@
+table Shift_Vocabulary
+	lineageTag: 8aeb1570-edae-4e96-b50b-b60cb650eb65
+
+	column Shift
+		dataType: string
+		lineageTag: 5e824149-601e-4a88-9483-966668da9a62
+		summarizeBy: none
+		sourceColumn: Shift
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Shift_Vocabulary = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCs7ITCtRMFSK1YGxjZDYxkqxsQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Shift = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Shift", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

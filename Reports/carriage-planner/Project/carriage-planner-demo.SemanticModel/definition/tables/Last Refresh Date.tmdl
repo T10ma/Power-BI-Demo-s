@@ -1,0 +1,54 @@
+table 'Last Refresh Date'
+	lineageTag: be5868b9-09f7-4649-a726-6e942593b3a3
+
+	column Column1
+		dataType: string
+		lineageTag: f26c5e10-8664-48a4-adee-d2c1032f221e
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custom
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cc6ebbc4-5e58-479d-bd22-29ea69a71301
+		summarizeBy: none
+		sourceColumn: Custom
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastTimeRefreshWorkspace =
+			
+			[Custom] + TIME(2, 0, 0)
+		formatString: General Date
+		lineageTag: 58a4ed61-8fb8-4b17-bf65-34fc0b15c835
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastTimeRefreshDate = DATE(YEAR('Last Refresh Date'[LastTimeRefreshWorkspace]),MONTH('Last Refresh Date'[LastTimeRefreshWorkspace]), DAY('Last Refresh Date'[LastTimeRefreshWorkspace]))
+		formatString: Short Date
+		lineageTag: 09f48c0b-8985-4bd0-a14c-c42fc1a76581
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last Refresh Date' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WSkksSVSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Changed Type", "Index", 0, 1, Int64.Type),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Index",{"Index"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Columns", "Custom", each DateTimeZone.UtcNow()+#duration(0, 2, 0, 0)),
+				    #"Extracted Text Before Delimiter" = Table.TransformColumns(#"Added Custom", {{"Custom", each Text.BeforeDelimiter(Text.From(_, "uk-UA"), "+"), type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Extracted Text Before Delimiter",{{"Custom", type datetime}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

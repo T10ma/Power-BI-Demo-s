@@ -1,0 +1,257 @@
+table _Measures_PL
+	lineageTag: 8e07a472-e2d2-45e8-909f-12766a487449
+
+	measure Filled_PL = ```
+			ROUNDUP(
+			    SUMX (
+			        'Final Demand',
+			        'Final Demand'[Filled_SFR] /
+			            LOOKUPVALUE ( Voc_Car[Коеф Пл], Voc_Car[Key], 'Final Demand'[Key] )
+			    )
+			    +
+			    SUMX (
+			        'Final Demand',
+			        'Final Demand'[Filled_SMR] /
+			            LOOKUPVALUE ( Voc_Car[Коеф Пл], Voc_Car[Key], 'Final Demand'[Key] )
+			    ),
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: b9b5bc55-a689-4dce-a173-c25375a1a192
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Released_PL = ```
+			ROUNDUP(
+			    SUMX (
+			        'Final Demand',
+			        'Final Demand'[Released_FG] /
+			            LOOKUPVALUE ( Voc_Car[Коеф Пл], Voc_Car[Key], 'Final Demand'[Key] )
+			    )
+			    +
+			    SUMX (
+			        'Final Demand',
+			        'Final Demand'[Released_SMR] /
+			            LOOKUPVALUE ( Voc_Car[Коеф Пл], Voc_Car[Key], 'Final Demand'[Key] )
+			    ),
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 19fcfaa4-da2f-49b7-a807-f589ad17cc3f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Assemble_PL =
+			ROUNDUP(
+			    SUMX (
+			        'Final Demand',
+			        'Final Demand'[Assemble] /
+			            LOOKUPVALUE ( Voc_Car[Коеф Пл], Voc_Car[Key], 'Final Demand'[Key] )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 14ad084c-11a9-4185-b53d-fe7ba253e15d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Disassemble_PL =
+			ROUNDUP(
+			    SUMX (
+			        'Final Demand',
+			        'Final Demand'[Dissasemble] /
+			            LOOKUPVALUE ( Voc_Car[Коеф Пл], Voc_Car[Key], 'Final Demand'[Key] )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 0bd792bf-db77-479d-adcf-5130434a0dc9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Demand_PL = [Assemble_PL] - [Disassemble_PL]
+		formatString: 0
+		lineageTag: 7d56a2c1-41e7-4d2f-97f3-7cadadaca512
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Fact_Stock_PL =
+			ROUNDUP(
+			    SUM(Fact_Stock_CAR[К-сть Плт]),
+			    0
+			)
+		formatString: 0
+		lineageTag: 9de8b258-69c7-4d5d-b826-c58b89eb4149
+
+	measure Perfect_Stock_Show_PL = ```
+			
+			CALCULATE(
+			    ROUNDUP(
+			        SUM('Perfect_Stock_CAR'[Perfect Stock]),
+			        0
+			    ),
+			    FILTER(
+			        'Perfect_Stock_CAR',
+			        'Perfect_Stock_CAR'[Date] = MAX('Perfect_Stock_CAR'[Date])
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 4d5a8bda-6507-45be-840a-1430728e0a6a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Gap_In_Stock_PL = [Perfect_Stock_Show_PL] - [Fact_Stock_Show_PL]
+		formatString: 0
+		lineageTag: 552199bb-7212-45ce-9a1c-aebc061f2904
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Forecast_PL = ```
+			ROUNDUP(
+			    IF (
+			        ISBLANK ( [Fact_Stock_PL] ),
+			        SUMX(
+			            VALUES('Voc_Car'[Key]),
+			            [Demand_PL]
+			        ),
+			        SUMX(
+			            VALUES('Voc_Car'[Key]),
+			            [Gap_In_Stock_PL] + [Demand_PL]
+			        )
+			    ),
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 5ffc8e65-5314-4e1d-82a2-b953c45da433
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Work Scope_PL' =
+			ROUNDUP(
+			    IF (
+			        ISBLANK ( [Fact_Stock_PL] ),
+			        SUMX(
+			            VALUES('Voc_Car'[Key]),
+			            ABS(
+			                [Demand_PL]
+			            )
+			        ),
+			        SUMX(
+			            VALUES('Voc_Car'[Key]),
+			            ABS(
+			                [Gap_In_Stock_PL] + [Demand_PL]
+			            )
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: c14c5e67-63e8-4338-a1d8-c9c7052c8e1c
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Gap_In_Stock_ABS_As_PL = ```
+			ROUNDUP(
+			    IF( 
+			        [Perfect_Stock_PL] - [Fact_Stock_PL] > 0,
+			        ABS([Perfect_Stock_PL] - [Fact_Stock_PL]),
+			        BLANK()
+			    ),
+			    0
+			)
+			```
+		formatString: 0
+		lineageTag: e4903059-fe07-41bd-8a5d-d76b9418f59e
+
+	measure Gap_In_Stock_ABS_Disas_PL = ```
+			ROUNDUP(
+			    IF( 
+			        [Perfect_Stock_PL] - [Fact_Stock_PL] < 0,
+			        ABS([Perfect_Stock_PL] - [Fact_Stock_PL]),
+			        BLANK()
+			    ),
+			    0
+			)
+			```
+		formatString: 0
+		lineageTag: cd38554a-c108-4d2d-8475-4d2961c5eac2
+
+	measure Perfect_Stock_PL =
+			ROUNDUP(
+			    SUM('Perfect_Stock_CAR'[Perfect Stock]),
+			    0
+			)
+		formatString: 0
+		lineageTag: f8840780-cc33-4385-8844-7fea76abbccd
+
+	measure Fact_Stock_Show_PL = ```
+			
+			CALCULATE(
+			    ROUNDUP(
+			        SUM('Fact_Stock_CAR'[К-сть Плт]),
+			        0
+			    ),
+			    FILTER(
+			        'Fact_Stock_CAR',
+			        'Fact_Stock_CAR'[Дата] = MAX('Fact_Stock_CAR'[Дата])
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: c0e28e9a-2935-4e54-9230-4925f3309ab0
+
+	measure Dynamic_Work_Scope_PL = ```
+			
+			    SWITCH(
+			        TRUE(),
+			        
+			        -- Якщо в скоупі нижній рівень
+			        ISINSCOPE('Voc_Car'[Формат]),
+			        [Forecast_PL],
+			
+			        -- Якщо в скоупі верхній рівень
+			        ISINSCOPE('Voc_Car'[Нові/бв]),
+			        [Work Scope_PL],
+			
+			        -- Дефолтне значення, якщо нічого не підпадає
+			        [Work Scope_PL]
+			    )
+			```
+		formatString: 0
+		lineageTag: bed00133-ff77-4ee8-b5f4-c7b30963b7af
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Condition_Formating = ```
+			
+			    SWITCH(
+			        TRUE(),
+			        [Fact_Stock_Show_PL] < SUM('Min&Max'[Min]), 2,
+			        [Fact_Stock_Show_PL] > SUM('Min&Max'[Max]), 3,
+			        1
+			    )
+			```
+		formatString: 0
+		lineageTag: 635efb18-3748-42b8-8215-e68f4110b23b
+
+	partition _Measures_PL = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

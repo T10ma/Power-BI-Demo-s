@@ -1,0 +1,65 @@
+table Calendar
+	lineageTag: 9ae4ddf3-201d-4de2-b153-cad79136fe26
+
+	column Date
+		formatString: Short Date
+		lineageTag: 6c876128-4941-4b33-a38e-8471d81ee55d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('Calendar'[Date])
+		formatString: 0
+		lineageTag: 82e819ce-1fc4-4cc1-a42b-e8a224441949
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month №' = MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: 93c498c8-ee67-4515-8390-ba9e86d6ef06
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = DAY('Calendar'[Date])
+		formatString: 0
+		lineageTag: fb0ecb6b-2b81-4296-8f80-f402724f35b2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week = WEEKNUM('Calendar'[Date],2)
+		formatString: 0
+		lineageTag: 28ccf37c-1c90-410f-99ba-9e68d84ec45e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Year Hierarchy'
+		lineageTag: ca3dad90-b66c-4cd0-a35e-e8fede326da8
+
+		level Year
+			lineageTag: 753c6b91-c399-43bd-9fa0-2f1216b7b66d
+			column: Year
+
+		level 'Month №'
+			lineageTag: aaf595a2-2cc4-4826-a157-59ca95ca927b
+			column: 'Month №'
+
+		level Week
+			lineageTag: 1288b5ef-5290-4c20-9ba4-37e4c08be1f3
+			column: Week
+
+		level Date
+			lineageTag: 95fc28c8-8cf1-4a8b-9443-89a81c32a7f3
+			column: Date
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDAR(DATE(2025,06,01), LASTDATE('Final Demand'[Basic start date]) + 7)
+
+	annotation PBI_Id = 5fd07f2b7873460cb1a62c2ec0bd01a8
+

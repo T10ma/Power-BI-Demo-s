@@ -1,0 +1,46 @@
+{
+  "name": "Test Theme BI",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24
+    }
+  },
+  "dataColors": [
+    "#094780",
+    "#F65164",
+    "#22C0FF",
+    "#DC7653",
+    "#252423",
+    "#717A90",
+    "#EEF1F7",
+    "#FFFFFF"
+  ],
+  "visualStyles": {
+    "page": {
+      "*": {
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EEF1F7"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#EEF1F7"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

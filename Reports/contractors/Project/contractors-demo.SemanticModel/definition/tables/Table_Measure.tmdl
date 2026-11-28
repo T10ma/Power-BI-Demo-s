@@ -1,0 +1,80 @@
+table Table_Measure
+	lineageTag: 8bc9825f-d5e1-4a5b-bd3c-9ed8c55716be
+
+	measure Total_Services = COALESCE(COUNTROWS('Fact Main'),0)
+		formatString: 0
+		lineageTag: 7355b1fc-0ccf-412a-8241-e14689e7e049
+
+	measure Total_cost = ```
+			COALESCE(SUM('Fact Main'[PO ціна]), 0)
+			
+			```
+		formatString: #,0\ "₴";-#,0\ "₴";#,0\ "₴"
+		lineageTag: a2e1dedf-0edf-4a2c-b6ae-1a25541ece06
+
+		annotation PBI_FormatHint = {"currencyCulture":"uk-UA"}
+
+	measure Production = ```
+			CALCULATE(
+			    SUM('Volumes'[Confirmed quantity (GMEIN)]),
+			    FILTER(
+			        'Volumes',
+			        'Volumes'[Basic start date] < TODAY() 
+			    )
+			)
+			```
+		formatString: #,0
+		lineageTag: 645c068c-2f71-47fa-8716-05abc00cd2a6
+
+	measure People_Count = DISTINCTCOUNT('Fact Main'[ПІБ])
+		formatString: 0
+		lineageTag: 9a0a6c97-19b5-43f7-87da-049a098578bb
+
+	measure Work_Lines_Qty = ```
+			
+			    DISTINCTCOUNT('Volumes'[Production Version])
+			```
+		formatString: 0
+		lineageTag: b330d188-cbc6-49ca-918e-5b6581d86586
+
+	measure Production2 = ```
+			CALCULATE(
+			    SUM('Volumes'[Confirmed quantity 2]),
+			    FILTER(
+			        'Volumes',
+			        'Volumes'[Basic start date] < TODAY() 
+			    )
+			)
+			```
+		formatString: #,0
+		lineageTag: 57f86d9e-cc98-4916-b7f1-1eabfa8d6bdc
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Total_cost_Additional = ```
+			COALESCE(SUM('Additional_Service'[PO Сума до сплати]), 0)
+			
+			```
+		formatString: #,0\ "₴";-#,0\ "₴";#,0\ "₴"
+		lineageTag: 290f3d6b-d828-4f6b-bf2e-072243166283
+
+		annotation PBI_FormatHint = {"currencyCulture":"ru-UA"}
+
+	measure Total_Services_Additional = COALESCE(COUNTROWS('Additional_Service'),0)
+		formatString: 0
+		lineageTag: bcd4d1a1-dba1-4bd2-bf72-84e5ab885466
+
+	partition Table_Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

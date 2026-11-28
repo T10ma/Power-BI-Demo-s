@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "contractors-demo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2f547fa7-0f73-42d5-82f7-022a39322dfa"
+  }
+}

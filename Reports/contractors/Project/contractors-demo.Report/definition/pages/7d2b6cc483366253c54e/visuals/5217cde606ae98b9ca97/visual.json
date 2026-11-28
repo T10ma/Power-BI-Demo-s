@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "5217cde606ae98b9ca97",
+  "position": {
+    "x": 1072,
+    "y": 632,
+    "z": 9000,
+    "height": 48,
+    "width": 152,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Last Refresh",
+    "groupMode": "ScaleMode"
+  }
+}

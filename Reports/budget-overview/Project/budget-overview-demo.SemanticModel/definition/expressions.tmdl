@@ -1,0 +1,5 @@
+expression 'Data Folder' = "C:\Users\User\OneDrive\Документы\GitHub\Power BI Demo's\Reports\budget-overview\Data\Budget_2026_sample.xlsx" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+	lineageTag: 8e04cf8c-270a-4405-bdba-2e9f53e831ca
+
+	annotation PBI_ResultType = Text
+

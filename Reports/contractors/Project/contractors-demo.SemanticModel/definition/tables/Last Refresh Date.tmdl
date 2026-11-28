@@ -1,0 +1,43 @@
+table 'Last Refresh Date'
+	lineageTag: 94cf6bd2-120b-4ecb-8d12-5c2db6d4c977
+
+	column Column1
+		dataType: string
+		lineageTag: 988e4945-31b0-454f-b21b-0f1c242f3d30
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custom
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fc8d6405-671e-4554-85dd-33e8e0b64f75
+		summarizeBy: none
+		sourceColumn: Custom
+
+		variation Variation
+			isDefault
+			relationship: 5fe485cb-5e18-4da0-a696-f41d12f12198
+			defaultHierarchy: LocalDateTable_db5d3217-ad64-4554-999c-8e856537c60f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last Refresh Date' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WSkksSVSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Changed Type", "Index", 0, 1, Int64.Type),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Index",{"Index"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Columns", "Custom", each DateTimeZone.UtcNow()+#duration(0, 2, 0, 0)),
+				    #"Extracted Text Before Delimiter" = Table.TransformColumns(#"Added Custom", {{"Custom", each Text.BeforeDelimiter(Text.From(_, "uk-UA"), "+"), type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Extracted Text Before Delimiter",{{"Custom", type datetime}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,80 @@
+table Perfect_Stock_CAR
+	lineageTag: 44d3d086-67c5-4e71-8357-67fb92e431c2
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c1111e62-409a-4765-a868-7bf572cd0a9c
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Key
+		dataType: string
+		lineageTag: bed1ee26-c118-4d16-81d3-af77ee6c0acf
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Коеф
+		dataType: int64
+		formatString: 0
+		lineageTag: bfe1ef7c-55e1-484d-bf19-c4e9d93783eb
+		summarizeBy: sum
+		sourceColumn: Коеф
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Q-ty CAR' = 'Perfect_Stock_CAR'[Perfect Stock] * 'Perfect_Stock_CAR'[Коеф]
+		formatString: 0
+		lineageTag: 0be6f0ae-fe7f-47ab-bbe3-5185bd9b7774
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Формат
+		dataType: int64
+		formatString: 0
+		lineageTag: a1486d0c-5e90-4fad-b51f-6d8bccc2d9bb
+		summarizeBy: sum
+		sourceColumn: Формат
+
+		annotation SummarizationSetBy = Automatic
+
+	column Нові/бв
+		dataType: string
+		lineageTag: d2c5fb5a-85ab-416c-a144-df8048c1832b
+		summarizeBy: none
+		sourceColumn: Нові/бв
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Perfect Stock'
+		dataType: int64
+		formatString: 0
+		lineageTag: 067f0507-5b9d-45c8-a0c6-51196165f4db
+		summarizeBy: sum
+		sourceColumn: Perfect Stock
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Perfect_Stock_CAR = m
+		mode: import
+		queryGroup: 'Data sources'
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Perfect_Stock_Car", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Date", type date}, {"Key", type text}, {"Формат", Int64.Type}, {"Нові/бв", type text}, {"Perfect Stock", Int64.Type}, {"Коеф", Int64.Type}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

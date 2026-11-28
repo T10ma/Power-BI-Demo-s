@@ -1,0 +1,54 @@
+table Additional_Service
+	lineageTag: 312bb044-01ad-447f-ac70-e5ebef97442e
+
+	column 'Види послуг'
+		dataType: string
+		lineageTag: de9f58b4-aa20-44fd-b48e-a1e9621f0aa0
+		summarizeBy: none
+		sourceColumn: Види послуг
+
+		annotation SummarizationSetBy = Automatic
+
+	column Дільниця
+		dataType: int64
+		formatString: 0
+		lineageTag: c6c445a4-025c-4aae-aacb-fd664b152993
+		summarizeBy: sum
+		sourceColumn: Дільниця
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year&Month
+		dataType: double
+		lineageTag: f8d58622-e2c2-4ebb-9c9b-eaeffe35e193
+		summarizeBy: none
+		sourceColumn: Year&Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PO Сума до сплати'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8309518e-7412-497b-8b74-23575076b0cd
+		summarizeBy: sum
+		sourceColumn: PO Сума до сплати
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Additional_Service = m
+		mode: import
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Additional_Service", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Види послуг", type text}, {"PO Сума до сплати", Int64.Type}, {"Дільниця", Int64.Type}, {"Year&Month", type number}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

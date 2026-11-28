@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "7d22eee2b0d33a8e60a8",
+  "position": {
+    "x": 13.78530322316189,
+    "y": 554.59296254746278,
+    "z": 500,
+    "height": 137.32281239212989,
+    "width": 281.53814290645494,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "Msg Missed Data",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

@@ -1,0 +1,137 @@
+table 'Final Demand'
+	lineageTag: d6ab5d49-e4f0-4065-991b-bb94fee3136b
+
+	column 'Basic start date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9cbfb862-565d-4a66-8907-3dca32500f0b
+		summarizeBy: none
+		sourceColumn: Basic start date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Key
+		dataType: string
+		lineageTag: 68a7ab61-5c8d-4980-99b0-414eb0c91721
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Released_SMR
+		dataType: double
+		lineageTag: 60a56e93-2cf7-40d2-9b46-af244369a1bc
+		summarizeBy: sum
+		sourceColumn: Released_SMR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Released_FG
+		dataType: double
+		lineageTag: 87cb16fe-b88e-42a8-81f7-2f306584f189
+		summarizeBy: sum
+		sourceColumn: Released_FG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Filled_SMR
+		dataType: double
+		lineageTag: 2c8a051b-3de1-4da6-b911-4d65883dd223
+		summarizeBy: sum
+		sourceColumn: Filled_SMR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Filled_SFR
+		dataType: double
+		lineageTag: 097c0b6b-2de1-40bf-a923-68cacd338df1
+		summarizeBy: sum
+		sourceColumn: Filled_SFR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Work Scope'
+		dataType: int64
+		formatString: 0
+		lineageTag: a123d4d9-e970-4fd2-a22f-81b48a04d8b6
+		summarizeBy: sum
+		sourceColumn: Work Scope
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Assemble
+		dataType: int64
+		formatString: 0
+		lineageTag: 65d22f31-9323-4579-a32f-1d834318c1c7
+		summarizeBy: sum
+		sourceColumn: Assemble
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Dissasemble
+		dataType: int64
+		formatString: 0
+		lineageTag: 75e7d37e-5bcc-445f-b359-3e3b8fdf8219
+		summarizeBy: sum
+		sourceColumn: Dissasemble
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column As/Disas = if(ISBLANK('Final Demand'[Assemble]), "Disassemble", "Assemble")
+		lineageTag: a309c676-833b-4cdc-9dce-584cd25b199c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coef_PL
+		dataType: int64
+		formatString: 0
+		lineageTag: 98242229-4691-4e36-85a1-c6ce7633e89f
+		summarizeBy: sum
+		sourceColumn: Coef_PL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Збир/Розбир =
+			IF(
+			    'Final Demand'[As/Disas] = "Assemble",
+			    "Збирання",
+			    "Розбирання"
+			)
+		lineageTag: 8dc2d2c3-9cda-41a9-bacc-db03d8e4237d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Final Demand' = m
+		mode: import
+		queryGroup: 'Joined Data'
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Final Demand", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Basic start date", type date}, {"Key", type text}, {"Released_SMR", type number}, {"Released_FG", type number}, {"Filled_SMR", type number}, {"Filled_SFR", type number}, {"Assemble", Int64.Type}, {"Dissasemble", Int64.Type}, {"Work Scope", Int64.Type}, {"Coef_PL", Int64.Type}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

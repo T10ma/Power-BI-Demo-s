@@ -1,0 +1,141 @@
+table _Measures_CAR
+	lineageTag: d83fea5e-3cc5-42f4-9264-da2e5f1e5dad
+
+	measure Forecast_Car =
+			
+			IF (
+			        ISBLANK ( [Fact_Stock_CAR] ),
+			        SUMX(
+			            VALUES('Voc_Car'[Key]),
+			            [Demand]
+			        ),
+			        SUMX(
+			            VALUES('Voc_Car'[Key]),
+			            [Gap_In_Stock] + [Demand]
+			        )
+			    )
+		formatString: 0.00
+		lineageTag: 4bdaaaba-745c-4cce-bee6-3b0579b0be4a
+
+	measure Fact_Stock_CAR = SUM(Fact_Stock_CAR[Q-ty CAR])
+		formatString: 0.0
+		lineageTag: 1316c32b-da70-4090-b33d-92d67f54ed00
+
+	measure Perfect_Stock_CAR = SUM(Perfect_Stock_CAR[Q-ty CAR])
+		formatString: 0.0
+		lineageTag: 9e9409a6-2422-447a-956c-badf30cfedf6
+
+	measure Assemble_Car = SUM('Final Demand'[Assemble])
+		formatString: 0.0
+		lineageTag: a24904dd-dd00-4962-a62a-08aa3b36d949
+
+	measure Disassemble_Car = SUM('Final Demand'[Dissasemble])
+		formatString: 0.0
+		lineageTag: 2a574421-f34a-48fb-bd73-de794ecd69a6
+		dataCategory: Uncategorized
+
+	measure Demand = [Assemble_Car] - [Disassemble_Car]
+		formatString: 0.0
+		lineageTag: 61e4e59c-66cf-4030-880a-bfc433b5397b
+
+	measure Filled = SUM('Final Demand'[Filled_SFR]) + SUM('Final Demand'[Filled_SMR])
+		lineageTag: a11c41ce-e688-492b-9673-462a29665f79
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Released = SUM('Final Demand'[Released_FG]) + SUM('Final Demand'[Released_SMR])
+		lineageTag: fb450edd-5a2b-46ad-8723-d9387f677a1a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Work Scope' =
+			
+			IF (
+			        ISBLANK ( [Fact_Stock_CAR] ),
+			        SUMX(
+			            VALUES('Voc_Car'[Key]),
+			            ABS(
+			                [Demand]
+			            )
+			        ),
+			        SUMX(
+			            VALUES('Voc_Car'[Key]),
+			            ABS(
+			                [Gap_In_Stock] + [Demand]
+			            )
+			        )
+			    )
+		lineageTag: 5b58bfa7-f262-4296-9459-fdf31491581e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Gap_In_Stock = [Perfect_Stock_CAR] - [Fact_Stock_CAR]
+		formatString: 0.0
+		lineageTag: 88d58a17-44ae-494f-b731-129b03fb7178
+
+	measure Gap_In_Stock_ABS_Disas = ```
+			IF( 
+			    [Perfect_Stock_CAR] - [Fact_Stock_CAR] < 0,
+			    ABS([Perfect_Stock_CAR] - [Fact_Stock_CAR]),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: 30ff950c-1ce4-45b2-8632-c8d91430baa1
+
+	measure Gap_In_Stock_ABS_As = ```
+			IF( 
+			    [Perfect_Stock_CAR] - [Fact_Stock_CAR] > 0,
+			    ABS([Perfect_Stock_CAR] - [Fact_Stock_CAR]),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: 9119bc93-2452-4636-8aaa-d5f25548b275
+
+	measure Perfect_Stock_Show_CAR = ```
+			
+			CALCULATE(
+			    ROUNDUP(
+			        SUM('Perfect_Stock_CAR'[Q-ty CAR]),
+			        0
+			    ),
+			    FILTER(
+			        'Perfect_Stock_CAR',
+			        'Perfect_Stock_CAR'[Date] = MAX('Perfect_Stock_CAR'[Date])
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 1ef3a4bb-ace0-4cb7-ba44-d6fed37a6885
+
+	measure Fact_Stock_Show_CAR = ```
+			
+			CALCULATE(
+			    ROUNDUP(
+			        SUM('Fact_Stock_CAR'[Q-ty CAR]),
+			        0
+			    ),
+			    FILTER(
+			        'Fact_Stock_CAR',
+			        'Fact_Stock_CAR'[Дата] = MAX('Fact_Stock_CAR'[Дата])
+			    )
+			)
+			
+			```
+		formatString: 0.0
+		lineageTag: c85b7a5b-368a-48c2-ab3b-216323111c46
+
+	partition _Measures_CAR = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

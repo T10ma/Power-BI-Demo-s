@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "b8a314d49819c5e47015",
+  "position": {
+    "x": 292.67241974456334,
+    "y": 74.758715913013461,
+    "z": 2000,
+    "height": 98.617880566102855,
+    "width": 986.1788056610286,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "KPI Cards",
+    "groupMode": "ScaleMode"
+  }
+}

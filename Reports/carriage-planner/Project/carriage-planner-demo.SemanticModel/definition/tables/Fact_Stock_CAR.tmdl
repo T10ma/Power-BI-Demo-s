@@ -1,0 +1,80 @@
+table Fact_Stock_CAR
+	lineageTag: 6ca010c5-2e9f-476c-9df1-a24d42eb7045
+
+	column Дата
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c873210d-6b44-4374-84ad-683bb3ddf4ef
+		summarizeBy: none
+		sourceColumn: Дата
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Коеф
+		dataType: int64
+		formatString: 0
+		lineageTag: 55632aa8-b87a-4b83-9a23-a663fef81e0a
+		summarizeBy: sum
+		sourceColumn: Коеф
+
+		annotation SummarizationSetBy = Automatic
+
+	column Key
+		dataType: string
+		lineageTag: 4f21440f-e0f8-4e4e-9125-4ed108ed72fe
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Q-ty CAR' = 'Fact_Stock_CAR'[К-сть Плт] * 'Fact_Stock_CAR'[Коеф]
+		formatString: 0
+		lineageTag: 64d93efd-b602-4ede-ba8a-c8a562730c2e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Нові/бв
+		dataType: string
+		lineageTag: 7f7cea44-8f3c-4188-85d8-722e910e01b8
+		summarizeBy: none
+		sourceColumn: Нові/бв
+
+		annotation SummarizationSetBy = Automatic
+
+	column Формат
+		dataType: int64
+		formatString: 0
+		lineageTag: 09217499-d5f1-4a3a-9d2a-cf85511251fc
+		summarizeBy: sum
+		sourceColumn: Формат
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'К-сть Плт'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d95eb7c-f36e-4928-b9f3-700925d95a3a
+		summarizeBy: sum
+		sourceColumn: К-сть Плт
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Stock_CAR = m
+		mode: import
+		queryGroup: 'Data sources'
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Fact_Stock_CAR", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Дата", type date}, {"Нові/бв", type text}, {"Формат", Int64.Type}, {"К-сть Плт", Int64.Type}, {"Коеф", Int64.Type}, {"Key", type text}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

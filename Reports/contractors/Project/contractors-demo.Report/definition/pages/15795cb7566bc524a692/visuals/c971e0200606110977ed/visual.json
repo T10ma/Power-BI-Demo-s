@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c971e0200606110977ed",
+  "position": {
+    "x": 392,
+    "y": 16,
+    "z": 2000,
+    "height": 56,
+    "width": 128,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Service Q-ty Measure",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "434893e8a2d83ac13878"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "contractors-demo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8bcc0d79-de22-4b3d-a1fd-8bdfd6d876ef"
+  }
+}

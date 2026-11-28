@@ -1,0 +1,151 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 1736.0044940231528
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 182.470783,
+            "y": 2913.8656286823384
+          },
+          "nodeIndex": "Fact_Stock_CAR",
+          "nodeLineageTag": "6ca010c5-2e9f-476c-9df1-a24d42eb7045",
+          "size": {
+            "height": 176.96970700000003,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 253.77518217807244,
+            "y": 2188.7452595924024
+          },
+          "nodeIndex": "Perfect_Stock_CAR",
+          "nodeLineageTag": "44d3d086-67c5-4e71-8357-67fb92e431c2",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1709.2493669304722,
+            "y": 2317.9296033183928
+          },
+          "nodeIndex": "Voc_Car",
+          "nodeLineageTag": "503001ec-d14e-4d56-914e-730b78257dc8",
+          "size": {
+            "height": 157.31468300000006,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1708.6436019999999,
+            "y": 2536.5231356823388
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "9ae4ddf3-201d-4de2-b153-cad79136fe26",
+          "size": {
+            "height": 178.7412680000001,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 565.07655436435,
+            "y": 2916.3392837631213
+          },
+          "nodeIndex": "Final Demand",
+          "nodeLineageTag": "d6ab5d49-e4f0-4065-991b-bb94fee3136b",
+          "size": {
+            "height": 170.81112816976793,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 2004.0648900000003,
+            "y": 2565.8378186823384
+          },
+          "nodeIndex": "_Measures_CAR",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2005.3835845917006,
+            "y": 2710.5115063815174
+          },
+          "nodeIndex": "_Measures_PL",
+          "nodeLineageTag": "8e07a472-e2d2-45e8-909f-12766a487449",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2003.5794682583669,
+            "y": 2400.7054440869247
+          },
+          "nodeIndex": "Missing Data",
+          "nodeLineageTag": "51754601-7662-49d0-a7d9-ba108dc4bf0c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2011.9128015917004,
+            "y": 2861.7742640564929
+          },
+          "nodeIndex": "Last Refresh Date",
+          "nodeLineageTag": "be5868b9-09f7-4649-a726-6e942593b3a3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2001.7753010624035,
+            "y": 2179.5850783673422
+          },
+          "nodeIndex": "Min&Max",
+          "nodeLineageTag": "50a0933c-1000-479e-a632-f66e0773601e",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 37.97225263394045,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

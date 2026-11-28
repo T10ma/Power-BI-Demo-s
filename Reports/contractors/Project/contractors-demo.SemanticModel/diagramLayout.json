@@ -1,0 +1,125 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 500.78374320631258,
+        "y": 3914.9744118603376
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1698.757324081691,
+            "y": 4804.6297005609194
+          },
+          "nodeIndex": "Table_Measure",
+          "nodeLineageTag": "8bc9825f-d5e1-4a5b-bd3c-9ed8c55716be",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 700.47293500000012,
+            "y": 4620.60962625
+          },
+          "nodeIndex": "Volumes",
+          "nodeLineageTag": "e131b55a-e267-44e9-9649-775866716242",
+          "size": {
+            "height": 177.76229099999995,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1702.2908767367612,
+            "y": 4133.2720099322587
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "d2395db6-78e9-4129-ab0d-110464c107ef",
+          "size": {
+            "height": 182.2843899999998,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1325.2311881839134,
+            "y": 4618.48190067323
+          },
+          "nodeIndex": "Fact Main",
+          "size": {
+            "height": 180,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1700.9554710000002,
+            "y": 4374.47608973511
+          },
+          "nodeIndex": "Line_Vocabulary",
+          "nodeLineageTag": "ddf5dc44-7a61-40f6-9b1d-1868a267f217",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1695.7646817897178,
+            "y": 4610.462109339478
+          },
+          "nodeIndex": "Shift_Vocabulary",
+          "nodeLineageTag": "8aeb1570-edae-4e96-b50b-b60cb650eb65",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1699.3480435063896,
+            "y": 4999.2148521903537
+          },
+          "nodeIndex": "Last Refresh Date",
+          "nodeLineageTag": "94cf6bd2-120b-4ecb-8d12-5c2db6d4c977",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1010.9310889079943,
+            "y": 4621.416333714089
+          },
+          "nodeIndex": "Additional_Service",
+          "nodeLineageTag": "312bb044-01ad-447f-ac70-e5ebef97442e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 7
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 59.586597597188714,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

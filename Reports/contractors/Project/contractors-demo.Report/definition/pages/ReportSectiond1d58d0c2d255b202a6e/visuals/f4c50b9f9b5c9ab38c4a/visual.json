@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "f4c50b9f9b5c9ab38c4a",
+  "position": {
+    "x": 431.46478873239437,
+    "y": 15.000000000000002,
+    "z": 1000,
+    "height": 52.5,
+    "width": 130.25352112676057,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "External Q-ty Measure",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "48ec8ff3a6c5c2547a1c"
+}

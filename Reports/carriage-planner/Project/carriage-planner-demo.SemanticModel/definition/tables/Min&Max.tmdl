@@ -1,0 +1,45 @@
+table Min&Max
+	lineageTag: 50a0933c-1000-479e-a632-f66e0773601e
+
+	column Key
+		dataType: string
+		lineageTag: 61d17596-5297-4c03-b9b2-a443e4ca0c76
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Min
+		dataType: int64
+		formatString: 0
+		lineageTag: 6248b5ff-1d7e-4630-a369-622c0df0fbe5
+		summarizeBy: sum
+		sourceColumn: Min
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max
+		dataType: int64
+		formatString: 0
+		lineageTag: 9944d97d-2b0a-4307-a920-582c137ba46b
+		summarizeBy: sum
+		sourceColumn: Max
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Min&Max = m
+		mode: import
+		queryGroup: 'Data sources'
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Min&Max", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Key", type text}, {"Min", Int64.Type}, {"Max", Int64.Type}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

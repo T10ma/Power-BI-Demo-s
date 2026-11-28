@@ -1,0 +1,50 @@
+table Line_Vocabulary
+	lineageTag: ddf5dc44-7a61-40f6-9b1d-1868a267f217
+
+	column Department
+		dataType: string
+		lineageTag: f42cbd92-2da1-4ff2-bae4-fb114feebf5b
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Structure
+		dataType: string
+		lineageTag: 6f37b93c-b40e-4e3f-9159-e75126455d1e
+		summarizeBy: none
+		sourceColumn: Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		lineageTag: 858cf162-1bbb-420b-abae-c7fbca67cf5a
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line alt'
+		dataType: string
+		lineageTag: 1ed5b0c1-7cbf-4e79-945f-148e4dbca6bf
+		summarizeBy: none
+		sourceColumn: Line alt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Line_Vocabulary = m
+		mode: import
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Line_Vocabulary", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Department", type text}, {"Structure", type text}, {"Line", type text}, {"Line alt", type text}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

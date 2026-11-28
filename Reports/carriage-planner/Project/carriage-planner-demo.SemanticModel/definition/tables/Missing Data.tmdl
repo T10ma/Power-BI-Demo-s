@@ -1,0 +1,46 @@
+table 'Missing Data'
+	lineageTag: 51754601-7662-49d0-a7d9-ba108dc4bf0c
+
+	measure HasMisses =
+			
+			IF (
+			    COUNTROWS ( 'Missing Data' ) > 0,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 40411019-72ea-4dab-9f50-a61ce56f1a9d
+
+	column 'Material Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 39a2ff9a-be36-4458-9d15-77e624e6cc16
+		summarizeBy: sum
+		sourceColumn: Material Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 7d6b491a-6074-43eb-9a82-cf69ccade30e
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Missing Data' = m
+		mode: import
+		queryGroup: 'Missing Data'
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Missing Data", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Material Number", Int64.Type}, {"Name", type text}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

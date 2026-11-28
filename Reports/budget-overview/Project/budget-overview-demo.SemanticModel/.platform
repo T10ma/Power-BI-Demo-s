@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "budget-overview-demo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6be70d4d-1c10-4fe4-9366-8b13fed928b8"
+  }
+}
