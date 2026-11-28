@@ -1,0 +1,5 @@
+role 'Full Access'
+	modelPermission: read
+
+	annotation PBI_Id = a6e5bd77a1304f00b42e256ded94f63c
+
