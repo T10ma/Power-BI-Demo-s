@@ -1,0 +1,138 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 345.80870179362495,
+        "y": 5262.2446213959975
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 766.62977289868252,
+            "y": 6361.4043241282507
+          },
+          "nodeIndex": "AMO",
+          "nodeLineageTag": "df015756-c239-48c0-8f6a-2632824d90f9",
+          "size": {
+            "height": 155.88766811060088,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1038.0595654678084,
+            "y": 6359.9140916224869
+          },
+          "nodeIndex": "Monthly Volume",
+          "nodeLineageTag": "78211a64-821e-4d35-9f5f-cb1094e70108",
+          "size": {
+            "height": 156.35409163595534,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 2041.141622960721,
+            "y": 5771.2308063397077
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "c9512001-45f0-417a-8153-9af573208047",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 2319.0298951208079,
+            "y": 5790.9186881499063
+          },
+          "nodeIndex": "Table_Measur",
+          "nodeLineageTag": "bd618da7-182d-49ad-9db6-f35a30c54390",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 2038.7422975516822,
+            "y": 6041.3329256410943
+          },
+          "nodeIndex": "Voc_Line",
+          "nodeLineageTag": "78af1bdc-97fb-4062-acce-0762940a9a72",
+          "size": {
+            "height": 173.48595851382504,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1886.4317667406419,
+            "y": 6359.6376869032993
+          },
+          "nodeIndex": "Crew Model",
+          "nodeLineageTag": "af076ce7-0e9c-46f1-a375-ef23948381bb",
+          "size": {
+            "height": 152.1166058813385,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1316.1212135034193,
+            "y": 6361.1970583419543
+          },
+          "nodeIndex": "Plan",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1591.3341996573861,
+            "y": 6359.9631903316131
+          },
+          "nodeIndex": "Fact",
+          "nodeLineageTag": "fda69b0d-b888-45e6-9595-649b8c005569",
+          "size": {
+            "height": 155.87882799999988,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 485.54211225326583,
+            "y": 6361.313395317813
+          },
+          "nodeIndex": "ProdPlan_Fact_",
+          "nodeLineageTag": "1300047d-0824-4bd3-b704-6186df1dd4e0",
+          "size": {
+            "height": 160.05595100000028,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.447393005377734,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

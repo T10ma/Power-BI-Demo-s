@@ -1,0 +1,55 @@
+table 'Crew Model'
+	lineageTag: af076ce7-0e9c-46f1-a375-ef23948381bb
+
+	column CELL
+		dataType: string
+		lineageTag: ff2de7ca-ab58-4637-90f2-ee25cfe4acd9
+		summarizeBy: none
+		sourceColumn: CELL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		lineageTag: 125d8bb9-0204-4dd1-b9b5-938172c3a960
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ac80f34c-4505-4aa6-ab50-cc3f3b12494f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Value
+		dataType: int64
+		formatString: 0
+		lineageTag: a075818f-2ace-486a-92b2-3081dac970ea
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Crew Model' = m
+		mode: import
+		queryGroup: 'Productivity Plan\Crew Model Data'
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Crew Model", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"CELL", type text}, {"Line", type text}, {"Date", type date}, {"Value", Int64.Type}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

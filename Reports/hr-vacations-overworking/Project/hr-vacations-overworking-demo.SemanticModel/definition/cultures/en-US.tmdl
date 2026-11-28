@@ -1,0 +1,6560 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "over_working": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "over working": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "OverWorking": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "working": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "functioning": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "effective": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "running": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "over_working.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "ConceptualProperty": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "over_working.працівник": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "ConceptualProperty": "Працівник"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "працівник": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "over_working.лінійний_керівник": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "ConceptualProperty": "Лінійний керівник"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "лінійний керівник": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Line Manager": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "over_working.підрозділ": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "ConceptualProperty": "Підрозділ"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "підрозділ": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Department": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Відділ": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "over_working.не_відпрацьовано_годин": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "ConceptualProperty": "Не відпрацьовано, годин"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "не відпрацьовано, годин": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "over_working.month_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "ConceptualProperty": "MonthYear"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "month year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MonthYear": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "month yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    },
+			    "over_working.month_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "ConceptualProperty": "MonthNumber"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month number": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MonthNumber": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "month no": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "mth number": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    },
+			    "over_working.dep_ENG": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "ConceptualProperty": "Dep ENG"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dep ENG": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Department": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Department 2": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vacation": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vacations"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "vacation": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "holiday": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "break": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "trip": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "rest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "retreat": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "leave": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "escape": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "vacation.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vacations",
+			          "ConceptualProperty": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "vacation.піб": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vacations",
+			          "ConceptualProperty": "ПІБ"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "піб": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Employee": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vacation.лінійний_керівник": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vacations",
+			          "ConceptualProperty": "Лінійний керівник"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "лінійний керівник": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Line Manager": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vacation.відділ": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vacations",
+			          "ConceptualProperty": "Відділ"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "відділ": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Department": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "vacation.відпусток": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vacations",
+			          "ConceptualProperty": "Відпусток"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "відпусток": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "vacation.month_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Vacations",
+			          "ConceptualProperty": "MonthYear"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "month year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MonthYear": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "month yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    },
+			    "calendar_month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "calendar month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Calendar_Month": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "calendar mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "calendar_month.value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "ConceptualProperty": "Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "value": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "charge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "rate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "importance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "significance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "usefulness": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "consequence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        }
+			      ]
+			    },
+			    "calendar_month.month_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "ConceptualProperty": "MonthYear"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MonthYear": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "month yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        }
+			      ]
+			    },
+			    "calendar_month.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "ConceptualProperty": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendar_month.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "ConceptualProperty": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ]
+			    },
+			    "calendar_month.month_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "ConceptualProperty": "MonthName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MonthName": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "month nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "month title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "month label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "month tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "mth name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "calendar_month.month_name_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "ConceptualProperty": "MonthName_Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month name year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "MonthName_Year": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "name year": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "month name yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "name yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth name year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "month nickname year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "month title year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "month label year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "month tag year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "nickname year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "title year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "label year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "Year Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "calendar_month.scope_date_overworking": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "ConceptualProperty": "Scope_Date_Overworking"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "scope date overworking": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Scope_Date_Overworking": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date overworking": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "scope moment overworking": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "moment overworking": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "scope period overworking": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "period overworking": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "measure overtime T": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Measure_Overtime_T": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "T": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "overtime T": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.AVG_under_time_current": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "AVG_UnderTime_Current"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "AVG under time current": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "AVG_UnderTime_Current": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "average under time current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "avg under duration current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "avg under interval current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "avg under moment current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "avg under period current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "avg under timetable current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "avg under time latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "avg under time contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "avg under time present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "avg under time present day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.494
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.Q_ty_employee_current": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "Q-ty_Employee_Current"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Q ty employee current": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Q-ty_Employee_Current": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "employee current": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "ty employee current": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "q ty employee latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "q ty employee contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "q ty employee present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "ty employee latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "ty employee contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "ty employee present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "employee latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "employee contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "employee present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "q ty employee present day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "Count": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.AVG_over_time_current": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "AVG_OverTime_Current"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "AVG over time current": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "AVG_OverTime_Current": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "time current": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "over time current": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "over duration current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "over interval current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "over moment current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "average over time current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "over period current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "over timetable current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "over time latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "over time contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "over time present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "time latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.AVG_over_time": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "AVG_OverTime"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "AVG over time": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "AVG_OverTime": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "over time": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "over duration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "over interval": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "over moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "average over time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "over period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "over timetable": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "avg over duration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "avg over interval": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "avg over moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "avg over period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "Average Overtime": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.SUM_over_time": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "SUM_OverTime"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SUM over time": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SUM_OverTime": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "over time": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "summation over time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "aggregation over time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "over duration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "over interval": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "over moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "total over time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "aggregate over time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "amount over time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "over period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "over timetable": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "Overtime": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.SUM_under_time": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "SUM_UnderTime"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SUM under time": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SUM_UnderTime": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "summation under time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "aggregation under time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "total under time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "aggregate under time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "amount under time": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "sum under duration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "sum under interval": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "sum under moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "sum under period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "sum under timetable": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "Undertime": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "over_working.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "ConceptualProperty": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "over_working.date.date_hierarchy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "VariationSource": "Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date hierarchy": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "over_working.date.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "VariationSource": "Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "moment year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "over_working.date.quarter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "VariationSource": "Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Quarter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.833
+			          }
+			        },
+			        {
+			          "qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        },
+			        {
+			          "moment quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "over_working.date.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "VariationSource": "Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "moment month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "over_working.date.day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "OverWorking",
+			          "VariationSource": "Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "measure_overtime_T.Q_ty_zero_current": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "Q-ty_Zero_Current"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Q ty zero current": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Q-ty_Zero_Current": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "zero current": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "ty zero current": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "q ty zero latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "q ty zero contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "q ty zero present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "ty zero latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "ty zero contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "ty zero present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "zero latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "zero contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "zero present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "q ty zero present day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.SUM_over_time_current": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "SUM_OverTime_Current"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SUM over time current": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SUM_OverTime_Current": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "time current": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "over time current": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "summation over time current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "aggregation over time current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "over duration current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "over interval current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "over moment current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "total over time current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "aggregate over time current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "amount over time current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "over period current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "over timetable current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.trend_current_vs_prev_month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "Trend_Current_vs_PrevMonth"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trend current vs prev month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Trend_Current_vs_PrevMonth": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "trend current vs prev mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "trend latest vs prev month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "trend contemporary vs prev month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "trend present vs prev month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "trend present day vs prev month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.503
+			          }
+			        },
+			        {
+			          "trend up to date vs prev month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.current_date_overtime": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "CurrentDate_Overtime"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "current date overtime": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "CurrentDate_Overtime": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date overtime": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "current moment overtime": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "moment overtime": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "latest date overtime": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "contemporary date overtime": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "present date overtime": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "current period overtime": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "period overtime": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "present day date overtime": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.484
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "measure_overtime_T.SUM_overtime_prev": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "SUM_Overtime_Prev"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SUM overtime prev": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SUM_Overtime_Prev": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "summation overtime prev": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "aggregation overtime prev": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "total overtime prev": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "aggregate overtime prev": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "amount overtime prev": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.SUM_overtime_AVG_cur_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "SUM_Overtime_AVGCurYear"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SUM overtime AVG cur year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "SUM_Overtime_AVGCurYear": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "cur year": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "AVG cur year": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "overtime AVG cur year": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "sum overtime avg cur yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "overtime avg cur yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "avg cur yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "cur yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "summation overtime avg cur year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "aggregation overtime avg cur year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "total overtime avg cur year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "aggregate overtime avg cur year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "amount overtime avg cur year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "sum overtime average cur year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.trend_current_vs_AVG_cur_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "Trend_Current_vs_AVGCurYear"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "trend current vs AVG cur year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Trend_Current_vs_AVGCurYear": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.Rate_Undertime_current": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "Rate_Undertime%_Current"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rate_Undertime%_current": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "rate_undertime%_ latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "rate_undertime%_ contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "rate_undertime%_ present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "rate_undertime%_ present day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "rate_undertime percentage _current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "rate_undertime pct _current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "rate_undertime%_ up to date": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.561
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.Rate_Overtime_current": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "Rate_Overtime%_Current"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rate_Overtime%_current": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "rate_overtime%_ latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "rate_overtime%_ contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "rate_overtime%_ present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "rate_overtime%_ present day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "rate_overtime percentage _current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        },
+			        {
+			          "rate_overtime pct _current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "rate_overtime%_ up to date": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.561
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.balance_overtime_cur_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "Balance_Overtime_CurYear"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "balance overtime cur year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Balance_Overtime_CurYear": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "cur year": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "overtime cur year": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "balance overtime cur yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "overtime cur yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "cur yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "Overtime": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.balance_undertime_cur_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "Balance_Undertime_CurYear"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "balance undertime cur year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Balance_Undertime_CurYear": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "balance undertime cur yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.771
+			          }
+			        },
+			        {
+			          "Undertime": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measure_vacation_T": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Vacation_T"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "measure vacation T": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Measure_Vacation_T": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "T": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "vacation T": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "measure_vacation_T.count_vacations_current_more_28": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Vacation_T",
+			          "ConceptualProperty": "Count_Vacations_Current_More28"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "count vacations current more 28": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Count_Vacations_Current_More28": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "more 28": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "current more 28": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "vacations current more 28": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "amount vacation current more 28": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "count vacation latest more 28": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "count vacation contemporary more 28": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "count vacation present more 28": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "vacation latest more 28": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "vacation contemporary more 28": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "vacation present more 28": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.599
+			          }
+			        },
+			        {
+			          "latest more 28": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "contemporary more 28": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "present more 28": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "measure_vacation_T.count_vacations_current_minus": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Vacation_T",
+			          "ConceptualProperty": "Count_Vacations_Current_Minus"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "count vacations current minus": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Count_Vacations_Current_Minus": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "minus": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "current minus": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "vacations current minus": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "count vacation latest minus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "count vacation contemporary minus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "count vacation present minus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "vacation latest minus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "vacation contemporary minus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "vacation present minus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "latest minus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "contemporary minus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "present minus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "count vacation present day minus": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.617
+			          }
+			        }
+			      ]
+			    },
+			    "measure_vacation_T.AVG_vacation_current": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Vacation_T",
+			          "ConceptualProperty": "AVG_Vacation_Current"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "AVG vacation current": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "AVG_Vacation_Current": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "vacation current": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "avg vacation latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "avg vacation contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "avg vacation present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "vacation latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "vacation contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "vacation present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "avg vacation present day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.604
+			          }
+			        },
+			        {
+			          "average vacation current": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "vacation present day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.589
+			          }
+			        },
+			        {
+			          "avg vacation up to date": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.544
+			          }
+			        },
+			        {
+			          "AVG": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "calendar_month.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "ConceptualProperty": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendar_month.date.date_hierarchy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "VariationSource": "Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "date hierarchy": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendar_month.date.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "VariationSource": "Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "moment year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period year": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendar_month.date.quarter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "VariationSource": "Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Quarter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date quarter": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.833
+			          }
+			        },
+			        {
+			          "qtr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        },
+			        {
+			          "moment quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period quarter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendar_month.date.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "VariationSource": "Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "moment month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period month": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendar_month.date.day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "VariationSource": "Date",
+			          "VariationSet": "Variation",
+			          "Hierarchy": "Date Hierarchy",
+			          "HierarchyLevel": "Day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "date day": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "moment day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "period day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "calendar_month.scope_date_vacation": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar_Month",
+			          "ConceptualProperty": "Scope_Date_Vacations"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "scope date vacation": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Scope_Date_Vacations": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date vacation": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "scope moment vacation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "moment vacation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "scope period vacation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "period vacation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "scope date holiday": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "scope date break": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "scope date trip": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "scope date rest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "scope date retreat": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "scope date leave": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "test_prev_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Test_Prev_Year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "test prev year": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Test_Prev_Year": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "test prev yr": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        }
+			      ]
+			    },
+			    "test_prev_year.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Test_Prev_Year",
+			          "ConceptualProperty": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "month": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "mth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ]
+			    },
+			    "measure_vacation_T.balance_vacation_current": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Vacation_T",
+			          "ConceptualProperty": "Balance_Vacation_Current"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "balance vacation current": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Balance_Vacation_Current": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "vacation current": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "balance vacation latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "balance vacation contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "balance vacation present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "vacation latest": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "vacation contemporary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "vacation present": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "balance vacation present day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.604
+			          }
+			        },
+			        {
+			          "vacation present day": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.589
+			          }
+			        },
+			        {
+			          "balance vacation up to date": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.544
+			          }
+			        },
+			        {
+			          "vacation up to date": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.524
+			          }
+			        },
+			        {
+			          "Balance": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measure_vacation_T.count_employee": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Vacation_T",
+			          "ConceptualProperty": "Count_Employee"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "count employee": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Count_Employee": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "amount employee": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "count worker": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "count servant": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "count member": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "count underling": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "count operative": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "count hand": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "Count": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "measure_overtime_T.CF_overtime_positive": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Measure_Overtime_T",
+			          "ConceptualProperty": "CF_Overtime_Positive"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CF overtime positive": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "CF_Overtime_Positive": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "positive": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "overtime positive": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "encouraging": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "affirmative": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "progressive": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "up": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "upbeat": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "activist": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "clear": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "assured": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "calendar_month_date_date_hierarchy_has_calendar_month_date_day": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "calendar_month.date.date_hierarchy"
+			          }
+			        },
+			        "calendar_month.date.day": {
+			          "Target": {
+			            "Entity": "calendar_month.date.day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month.date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.date.day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_hierarchies_have_days"
+			        }
+			      ]
+			    },
+			    "calendar_month_date_date_hierarchy_has_calendar_month_date_month": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "calendar_month.date.date_hierarchy"
+			          }
+			        },
+			        "calendar_month.date.month": {
+			          "Target": {
+			            "Entity": "calendar_month.date.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month.date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.date.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_hierarchies_have_months"
+			        }
+			      ]
+			    },
+			    "calendar_month_date_date_hierarchy_has_calendar_month_date_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "calendar_month.date.date_hierarchy"
+			          }
+			        },
+			        "calendar_month.date.quarter": {
+			          "Target": {
+			            "Entity": "calendar_month.date.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month.date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.date.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_hierarchies_have_quarters"
+			        }
+			      ]
+			    },
+			    "calendar_month_date_date_hierarchy_has_calendar_month_date_year": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "calendar_month.date.date_hierarchy"
+			          }
+			        },
+			        "calendar_month.date.year": {
+			          "Target": {
+			            "Entity": "calendar_month.date.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month.date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.date.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_hierarchies_have_years"
+			        }
+			      ]
+			    },
+			    "calendar_month_date_has_date_hierarchy": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month.date": {
+			          "Target": {
+			            "Entity": "calendar_month.date"
+			          }
+			        },
+			        "calendar_month.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "calendar_month.date.date_hierarchy"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month.date"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.date.date_hierarchy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dates_have_date_hierarchies"
+			        }
+			      ]
+			    },
+			    "over_working_date_date_hierarchy_has_over_working_date_day": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "over_working.date.date_hierarchy"
+			          }
+			        },
+			        "over_working.date.day": {
+			          "Target": {
+			            "Entity": "over_working.date.day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working.date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "over_working.date.day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_hierarchies_have_days1"
+			        }
+			      ]
+			    },
+			    "over_working_date_date_hierarchy_has_over_working_date_month": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "over_working.date.date_hierarchy"
+			          }
+			        },
+			        "over_working.date.month": {
+			          "Target": {
+			            "Entity": "over_working.date.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working.date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "over_working.date.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_hierarchies_have_months1"
+			        }
+			      ]
+			    },
+			    "over_working_date_date_hierarchy_has_over_working_date_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "over_working.date.date_hierarchy"
+			          }
+			        },
+			        "over_working.date.quarter": {
+			          "Target": {
+			            "Entity": "over_working.date.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working.date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "over_working.date.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_hierarchies_have_quarters1"
+			        }
+			      ]
+			    },
+			    "over_working_date_date_hierarchy_has_over_working_date_year": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "over_working.date.date_hierarchy"
+			          }
+			        },
+			        "over_working.date.year": {
+			          "Target": {
+			            "Entity": "over_working.date.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working.date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "over_working.date.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "date_hierarchies_have_years1"
+			        }
+			      ]
+			    },
+			    "over_working_date_has_date_hierarchy": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working.date": {
+			          "Target": {
+			            "Entity": "over_working.date"
+			          }
+			        },
+			        "over_working.date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "over_working.date.date_hierarchy"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working.date"
+			            },
+			            "Object": {
+			              "Role": "over_working.date.date_hierarchy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dates_have_date_hierarchies1"
+			        }
+			      ]
+			    },
+			    "vacation_has_calendar_month": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "calendar_month": {
+			          "Target": {
+			            "Entity": "calendar_month"
+			          },
+			          "Nouns": [
+			            {
+			              "month year": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "calendar_month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_calendar_months"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month"
+			            },
+			            "Object": {
+			              "Role": "vacation"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendar_months_have_vacations"
+			        }
+			      ]
+			    },
+			    "over_working_has_calendar_month": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "calendar_month": {
+			          "Target": {
+			            "Entity": "calendar_month"
+			          },
+			          "Nouns": [
+			            {
+			              "month year": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "calendar_month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_calendar_months"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month"
+			            },
+			            "Object": {
+			              "Role": "over_working"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendar_months_have_over_working"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_CF_overtime_positive": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.CF_overtime_positive": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.CF_overtime_positive"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.CF_overtime_positive"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_CF_overtime_positive"
+			        }
+			      ]
+			    },
+			    "vacation_has_measure_vacation_T_count_employee": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "measure_vacation_T.count_employee": {
+			          "Target": {
+			            "Entity": "measure_vacation_T.count_employee"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "measure_vacation_T.count_employee"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_count_employee"
+			        }
+			      ]
+			    },
+			    "vacation_has_measure_vacation_T_balance_vacation_current": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "measure_vacation_T.balance_vacation_current": {
+			          "Target": {
+			            "Entity": "measure_vacation_T.balance_vacation_current"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "measure_vacation_T.balance_vacation_current"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_balance_vacation_current"
+			        }
+			      ]
+			    },
+			    "test_prev_year_has_month": {
+			      "Binding": {
+			        "ConceptualEntity": "Test_Prev_Year"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "test_prev_year": {
+			          "Target": {
+			            "Entity": "test_prev_year"
+			          }
+			        },
+			        "test_prev_year.month": {
+			          "Target": {
+			            "Entity": "test_prev_year.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "test_prev_year"
+			            },
+			            "Object": {
+			              "Role": "test_prev_year.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "test_prev_years_have_months"
+			        }
+			      ]
+			    },
+			    "calendar_month_has_scope_date_vacation": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month": {
+			          "Target": {
+			            "Entity": "calendar_month"
+			          }
+			        },
+			        "calendar_month.scope_date_vacation": {
+			          "Target": {
+			            "Entity": "calendar_month.scope_date_vacation"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.scope_date_vacation"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendar_months_have_scope_date_vacations"
+			        }
+			      ]
+			    },
+			    "calendar_month_has_date": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month": {
+			          "Target": {
+			            "Entity": "calendar_month"
+			          }
+			        },
+			        "calendar_month.date": {
+			          "Target": {
+			            "Entity": "calendar_month.date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendar_months_have_dates"
+			        }
+			      ]
+			    },
+			    "vacation_has_measure_vacation_T_AVG_vacation_current": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "measure_vacation_T.AVG_vacation_current": {
+			          "Target": {
+			            "Entity": "measure_vacation_T.AVG_vacation_current"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "measure_vacation_T.AVG_vacation_current"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_AVG_vacation_current"
+			        }
+			      ]
+			    },
+			    "vacation_has_measure_vacation_T_count_vacations_current_minus": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "measure_vacation_T.count_vacations_current_minus": {
+			          "Target": {
+			            "Entity": "measure_vacation_T.count_vacations_current_minus"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "measure_vacation_T.count_vacations_current_minus"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_count_vacations_current_minus"
+			        }
+			      ]
+			    },
+			    "vacation_has_measure_vacation_T_count_vacations_current_more_28": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "measure_vacation_T.count_vacations_current_more_28": {
+			          "Target": {
+			            "Entity": "measure_vacation_T.count_vacations_current_more_28"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "measure_vacation_T.count_vacations_current_more_28"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_count_vacations_current_more_28"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_balance_undertime_cur_year": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.balance_undertime_cur_year": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.balance_undertime_cur_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.balance_undertime_cur_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_balance_undertime_cur_year"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_balance_overtime_cur_year": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.balance_overtime_cur_year": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.balance_overtime_cur_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.balance_overtime_cur_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_balance_overtime_cur_year"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_Rate_Overtime_current": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.Rate_Overtime_current": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.Rate_Overtime_current"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.Rate_Overtime_current"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_Rate_Overtime_current"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_Rate_Undertime_current": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.Rate_Undertime_current": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.Rate_Undertime_current"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.Rate_Undertime_current"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_Rate_Undertime_current"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_trend_current_vs_AVG_cur_year": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.trend_current_vs_AVG_cur_year": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.trend_current_vs_AVG_cur_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.trend_current_vs_AVG_cur_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_trend_current_vs_AVG_cur_year"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_SUM_overtime_AVG_cur_year": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.SUM_overtime_AVG_cur_year": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.SUM_overtime_AVG_cur_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.SUM_overtime_AVG_cur_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_SUM_overtime_AVG_cur_year"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_SUM_overtime_prev": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.SUM_overtime_prev": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.SUM_overtime_prev"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.SUM_overtime_prev"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_SUM_overtime_prev"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_current_date_overtime": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.current_date_overtime": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.current_date_overtime"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.current_date_overtime"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_current_date_overtime"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_trend_current_vs_prev_month": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.trend_current_vs_prev_month": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.trend_current_vs_prev_month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.trend_current_vs_prev_month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_trend_current_vs_prev_month"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_SUM_over_time_current": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.SUM_over_time_current": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.SUM_over_time_current"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.SUM_over_time_current"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_SUM_over_time_current"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_Q_ty_zero_current": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.Q_ty_zero_current": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.Q_ty_zero_current"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.Q_ty_zero_current"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_Q_ty_zero_current"
+			        }
+			      ]
+			    },
+			    "over_working_has_date": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "over_working.date": {
+			          "Target": {
+			            "Entity": "over_working.date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "over_working.date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_dates"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_SUM_under_time": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.SUM_under_time": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.SUM_under_time"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.SUM_under_time"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_SUM_under_time"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_SUM_over_time": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.SUM_over_time": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.SUM_over_time"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.SUM_over_time"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_SUM_over_time"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_AVG_over_time": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.AVG_over_time": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.AVG_over_time"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.AVG_over_time"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_AVG_over_time"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_AVG_over_time_current": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.AVG_over_time_current": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.AVG_over_time_current"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.AVG_over_time_current"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_AVG_over_time_current"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_Q_ty_employee_current": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.Q_ty_employee_current": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.Q_ty_employee_current"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.Q_ty_employee_current"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_Q_ty_employee_current"
+			        }
+			      ]
+			    },
+			    "over_working_has_measure_overtime_T_AVG_under_time_current": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "measure_overtime_T.AVG_under_time_current": {
+			          "Target": {
+			            "Entity": "measure_overtime_T.AVG_under_time_current"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "measure_overtime_T.AVG_under_time_current"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_AVG_under_time_current"
+			        }
+			      ]
+			    },
+			    "calendar_month_has_scope_date_overworking": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month": {
+			          "Target": {
+			            "Entity": "calendar_month"
+			          }
+			        },
+			        "calendar_month.scope_date_overworking": {
+			          "Target": {
+			            "Entity": "calendar_month.scope_date_overworking"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.scope_date_overworking"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendar_months_have_scope_date_overworking"
+			        }
+			      ]
+			    },
+			    "calendar_month_has_month_name_year": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month": {
+			          "Target": {
+			            "Entity": "calendar_month"
+			          }
+			        },
+			        "calendar_month.month_name_year": {
+			          "Target": {
+			            "Entity": "calendar_month.month_name_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.month_name_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendar_months_have_month_name_years"
+			        }
+			      ]
+			    },
+			    "calendar_month_has_month_name": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month": {
+			          "Target": {
+			            "Entity": "calendar_month"
+			          }
+			        },
+			        "calendar_month.month_name": {
+			          "Target": {
+			            "Entity": "calendar_month.month_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.month_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendar_months_have_month_names"
+			        }
+			      ]
+			    },
+			    "calendar_month_has_month": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month": {
+			          "Target": {
+			            "Entity": "calendar_month"
+			          }
+			        },
+			        "calendar_month.month": {
+			          "Target": {
+			            "Entity": "calendar_month.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendar_months_have_months"
+			        }
+			      ]
+			    },
+			    "calendar_month_has_year": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month": {
+			          "Target": {
+			            "Entity": "calendar_month"
+			          }
+			        },
+			        "calendar_month.year": {
+			          "Target": {
+			            "Entity": "calendar_month.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendar_months_have_years"
+			        }
+			      ]
+			    },
+			    "calendar_month_has_month_year": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month": {
+			          "Target": {
+			            "Entity": "calendar_month"
+			          }
+			        },
+			        "calendar_month.month_year": {
+			          "Target": {
+			            "Entity": "calendar_month.month_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.month_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendar_months_have_month_years"
+			        }
+			      ]
+			    },
+			    "calendar_month_has_value": {
+			      "Binding": {
+			        "ConceptualEntity": "Calendar_Month"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "calendar_month": {
+			          "Target": {
+			            "Entity": "calendar_month"
+			          }
+			        },
+			        "calendar_month.value": {
+			          "Target": {
+			            "Entity": "calendar_month.value"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "calendar_month"
+			            },
+			            "Object": {
+			              "Role": "calendar_month.value"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "calendar_months_have_values"
+			        }
+			      ]
+			    },
+			    "vacation_has_відпусток": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "vacation.відпусток": {
+			          "Target": {
+			            "Entity": "vacation.відпусток"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "vacation.відпусток"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_відпусток"
+			        }
+			      ]
+			    },
+			    "vacation_has_відділ": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "vacation.відділ": {
+			          "Target": {
+			            "Entity": "vacation.відділ"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "vacation.відділ"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_відділ"
+			        }
+			      ]
+			    },
+			    "vacation_has_лінійний_керівник": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "vacation.лінійний_керівник": {
+			          "Target": {
+			            "Entity": "vacation.лінійний_керівник"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "vacation.лінійний_керівник"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_лінійний_керівник"
+			        }
+			      ]
+			    },
+			    "vacation_has_піб": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "vacation.піб": {
+			          "Target": {
+			            "Entity": "vacation.піб"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "vacation.піб"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_піб"
+			        }
+			      ]
+			    },
+			    "vacation_has_month": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "vacation.month": {
+			          "Target": {
+			            "Entity": "vacation.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "vacation.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_months"
+			        }
+			      ]
+			    },
+			    "vacation_has_year": {
+			      "Binding": {
+			        "ConceptualEntity": "Vacations"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vacation": {
+			          "Target": {
+			            "Entity": "vacation"
+			          }
+			        },
+			        "vacation.year": {
+			          "Target": {
+			            "Entity": "vacation.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vacation"
+			            },
+			            "Object": {
+			              "Role": "vacation.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "vacations_have_years"
+			        }
+			      ]
+			    },
+			    "over_working_has_dep_ENG": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "over_working.dep_ENG": {
+			          "Target": {
+			            "Entity": "over_working.dep_ENG"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "over_working.dep_ENG"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_dep_ENGs"
+			        }
+			      ]
+			    },
+			    "over_working_has_month_number": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "over_working.month_number": {
+			          "Target": {
+			            "Entity": "over_working.month_number"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "over_working.month_number"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_month_numbers"
+			        }
+			      ]
+			    },
+			    "over_working_has_не_відпрацьовано_годин": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "over_working.не_відпрацьовано_годин": {
+			          "Target": {
+			            "Entity": "over_working.не_відпрацьовано_годин"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "over_working.не_відпрацьовано_годин"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_не_відпрацьовано_годин"
+			        }
+			      ]
+			    },
+			    "over_working_has_підрозділ": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "over_working.підрозділ": {
+			          "Target": {
+			            "Entity": "over_working.підрозділ"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "over_working.підрозділ"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_підрозділ"
+			        }
+			      ]
+			    },
+			    "over_working_has_лінійний_керівник": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "over_working.лінійний_керівник": {
+			          "Target": {
+			            "Entity": "over_working.лінійний_керівник"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "over_working.лінійний_керівник"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_лінійний_керівник"
+			        }
+			      ]
+			    },
+			    "over_working_has_працівник": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "over_working.працівник": {
+			          "Target": {
+			            "Entity": "over_working.працівник"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "over_working.працівник"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_працівник"
+			        }
+			      ]
+			    },
+			    "over_working_has_month": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "over_working.month": {
+			          "Target": {
+			            "Entity": "over_working.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "over_working.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_months"
+			        }
+			      ]
+			    },
+			    "over_working_has_year": {
+			      "Binding": {
+			        "ConceptualEntity": "OverWorking"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "over_working": {
+			          "Target": {
+			            "Entity": "over_working"
+			          }
+			        },
+			        "over_working.year": {
+			          "Target": {
+			            "Entity": "over_working.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "over_working"
+			            },
+			            "Object": {
+			              "Role": "over_working.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "over_working_have_years"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

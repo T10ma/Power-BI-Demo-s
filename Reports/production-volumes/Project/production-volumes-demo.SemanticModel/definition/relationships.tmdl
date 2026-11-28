@@ -1,0 +1,115 @@
+relationship a2a23c9b-fe64-4174-948a-0a3ef31e243a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Last Refresh date'.Custom
+	toColumn: LocalDateTable_37b5ea1b-f4b1-4816-88d3-2146668e2482.Date
+
+relationship b427585f-3aff-4a4d-87df-f726b66e8a57
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Last Refresh date'.LastTimeRefreshWorkspace
+	toColumn: LocalDateTable_ffaa30da-4fa1-464b-9d73-9b47fa0d1ea5.Date
+
+relationship 627027b2-022e-44d7-90ec-59513ff44416
+	fromColumn: Plan.MD&Line
+	toColumn: BrandName.MD&Line
+
+relationship b6ff9343-f584-417c-877c-b05651bef5af
+	fromColumn: 'Finance Plan'.MD&Line
+	toColumn: BrandName.MD&Line
+
+relationship 044749b9-fb4f-44f5-b6c2-20d764de1199
+	fromColumn: Plan.Description
+	toColumn: FMD.Description
+
+relationship 9458e815-8776-4b12-b153-e17f60c2d132
+	fromColumn: 'Finance Plan'.Description
+	toColumn: FMD.Description
+
+relationship da77d3bf-2a86-4646-99c9-857fced67724
+	fromColumn: ProdPlan_Fact.Description
+	toColumn: FMD.Description
+
+relationship 517aa189-6396-4807-ae18-ab748601a74c
+	fromColumn: ProdPlan_Fact.MD&Line
+	toColumn: BrandName.MD&Line
+
+relationship 66dd6ead-5934-8109-f5ac-26a993883e6f
+	fromColumn: ProdPlan_Fact.'Production Version'
+	toColumn: Line_Alt.Line
+
+relationship c0040efe-a7f4-a836-c696-b34d2a393f12
+	fromColumn: Plan.'Production Version'
+	toColumn: Line_Alt.Line
+
+relationship 17bf4b93-16e5-4121-4320-9de4eac21e4c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Smart_Motohours.Line
+	toColumn: Line_Alt.Line
+
+relationship AutoDetected_5dfec630-f434-4b4c-b8c7-7a0d3aaecc07
+	crossFilteringBehavior: bothDirections
+	fromColumn: AMO.Line
+	toColumn: Line_Alt.Line
+
+relationship 42efe726-7ab9-0aa6-7b7b-04fac68275db
+	toCardinality: many
+	fromColumn: Motohours.Month
+	toColumn: Calendar.Month_Year_Sort
+
+relationship 0450d320-2a45-05b2-1e60-688c8dfeae53
+	fromColumn: Monthly.Line
+	toColumn: Line_Alt.Line
+
+relationship ebaf6818-c68b-7760-425c-1b0ea1bd8f47
+	toCardinality: many
+	fromColumn: Monthly.'Key For Monthly'
+	toColumn: BrandName.'Key For Monthly'
+
+relationship 5317d6b8-e45a-a3cb-5d03-5018dc1b453a
+	fromColumn: Monthly.'Key For FMD'
+	toColumn: FMD.Description
+
+relationship 65ee25ae-7e74-4dae-b4c8-7c91789e8290
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_d822d8aa-d6f1-44ad-91fb-8b6343e7ac66.Date
+
+relationship 86c8eb90-d784-48cc-a146-5788bb609696
+	fromColumn: 'Comments BI'.Date
+	toColumn: Calendar.Date
+
+relationship 17904934-3cb9-43e0-ab19-6f780ef8ffe2
+	fromColumn: 'Finance Plan'.'Basic start date'
+	toColumn: Calendar.Date
+
+relationship 2e9b20a5-9832-4f32-8fb0-83f10bb02ea9
+	fromColumn: ProdPlan_Fact.'Basic start date'
+	toColumn: Calendar.Date
+
+relationship 026e9b94-79f6-4505-8a4e-18d237364e64
+	fromColumn: Plan.'Basic start date'
+	toColumn: Calendar.Date
+
+relationship 98c2bf4d-9683-a795-b674-d3660c9be72e
+	fromColumn: Monthly.Date
+	toColumn: Calendar.Date
+
+relationship bfd1a356-d75f-4638-848e-91ad0e7471be
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Alarms_Slicer.Date
+	toColumn: LocalDateTable_329fa3db-8542-4d71-98f4-394bfd71bd75.Date
+
+relationship AutoDetected_befe933f-af58-432d-91ff-3e8c3e4f0364
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Comments BI'.MD&Line
+	toColumn: BrandName.MD&Line
+
+relationship AutoDetected_84971807-b37b-41c3-8bcb-2103d298ff92
+	isActive: false
+	fromColumn: FMD.line
+	toColumn: Line_Alt.Line
+
+relationship AutoDetected_71d40ca6-5333-4180-b614-fcc4d24c7ccd
+	fromColumn: Motohours.Line
+	toColumn: Line_Alt.Line
+

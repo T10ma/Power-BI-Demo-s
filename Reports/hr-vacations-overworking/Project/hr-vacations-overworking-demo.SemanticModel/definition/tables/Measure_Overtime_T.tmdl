@@ -1,0 +1,309 @@
+table Measure_Overtime_T
+	lineageTag: a5e17a73-1867-4c41-8fed-97eab10309ab
+
+	measure AVG_UnderTime_Current = ```
+			CALCULATE(
+			    DIVIDE(
+			        CALCULATE(
+			            SUM('OverWorking'[Не відпрацьовано, годин]),
+			            FILTER(
+			                'OverWorking',
+			                'OverWorking'[Не відпрацьовано, годин] > 0
+			            )
+			        ), 
+			        COUNTROWS('OverWorking'),
+			        0
+			    ),
+			    FILTER(
+			        'OverWorking',
+			        'OverWorking'[MonthYear] = MAX('Calendar_Month'[MonthYear])
+			    )
+			)
+			```
+		formatString: 0.0
+		lineageTag: 3fc658e6-0744-4c18-8f78-1aa31c586c73
+
+	measure Q-ty_Employee_Current =
+			CALCULATE(
+			    DISTINCTCOUNT('OverWorking'[Працівник]),
+			    FILTER(
+			        'OverWorking',
+			        'OverWorking'[MonthYear] = MAX('OverWorking'[MonthYear])
+			    )
+			)
+		lineageTag: 9c7aa78b-a52b-46e0-bd83-223d1f88ed89
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AVG_OverTime_Current = ```
+			CALCULATE(
+			    DIVIDE(
+			        ABS(CALCULATE(
+			            SUM('OverWorking'[Не відпрацьовано, годин]),
+			            FILTER(
+			                'OverWorking',
+			                'OverWorking'[Не відпрацьовано, годин] <= 0
+			            )
+			        )), 
+			        COUNTROWS('OverWorking'),
+			        0
+			    ),
+			    FILTER(
+			        'OverWorking',
+			        'OverWorking'[MonthYear] = MAX('Calendar_Month'[MonthYear])
+			    )
+			)
+			```
+		formatString: #,0.0
+		lineageTag: f0dfa304-87de-44fc-ba61-45699bde3d40
+
+	measure AVG_OverTime = ```
+			
+			VAR HoursOvertime =
+			    CALCULATE(
+			        SUM('OverWorking'[Не відпрацьовано, годин]),
+			        'OverWorking'[Не відпрацьовано, годин] <= 0
+			    )
+			VAR Employees = COUNTROWS('OverWorking')
+			RETURN
+			    DIVIDE(ABS(HoursOvertime), Employees, 0)
+			
+			```
+		formatString: 0.0
+		lineageTag: db4ddeaa-f865-4bb7-8bd4-bf89dcefebf7
+
+	measure SUM_OverTime = ```
+			
+			VAR TotalHours =
+			    CALCULATE(
+			        SUM('OverWorking'[Не відпрацьовано, годин]),
+			        'OverWorking'[Не відпрацьовано, годин] < 0
+			    )
+			RETURN
+			    ABS(TotalHours)
+			
+			```
+		formatString: 0
+		lineageTag: 58c6969c-c665-464d-9a9c-17ed308ad039
+
+	measure SUM_UnderTime =
+			
+			VAR TotalHours =
+			    CALCULATE(
+			        SUM('OverWorking'[Не відпрацьовано, годин]),
+			        'OverWorking'[Не відпрацьовано, годин] >= 0
+			    )
+			RETURN
+			    ABS(TotalHours)
+		formatString: 0
+		lineageTag: 18f369ad-ebd0-42ae-9927-597f74f06365
+
+	measure Q-ty_Zero_Current =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('OverWorking'[Працівник]),
+			    FILTER(
+			        'OverWorking',
+			        'OverWorking'[MonthYear] = MAX('OverWorking'[MonthYear]) &&
+			        'OverWorking'[Не відпрацьовано, годин] = 0
+			    )
+			)
+		formatString: 0
+		lineageTag: 29d07370-07c8-439c-aab5-6464e4c30a9b
+
+	measure SUM_OverTime_Current =
+			
+			ABS(
+			    CALCULATE(
+			        SUM( OverWorking[Не відпрацьовано, годин] ),
+			        OverWorking[Не відпрацьовано, годин] < 0,
+			        OverWorking[MonthYear] = MAX( OverWorking[MonthYear] )
+			    )
+			)
+		formatString: 0
+		lineageTag: b1bcff48-1c2d-48e0-9e30-dbfb5bff6380
+
+	measure Trend_Current_vs_PrevMonth = ```
+			
+			DIVIDE(
+			    [SUM_OverTime_Current], [SUM_Overtime_Prev], 0
+			) - 1
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 15d9a90f-cc8d-4d8a-93f9-2b34e3e4cd1c
+
+	measure CurrentDate_Overtime =
+			CALCULATE(
+			    FIRSTNONBLANK('OverWorking'[Date],0),
+			    FILTER(
+			        'OverWorking',
+			        'OverWorking'[Date] = MAX('OverWorking'[Date])
+			    )
+			)
+		formatString: Short Date
+		lineageTag: 37d08bbd-d93d-4414-8c31-b28b535e7da3
+
+	measure SUM_Overtime_Prev = ```
+			
+			VAR CurrDate = [CurrentDate_Overtime]
+			VAR PrevMonthDate = EDATE(CurrDate, -1)
+			RETURN
+			    ABS(
+			        CALCULATE(
+			            SUM('OverWorking'[Не відпрацьовано, годин]),
+			            FILTER(
+			                ALL('OverWorking'),  
+			                'OverWorking'[Date] = PrevMonthDate &&
+			                'OverWorking'[Не відпрацьовано, годин] < 0 &&
+			                'OverWorking'[Підрозділ] <> "Звільнений"
+			            )
+			        )
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 89ead3e1-4c11-4f4a-b02e-a892bf163acd
+
+	measure SUM_Overtime_AVGCurYear = ```
+			
+			VAR CurrYear = YEAR([CurrentDate_Overtime])
+			RETURN
+			ABS(
+			    CALCULATE(
+			        AVERAGEX(
+			            VALUES('OverWorking'[MonthNumber]),  -- усі місяці обраного року
+			            CALCULATE(
+			                SUM('OverWorking'[Не відпрацьовано, годин]),
+			                'OverWorking'[Не відпрацьовано, годин] < 0,
+			                'OverWorking'[Підрозділ] <> "Звільнений"
+			            )
+			        ),
+			        FILTER(
+			            ALL('OverWorking'),    -- ігноруємо всі фільтри по OverWorking
+			            YEAR('OverWorking'[Date]) = CurrYear
+			        )
+			    )
+			)
+			
+			```
+		lineageTag: 78b4115f-772a-422a-b70b-5eb43c7d7d61
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Trend_Current_vs_AVGCurYear = ```
+			
+			DIVIDE(
+			    [SUM_OverTime_Current], [SUM_Overtime_AVGCurYear], 0
+			) - 1
+			
+			```
+		formatString: #,0%;-#,0%;#,0%
+		lineageTag: 6f43643b-9d38-4860-a616-dcac7f6e9eb6
+
+	measure Rate_Undertime%_Current = ```
+			
+			VAR Qty_Undertime = 
+			    CALCULATE(
+			        DISTINCTCOUNT('OverWorking'[Працівник]),
+			        FILTER(
+			            'OverWorking',
+			            'OverWorking'[Не відпрацьовано, годин] > 0 &&
+			            'OverWorking'[MonthYear] = MAX('OverWorking'[MonthYear])
+			        )
+			    )
+			RETURN DIVIDE(Qty_Undertime, [Q-ty_Employee_Current], 0)
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 73718cb9-0922-419a-ac1f-fd9db579ae02
+
+	measure Rate_Overtime%_Current = ```
+			
+			VAR Qty_Overtime = 
+			    CALCULATE(
+			        DISTINCTCOUNT('OverWorking'[Працівник]),
+			        FILTER(
+			            'OverWorking',
+			            'OverWorking'[Не відпрацьовано, годин] < 0 &&
+			            'OverWorking'[MonthYear] = MAX('OverWorking'[MonthYear])
+			        )
+			    )
+			RETURN DIVIDE(Qty_Overtime, [Q-ty_Employee_Current], 0)
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 51616cf0-405f-4fba-ae8d-3bab1f201dcd
+
+	measure Balance_Overtime_CurYear = ```
+			
+			VAR CurYear = MAX('OverWorking'[Year])
+			
+			RETURN
+			SUMX(
+			    VALUES('OverWorking'[Працівник]),
+			    VAR PersonBalance =
+			        CALCULATE(
+			            SUM('OverWorking'[Не відпрацьовано, годин]),
+			            'OverWorking'[Year] = CurYear
+			        )
+			    RETURN
+			        IF(PersonBalance < 0, ABS(PersonBalance), 0)
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 94694779-61cc-4387-add5-803df1e9c2ff
+
+	measure Balance_Undertime_CurYear = ```
+			
+			VAR CurYear = MAX('OverWorking'[Year])
+			
+			RETURN
+			SUMX(
+			    VALUES('OverWorking'[Працівник]),
+			    VAR PersonBalance =
+			        CALCULATE(
+			            SUM('OverWorking'[Не відпрацьовано, годин]),
+			            'OverWorking'[Year] = CurYear
+			        )
+			    RETURN
+			        IF(PersonBalance > 0, PersonBalance, 0)
+			)
+			
+			```
+		lineageTag: 2da2f1be-14bb-443b-ae9f-5282ff8dadc9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CF_Overtime_Positive = ```
+			
+			VAR CurrentWorker =
+			    SELECTEDVALUE( OverWorking[Працівник] )
+			
+			VAR BalanceOvertime =
+			    [Balance_Overtime_CurYear]
+			
+			RETURN
+			IF(
+			    NOT ISBLANK(CurrentWorker) && BalanceOvertime > 0,
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: e4da7c44-dadf-4d99-bc2d-b43d62403070
+
+	partition Measure_Overtime_T = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

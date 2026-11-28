@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "production-volumes-demo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "267880c4-7842-45b4-b528-5a54d2877d00"
+  }
+}

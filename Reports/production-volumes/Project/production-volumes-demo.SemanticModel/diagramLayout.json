@@ -1,0 +1,230 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 768.70197044334338,
+        "y": 28732.372355343436
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 3432.0570031060979,
+            "y": 28711.957488367887
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "361b7ee0-2d2d-4532-8481-cad372b429bd",
+          "size": {
+            "height": 282.10067896491739,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 3765.2323460042867,
+            "y": 29095.406378990239
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "a6551ed6-9d78-43b9-aa5f-7e51e74f30b8",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 1479.7909422087464,
+            "y": 29115.741541283907
+          },
+          "nodeIndex": "Plan",
+          "nodeLineageTag": "a0afc3c2-bff3-4ccb-9f47-0c0f9541c0ac",
+          "size": {
+            "height": 179.30469537906811,
+            "width": 235.68344649415292
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 3456.2572397609083,
+            "y": 29454.948290157507
+          },
+          "nodeIndex": "BrandName",
+          "nodeLineageTag": "4ee4fb41-40b2-44b9-b7db-1a0fbe3d7ae7",
+          "size": {
+            "height": 225.92835425727242,
+            "width": 234
+          },
+          "zIndex": 23
+        },
+        {
+          "location": {
+            "x": 3452.2548758836961,
+            "y": 29726.089531493661
+          },
+          "nodeIndex": "FMD",
+          "nodeLineageTag": "6ac530ef-653b-4be6-8295-8c58230df2d6",
+          "size": {
+            "height": 184.89253138590834,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1750.9540787571948,
+            "y": 29116.549226953313
+          },
+          "nodeIndex": "Finance Plan",
+          "nodeLineageTag": "af00af3a-60ae-4630-84b3-fa2bb5db8b36",
+          "size": {
+            "height": 184.49686340556946,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 3768.1410792329966,
+            "y": 28922.489500914264
+          },
+          "nodeIndex": "Last Refresh date",
+          "nodeLineageTag": "b6ff0a16-1b64-4efd-9a11-198f3bbdd058",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 937.83084533821682,
+            "y": 29111.893464549084
+          },
+          "nodeIndex": "Comments BI",
+          "nodeLineageTag": "d70c9ed5-3af3-4210-8987-72ec8d5358a5",
+          "size": {
+            "height": 177.68344649415292,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1210.1819144033489,
+            "y": 29113.730394310627
+          },
+          "nodeIndex": "ProdPlan_Fact",
+          "nodeLineageTag": "bac117c2-7287-424a-b071-e84978d724ca",
+          "size": {
+            "height": 176.37767809638365,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 3765.3056163512042,
+            "y": 28715.589860263426
+          },
+          "nodeIndex": "Alarms_Slicer",
+          "nodeLineageTag": "fd9e0b0b-565b-4ed3-b8de-514a49f3b4b3",
+          "size": {
+            "height": 185.66892988305813,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 3763.0562149876127,
+            "y": 29262.419660360509
+          },
+          "nodeIndex": "_Measues_SMD",
+          "nodeLineageTag": "f44d70e1-e457-465b-828e-2bd2d0948a7e",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 3463.0731649292597,
+            "y": 30428.937898877222
+          },
+          "nodeIndex": "Line_Alt",
+          "nodeLineageTag": "7fa30ffb-cc66-4580-a37b-bacd09e77670",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 3140.3804763571593,
+            "y": 29107.638853956672
+          },
+          "nodeIndex": "Motohours",
+          "nodeLineageTag": "138cd133-296f-4147-8682-28157321918d",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 3763.2318684440725,
+            "y": 29761.854631879178
+          },
+          "nodeIndex": "Smart_Motohours",
+          "nodeLineageTag": "1363745a-eaf0-45c7-bd18-301554fae61c",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 3758.0924261358136,
+            "y": 29962.394675006632
+          },
+          "nodeIndex": "AMO",
+          "nodeLineageTag": "8123c6bc-b6da-4f94-b452-8fc3be5bcd12",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 24
+        },
+        {
+          "location": {
+            "x": 654.794893093715,
+            "y": 29110.795599614161
+          },
+          "nodeIndex": "Monthly",
+          "nodeLineageTag": "4a61733c-eedb-439b-a7f9-738614e33b3f",
+          "size": {
+            "height": 178.54694465787179,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 42.148974824812186,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

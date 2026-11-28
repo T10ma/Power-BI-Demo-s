@@ -1,0 +1,122 @@
+table OverWorking
+	lineageTag: 7d3f4cc4-d2b8-416d-b4a3-b7e5bc60db31
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d71bbb7-4285-4101-a0b4-0f9c662c291a
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Працівник
+		dataType: string
+		lineageTag: d012dc9f-4e10-443f-9547-3ae414d77614
+		summarizeBy: none
+		sourceColumn: Працівник
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Лінійний керівник'
+		dataType: string
+		lineageTag: 74a5be6c-f75e-4032-bc4a-0653f309cc9b
+		summarizeBy: none
+		sourceColumn: Лінійний керівник
+
+		annotation SummarizationSetBy = Automatic
+
+	column Підрозділ
+		dataType: string
+		lineageTag: ac49c614-e1c6-464d-b392-509b9cd00174
+		summarizeBy: none
+		sourceColumn: Підрозділ
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Не відпрацьовано, годин'
+		dataType: double
+		formatString: 0
+		lineageTag: 0871e6af-716d-4377-ab2b-18495f0cc85a
+		summarizeBy: sum
+		sourceColumn: Не відпрацьовано, годин
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear = 'OverWorking'[Year] & "." & 'OverWorking'[MonthNumber]
+		lineageTag: d4a2ca0b-1d43-4387-b6c4-510de93a1751
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber =
+			
+			SWITCH(
+			    TRUE(),
+			    'OverWorking'[Month] = "Січень", "01",
+			    'OverWorking'[Month] = "Лютий", "02",
+			    'OverWorking'[Month] = "Березень", "03",
+			    'OverWorking'[Month] = "Квітень", "04",
+			    'OverWorking'[Month] = "Травень", "05",
+			    'OverWorking'[Month] = "Червень", "06",
+			    'OverWorking'[Month] = "Липень", "07",
+			    'OverWorking'[Month] = "Серпень", "08",
+			    'OverWorking'[Month] = "Вересень", "09",
+			    'OverWorking'[Month] = "Жовтень", "10",
+			    'OverWorking'[Month] = "Листопад", "11",
+			    'OverWorking'[Month] = "Грудень", "12",
+			    BLANK()
+			)
+		dataType: string
+		lineageTag: 9260dc18-334e-4202-b6b1-980dfb5454b9
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dep ENG'
+		dataType: string
+		lineageTag: ab8f823e-50c5-4bf5-955c-a34b123c3b55
+		summarizeBy: none
+		sourceColumn: Dep ENG
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date = DATE('OverWorking'[Year], 'OverWorking'[MonthNumber], 1)
+		formatString: Short Date
+		lineageTag: 2f948893-4fd1-4581-9774-8e3fa0a5245d
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: e3cc1575-b048-4187-bbd5-b54141f9d822
+			defaultHierarchy: LocalDateTable_a9332ec8-a917-4334-b1b1-1f4c7e6716fb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 839dffbd-701f-4974-97f6-20a8d6dc9b53
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition OverWorking = m
+		mode: import
+		queryGroup: OverWorking
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Overworking", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Year", Int64.Type}, {"Months", type text}, {"Працівник", type text}, {"Лінійний керівник", type text}, {"Підрозділ", type text}, {"Не відпрацьовано, годин", type number}, {"Dep ENG", type text}}, "en-US"),
+				  #"Renamed columns" = Table.RenameColumns(#"Changed column type", {{"Months", "Month"}})
+				in
+				 #"Renamed columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

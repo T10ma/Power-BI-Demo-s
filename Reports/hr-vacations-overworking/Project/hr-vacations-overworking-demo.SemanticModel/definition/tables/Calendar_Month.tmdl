@@ -1,0 +1,128 @@
+table Calendar_Month
+	lineageTag: ae336426-7798-4ba0-b21c-f20462f0d5cd
+
+	column Value
+		formatString: 0
+		lineageTag: bf7f5aaf-fb8f-4668-b26a-d93a92e57a0e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear
+		lineageTag: 8aa9c960-23bc-41ad-bb1d-dea63527d533
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthYear]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 816d6789-ed05-481e-829b-d1308fc5a881
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		formatString: 0
+		lineageTag: c0dd4b12-ea62-4d47-a86b-0f94b575b1ed
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName = FORMAT(DATE('Calendar_Month'[Year],'Calendar_Month'[Month],1), "mmmm")
+		lineageTag: a9dc4988-cc7b-4c0a-9bc1-2ed422a79e80
+		summarizeBy: none
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName_Year = FORMAT(DATE('Calendar_Month'[Year], 'Calendar_Month'[Month], 1), "yyyy mmmm")
+		lineageTag: e130f2bb-1b82-4ac8-b593-ee2c8f4111ef
+		summarizeBy: none
+		sortByColumn: MonthYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scope_Date_Overworking =
+			
+			VAR MINDate = MIN('OverWorking'[MonthYear])
+			VAR MAXDate = MAX('OverWorking'[MonthYear])
+			
+			RETURN IF(
+			    'Calendar_Month'[MonthYear] <= MaxDate &&
+			    'Calendar_Month'[MonthYear] >= MinDate ,
+			    TRUE(),
+			    FALSE()
+			)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 28a412f9-b8e5-4876-9966-d8f0f05e82f0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date = DATE('Calendar_Month'[Year], 'Calendar_Month'[Month], 1)
+		formatString: Short Date
+		lineageTag: ac924ce5-bd9f-4dac-b75b-1aa8a1f1254e
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 38106a04-302d-4255-b3f9-8355b25a61d3
+			defaultHierarchy: LocalDateTable_417557b6-fc7d-4b3d-be63-6fa13675af3a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scope_Date_Vacations =
+			
+			VAR MINDate = MIN('Vacations'[MonthYear])
+			VAR MAXDate = MAX('Vacations'[MonthYear])
+			
+			RETURN IF(
+			    'Calendar_Month'[MonthYear] <= MaxDate &&
+			    'Calendar_Month'[MonthYear] >= MinDate ,
+			    TRUE(),
+			    FALSE()
+			)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3f579749-0fee-4c86-a007-e7091e8ae1b6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar_Month = calculated
+		mode: import
+		source = ```
+				
+				VAR StartYear = 2024
+				VAR StartMonth = 1
+				VAR EndYear = YEAR(TODAY()) + 5
+				VAR EndMonth = MONTH(TODAY())
+				VAR TotalMonths =
+				    (EndYear - StartYear) * 12 +
+				    (EndMonth - StartMonth)
+				
+				RETURN
+				ADDCOLUMNS(
+				    GENERATESERIES(0, TotalMonths),
+				    "MonthYear",
+				        FORMAT(
+				            EDATE(DATE(StartYear, StartMonth, 1), [Value]),
+				            "yyyy.mm"
+				        ),
+				    "Year",
+				        YEAR( EDATE(DATE(StartYear, StartMonth, 1), [Value]) ),
+				    "Month",
+				        MONTH( EDATE(DATE(StartYear, StartMonth, 1), [Value]) )
+				)
+				
+				```
+
+	annotation PBI_Id = 596e988983a94c7bba356d68b2e81fa3
+

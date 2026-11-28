@@ -1,0 +1,22 @@
+table Test_Prev_Year
+	lineageTag: d741bf96-1147-4636-8377-70d7384e83bb
+
+	column Month
+		lineageTag: 4bcf58c2-aeac-4a30-9077-5d7e738ff335
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Vacations[Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Test_Prev_Year = calculated
+		mode: import
+		source =
+				CALCULATETABLE(
+				            VALUES('Vacations'[Month]),
+				            ALL('Vacations'[Month]),
+				            'Vacations'[Year] = MAX('Vacations'[Year]) - 1
+				        )
+
+	annotation PBI_Id = 5887d007095e440089879918f5e0a039
+

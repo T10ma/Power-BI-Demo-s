@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "8dd7a4b3cc6058845540",
+  "position": {
+    "x": 568,
+    "y": 216,
+    "z": 3000,
+    "height": 488,
+    "width": 544,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProdPlan_Fact_"
+                    }
+                  },
+                  "Property": "Basic start date"
+                }
+              },
+              "queryRef": "ProdPlan_Fact_.Basic start date",
+              "nativeQueryRef": "Basic start date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProdPlan_Fact_"
+                    }
+                  },
+                  "Property": "Production Version"
+                }
+              },
+              "queryRef": "ProdPlan_Fact_.Production Version",
+              "nativeQueryRef": "Production Version"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ProdPlan_Fact_"
+                        }
+                      },
+                      "Property": "Confirmed quantity (GMEIN)"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ProdPlan_Fact_.Confirmed quantity (GMEIN))",
+              "nativeQueryRef": "Sum of Confirmed quantity (GMEIN)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

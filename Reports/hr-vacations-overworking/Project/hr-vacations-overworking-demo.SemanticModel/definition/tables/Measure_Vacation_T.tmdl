@@ -1,0 +1,76 @@
+table Measure_Vacation_T
+	lineageTag: 30a7c971-5326-466a-8ec9-916df322fb13
+
+	measure Count_Vacations_Current_More28 =
+			CALCULATE(
+			    COUNTROWS('Vacations'),
+			    FILTER(
+			        'Vacations',
+			        'Vacations'[MonthYear] = MAX('Vacations'[MonthYear]) &&
+			        'Vacations'[Відпусток] > 28
+			    )
+			)
+		formatString: 0
+		lineageTag: f269ee51-dd38-492a-b06e-b7bb10633e43
+
+	measure Count_Vacations_Current_Minus = ```
+			CALCULATE(
+			    COUNTROWS('Vacations'),
+			    FILTER(
+			        'Vacations',
+			        'Vacations'[MonthYear] = MAX('Vacations'[MonthYear]) &&
+			        'Vacations'[Відпусток] < 0 
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 516a1bab-d659-4294-870b-a025c34bf5d5
+
+	measure AVG_Vacation_Current =
+			CALCULATE(
+			    AVERAGE('Vacations'[Відпусток]),
+			    FILTER(
+			        'Vacations',
+			        'Vacations'[MonthYear] = MAX('Vacations'[MonthYear])
+			    )
+			)
+		lineageTag: bac98561-678f-4921-8f1e-5de788ba8d58
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Balance_Vacation_Current =
+			CALCULATE(
+			    SUM('Vacations'[Відпусток]),
+			    FILTER(
+			        'Vacations',
+			        'Vacations'[MonthYear] = MAX('Vacations'[MonthYear])
+			    )
+			)
+		formatString: 0
+		lineageTag: f831d8af-b0ec-469b-9c2c-1cf75c06276d
+
+	measure Count_Employee =
+			CALCULATE(
+			    COUNTROWS('Vacations'),
+			    FILTER(
+			        'Vacations',
+			        'Vacations'[MonthYear] = MAX('Vacations'[MonthYear])
+			    )
+			)
+		formatString: 0
+		lineageTag: 042a9a2d-843d-441e-9df7-63cd947207c4
+
+	partition Measure_Vacation_T = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

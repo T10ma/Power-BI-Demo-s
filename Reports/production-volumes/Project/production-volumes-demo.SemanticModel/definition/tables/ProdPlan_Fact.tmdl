@@ -1,0 +1,171 @@
+table ProdPlan_Fact
+	lineageTag: bac117c2-7287-424a-b071-e84978d724ca
+
+	column Plant
+		dataType: string
+		lineageTag: 01698f4a-b2e2-422d-8801-e6023a96c5c9
+		summarizeBy: none
+		sourceColumn: Plant
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prodn Supervisor'
+		dataType: string
+		lineageTag: 042c4db0-16ac-45b3-8d99-ea3536950f5f
+		summarizeBy: none
+		sourceColumn: Prodn Supervisor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Production Version'
+		dataType: string
+		lineageTag: d72166d6-fc74-4c55-a734-af7969be3a36
+		summarizeBy: none
+		sourceColumn: Production Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: a427e3d3-3e96-44a3-8650-38d8de4d1b4b
+		summarizeBy: sum
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Material description'
+		dataType: string
+		lineageTag: 5f3ad6be-a82c-4559-96ce-940c80c47065
+		summarizeBy: none
+		sourceColumn: Material description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Material Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 64e18276-712f-42b4-8bfe-57457da9a2b5
+		summarizeBy: sum
+		sourceColumn: Material Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Basic start date'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9611d3e7-2fc5-403e-a645-4b647f209be2
+		summarizeBy: none
+		sourceColumn: Basic start date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Order quantity (GMEIN)'
+		dataType: double
+		formatString: 0
+		lineageTag: 73674073-b0da-45a9-a694-461113573e38
+		summarizeBy: sum
+		sourceColumn: Order quantity (GMEIN)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Confirmed quantity (GMEIN)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2c1cd630-fc5c-4a9c-8063-c59e5215c814
+		summarizeBy: sum
+		sourceColumn: Confirmed quantity (GMEIN)
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProdPeriod = ```
+			
+			IF(
+			    DAY('ProdPlan_Fact'[Basic start date]) <= 14, 
+			    FORMAT(MONTH('ProdPlan_Fact'[Basic start date]), "00") & ".1", 
+			    FORMAT(MONTH('ProdPlan_Fact'[Basic start date]), "00") & ".2"
+			)
+			```
+		lineageTag: 7cc96fd1-f5a1-439d-a28b-7e51adf61427
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category = ```
+			
+			IF ('ProdPlan_Fact'[Prodn Supervisor] = "FMD", "Фільтри", 
+			    IF ('ProdPlan_Fact'[Prodn Supervisor] = "SMD", 
+			        IF ('ProdPlan_Fact'[Production Version] = "SD25", "ТВЕН", "Сигарети"),
+			        IF ('ProdPlan_Fact'[Prodn Supervisor] = "PMD",
+			            IF (SEARCH("FTUA", 'ProdPlan_Fact'[Material Description], 1, 0) > 0, "Різаний тютюн THP", "Різаний тютюн"), 
+			            BLANK()
+			        )
+			    )
+			)
+			
+			```
+		lineageTag: 026ab7c4-48af-4724-be95-da1140ae1d5d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MD&Line
+		dataType: string
+		lineageTag: d9789695-01b3-4074-96f3-728ae7e879ed
+		summarizeBy: none
+		sourceColumn: MD&Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 0b993c30-00a3-40d6-81cd-40f30e9002b3
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loc/Exp
+		dataType: string
+		lineageTag: 2ad1c88f-765d-4bf6-bbf1-21fde7b2a437
+		summarizeBy: none
+		sourceColumn: Loc/Exp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: double
+		lineageTag: b4d11d2f-6a35-4f6c-ad1e-5000d0044cdb
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Brand1
+		dataType: string
+		lineageTag: 0897b32a-4ed2-494a-a15c-d6e34f777b58
+		summarizeBy: none
+		sourceColumn: Brand1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProdPlan_Fact = m
+		mode: import
+		queryGroup: Plan/Fact
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "ProdPlan_Fact", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Plant", type text}, {"Prodn Supervisor", type text}, {"Production Version", type text}, {"Order", Int64.Type}, {"Material description", type text}, {"Material Number", Int64.Type}, {"Basic start date", type date}, {"Order quantity (GMEIN)", type number}, {"Brand1", type text}, {"Confirmed quantity (GMEIN)", type number}, {"MD&Line", type text}, {"Description", type text}, {"Loc/Exp", type text}, {"Month", type number}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

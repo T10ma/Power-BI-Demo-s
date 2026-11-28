@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d4102382230040b6b6d2",
+  "position": {
+    "x": 19.984387197501952,
+    "y": 103.91881342701015,
+    "z": 7000,
+    "height": 72.943013270882133,
+    "width": 923.27868852459017,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Slicers FMD",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

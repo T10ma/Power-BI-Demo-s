@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 566.16213501433765,
+        "y": 7567.2648733863944
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1939.9186537862311,
+            "y": 8053.8764324369849
+          },
+          "nodeIndex": "Table_measure",
+          "nodeLineageTag": "155a304f-8abb-471f-acd5-e016538c7d57",
+          "size": {
+            "height": 124,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1188.535497937587,
+            "y": 8022.60657945749
+          },
+          "nodeIndex": "Main",
+          "nodeLineageTag": "79d3be4d-11c9-49ab-bb76-73c1363b351a",
+          "size": {
+            "height": 180.68068200000016,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1942.6295146318378,
+            "y": 7545.5263738353478
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "9d379423-da8e-4a48-b8c4-9652166555d2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1955.5051726551358,
+            "y": 8420.9948423237984
+          },
+          "nodeIndex": "Vocabulary Main",
+          "nodeLineageTag": "20431141-d5cc-4242-aa5c-5828f9451eff",
+          "size": {
+            "height": 178.90912099999991,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 877.601175787042,
+            "y": 8028.9421306036793
+          },
+          "nodeIndex": "Commercial EE",
+          "nodeLineageTag": "2a0c61b7-709a-41f7-ab53-07fbf3dffe2b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1927.7104366551357,
+            "y": 7100.8975251157326
+          },
+          "nodeIndex": "Teble_measure_EE",
+          "nodeLineageTag": "94018b08-c954-413a-aae3-be5b65de2d67",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1479.9291098742642,
+            "y": 8020.2945988808378
+          },
+          "nodeIndex": "Daily Water",
+          "nodeLineageTag": "e5f239f1-b5b6-480f-9ad5-2d113af7330a",
+          "size": {
+            "height": 182.18488860284288,
+            "width": 234
+          },
+          "zIndex": 2
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 79.553182037699912,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

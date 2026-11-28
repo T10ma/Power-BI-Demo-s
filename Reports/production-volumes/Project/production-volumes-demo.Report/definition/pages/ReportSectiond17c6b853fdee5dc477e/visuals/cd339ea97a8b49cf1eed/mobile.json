@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.9.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 803,
+    "z": 13000,
+    "height": 338,
+    "width": 324,
+    "tabOrder": 13000
+  },
+  "objects": {
+    "values": [
+      {
+        "properties": {
+          "fontSize": {
+            "expr": {
+              "Literal": {
+                "Value": "10D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "columnHeaders": [
+      {
+        "properties": {
+          "fontSize": {
+            "expr": {
+              "Literal": {
+                "Value": "11D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "rowHeaders": [
+      {
+        "properties": {
+          "fontSize": {
+            "expr": {
+              "Literal": {
+                "Value": "10D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "rowTotal": [
+      {
+        "properties": {
+          "fontSize": {
+            "expr": {
+              "Literal": {
+                "Value": "11D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "columnWidth": [
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "84.37949331690986D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "BrandName.Line"
+        }
+      },
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "59D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "_Measures.Plan"
+        }
+      },
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "51.44036832495119D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "_Measures.Fact"
+        }
+      },
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "59D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "_Measures.ProdPlan"
+        }
+      },
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "51D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "_Measures.Diff SMD Week 2"
+        }
+      },
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "51.80374186135328D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "_Measures.% With Prod SMD Daily"
+        }
+      },
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "98.75760670752328D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "_Measues_SMD.Stock Duration, days"
+        }
+      }
+    ],
+    "subTotals": [],
+    "grid": [],
+    "columnTotal": [],
+    "columnFormatting": []
+  }
+}

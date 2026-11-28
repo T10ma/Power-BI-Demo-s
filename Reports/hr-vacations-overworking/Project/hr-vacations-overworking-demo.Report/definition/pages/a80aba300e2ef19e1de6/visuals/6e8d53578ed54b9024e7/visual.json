@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "6e8d53578ed54b9024e7",
+  "position": {
+    "x": 8,
+    "y": 164,
+    "z": 4000,
+    "height": 48,
+    "width": 152.49999999999986,
+    "tabOrder": 8000
+  },
+  "visualGroup": {
+    "displayName": "Overwork vs Prev. Month",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "ad4b916bce9eed43b243"
+}

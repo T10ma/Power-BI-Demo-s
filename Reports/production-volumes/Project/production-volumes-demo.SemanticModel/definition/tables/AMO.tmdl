@@ -1,0 +1,36 @@
+table AMO
+	lineageTag: 8123c6bc-b6da-4f94-b452-8fc3be5bcd12
+
+	column Line
+		dataType: string
+		lineageTag: 7e902a0f-c2aa-4059-9bf1-64d2b45a4030
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AMO, TH'
+		dataType: int64
+		formatString: 0
+		lineageTag: 03b5495a-ad2c-4508-8c81-c4b2769093ae
+		summarizeBy: sum
+		sourceColumn: AMO, TH
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AMO = m
+		mode: import
+		queryGroup: AMO
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "AMO", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Line", type text}, {"AMO, TH", Int64.Type}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

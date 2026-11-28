@@ -1,0 +1,191 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "9251909fe6449623528b",
+  "displayName": "Heat",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter3ff4213ddbf5aef8675d",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Vocabulary Main"
+              }
+            },
+            "Property": "Тип енергоресурсу"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "v",
+              "Entity": "Vocabulary Main",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "v"
+                          }
+                        },
+                        "Property": "Тип енергоресурсу"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Тепло'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true,
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 0,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 2,
+                    "Percent": -0.5
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "f7f1a9b10a15cba4883e",
+      "target": "8afaadd54c79c0ee4450",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f7f1a9b10a15cba4883e",
+      "target": "af5e2d9249d641d38b99",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8afaadd54c79c0ee4450",
+      "target": "f7f1a9b10a15cba4883e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "af5e2d9249d641d38b99",
+      "target": "f7f1a9b10a15cba4883e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8afaadd54c79c0ee4450",
+      "target": "af5e2d9249d641d38b99",
+      "type": "DataFilter"
+    },
+    {
+      "source": "af5e2d9249d641d38b99",
+      "target": "f1924ee7b76e980b08b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "af5e2d9249d641d38b99",
+      "target": "b253173a066ea01090e8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "af5e2d9249d641d38b99",
+      "target": "9c3dc00f06e5e1ac076a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9dc1384100b0c01b526b",
+      "target": "af5e2d9249d641d38b99",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f7f1a9b10a15cba4883e",
+      "target": "f1924ee7b76e980b08b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f7f1a9b10a15cba4883e",
+      "target": "9c3dc00f06e5e1ac076a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30bbf1fe209703802d40",
+      "target": "f1924ee7b76e980b08b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30bbf1fe209703802d40",
+      "target": "9c3dc00f06e5e1ac076a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "342f0ade5bb5027d9015",
+      "target": "9c3dc00f06e5e1ac076a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "342f0ade5bb5027d9015",
+      "target": "f1924ee7b76e980b08b0",
+      "type": "NoFilter"
+    }
+  ]
+}

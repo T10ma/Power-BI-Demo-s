@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "90c67b97b2481b76c689",
+  "position": {
+    "x": 1096,
+    "y": 88,
+    "z": 2000,
+    "height": 64,
+    "width": 184,
+    "tabOrder": 8000
+  },
+  "visualGroup": {
+    "displayName": "FMD",
+    "groupMode": "ScaleMode"
+  }
+}

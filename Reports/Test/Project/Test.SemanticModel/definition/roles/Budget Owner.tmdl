@@ -1,7 +1,0 @@
-role 'Budget Owner'
-	modelPermission: read
-
-	tablePermission 'Budget 2026' = [Cost Bucket] <> "People Cost"
-
-	annotation PBI_Id = eec96d2d3ea64247ae8627cce7d09410
-

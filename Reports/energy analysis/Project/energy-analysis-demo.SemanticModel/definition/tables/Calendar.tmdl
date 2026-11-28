@@ -1,0 +1,98 @@
+table Calendar
+	lineageTag: 9d379423-da8e-4a48-b8c4-9652166555d2
+
+	column Date
+		formatString: Short Date
+		lineageTag: 4ac81c7b-d697-4bb3-812e-c42f6ee40682
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: eaaa7cc6-0afa-4813-a8ab-b2dddfc48f72
+			defaultHierarchy: LocalDateTable_ebe5ee72-a68a-4536-b0d7-658f3270feab.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForReportFiltering = ```
+			
+			VAR StartDate = MIN(Main[Date])
+			VAR EndDate = MAX(Main[Date])
+			RETURN
+			IF(
+			    'Calendar'[Date] >= StartDate && 'Calendar'[Date] <= EndDate,
+			    TRUE(),
+			    FALSE()
+			)
+			
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ec6f88b4-b1b7-4480-8d08-6b525e7577a9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = DAY('Calendar'[Date])
+		formatString: 0
+		lineageTag: 7012485a-6319-4b69-9fdf-b7f13abb055a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForYesterday =
+			
+			VAR Yesterday = TODAY() - 1
+			RETURN
+			IF(
+			    'Calendar'[Date] = Yesterday,
+			    TRUE(),
+			    FALSE()
+			)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 00dccb68-4260-4d9d-836d-ad32c4cbc950
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week = WEEKNUM('Calendar'[Date])
+		formatString: 0
+		lineageTag: ce5ef66d-7875-4a60-b78b-b4ffe662fffd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week K' = "W" & " " & 'Calendar'[Week]
+		lineageTag: 743c282c-fc10-4c16-a123-13fa15e6ec1b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('Calendar'[Date])
+		formatString: 0
+		lineageTag: 2ad25a5f-bfc0-4f07-ae0e-ac2c8bbfc4bd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: 7262cd90-fbd8-49d9-bacb-f155c4672930
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_word = FORMAT('Calendar'[Date], "mmm")
+		lineageTag: fadceb3c-f1da-41e9-bb9d-7a685823c273
+		summarizeBy: none
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDARAUTO()
+
+	annotation PBI_Id = c4d761d1fd544a5eb96dfaabd473d224
+

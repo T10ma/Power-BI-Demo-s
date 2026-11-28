@@ -1,0 +1,153 @@
+table Main
+	lineageTag: 79d3be4d-11c9-49ab-bb76-73c1363b351a
+
+	column Лічильник
+		dataType: string
+		lineageTag: 3d87f9c6-c94b-4f18-ba1e-6933190517aa
+		summarizeBy: none
+		sourceColumn: Лічильник
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Тип енергоресурсу'
+		dataType: string
+		lineageTag: 2c720664-898f-42fd-9729-cccccabb8fe5
+		summarizeBy: none
+		sourceColumn: Тип енергоресурсу
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsInVocabulary =
+			
+			IF(
+			    CONTAINS('Vocabulary Main', 'Vocabulary Main'[Лічильник], 'Main'[Лічильник]),
+			    TRUE(),
+			    FALSE()
+			)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 19cb0a45-48e8-4425-8de5-17c5c6af785a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time
+		dataType: dateTime
+		formatString: Short Time
+		lineageTag: 3ed63216-9b86-4a0e-b7e2-07c16e65f564
+		summarizeBy: none
+		sourceColumn: Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column DateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bd27dcfe-3259-4591-bc68-8946b268ac59
+		summarizeBy: none
+		sourceColumn: DateTime
+
+		variation Variation
+			isDefault
+			relationship: f561f3a3-152f-4331-8ffd-817b3bd2a204
+			defaultHierarchy: LocalDateTable_3eff6e38-4910-410b-97ab-698feb333553.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price EE'
+		dataType: double
+		lineageTag: 9bb0e2b3-c2af-48ed-baa1-c0df303feff6
+		summarizeBy: sum
+		sourceColumn: Price EE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost EE'
+		dataType: double
+		lineageTag: b53ae76b-d22c-4849-8752-447541f17ea9
+		summarizeBy: sum
+		sourceColumn: Cost EE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Price relevant EE' =
+			IF(
+			    'Main'[Лічильник] = "Територія №2" ||
+			    'Main'[Лічильник] = "Територія № 3" ||
+			    'Main'[Лічильник] = "Територія № 4",
+			    ('Main'[Price EE] * 0.97) + [tariff_OCP] + [tariff_rozpodil_2],
+			    ('Main'[Price EE] * 0.97) + [tariff_OCP] + [tariff_rozpodil]
+			)
+		lineageTag: b7177168-210c-43b1-816c-1cc7edc4cde7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost relevant EE' = 'Main'[Value] * 'Main'[Price relevant EE]
+		lineageTag: 7f0bb554-f2dc-443d-a763-846b9b6843c3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e298659e-6aca-4d2e-8d20-842159a3d584
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column назва
+		dataType: string
+		lineageTag: 6cc5936f-3770-4f34-8c81-1fffcd11c762
+		summarizeBy: none
+		sourceColumn: назва
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Одиниця виміру'
+		dataType: string
+		lineageTag: 47e5cadf-8da0-4afd-b20d-1d2735d14e88
+		summarizeBy: none
+		sourceColumn: Одиниця виміру
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: d82d2be8-c94f-41c7-8d5c-ea07b83b9a38
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Main = m
+		mode: import
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Main", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Лічильник", type text}, {"Date", type date}, {"назва", type text}, {"Тип енергоресурсу", type text}, {"Одиниця виміру", type text}, {"IsInVocabulary", type logical}, {"Value", type number}, {"Time", type time}, {"DateTime", type datetime}, {"Price EE", type number}, {"Cost EE", type number}, {"Price relevant EE", type number}, {"Cost relevant EE", type number}}, "en-US"),
+				  #"Removed columns" = Table.RemoveColumns(#"Changed column type", {"IsInVocabulary", "Price relevant EE", "Cost relevant EE"})
+				in
+				 #"Removed columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

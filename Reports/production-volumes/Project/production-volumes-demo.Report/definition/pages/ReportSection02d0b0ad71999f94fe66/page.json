@@ -1,0 +1,245 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection02d0b0ad71999f94fe66",
+  "displayName": "Daily SMD",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter32f811f839b81dc29508",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ProdPlan_Fact"
+              }
+            },
+            "Property": "Prodn Supervisor"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "ProdPlan_Fact",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "Prodn Supervisor"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'SMD'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      },
+      {
+        "name": "Filtere3ea713d1da8eec50427",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Plan"
+              }
+            },
+            "Property": "Prodn Supervisor"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "Plan",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "Prodn Supervisor"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'SMD'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      }
+    ]
+  },
+  "objects": {
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#ffffff'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "81D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "7214e66aec390dceaa5e",
+      "target": "97a1a4631d2670326ac9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bc33196ba8453985cc48",
+      "target": "97a1a4631d2670326ac9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "09d985fb253df578ff2e",
+      "target": "39bd2b7b854ca124e974",
+      "type": "NoFilter"
+    },
+    {
+      "source": "09d985fb253df578ff2e",
+      "target": "71662f1fda1c3bc83813",
+      "type": "NoFilter"
+    },
+    {
+      "source": "09d985fb253df578ff2e",
+      "target": "df2bc1ee741027d4bcfc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a4ff79be19cd397da529",
+      "target": "c774ec3966360f6ec38f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a4ff79be19cd397da529",
+      "target": "09d985fb253df578ff2e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c774ec3966360f6ec38f",
+      "target": "a4ff79be19cd397da529",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c774ec3966360f6ec38f",
+      "target": "c4cff14f41ab321881cf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "09d985fb253df578ff2e",
+      "target": "a4ff79be19cd397da529",
+      "type": "NoFilter"
+    },
+    {
+      "source": "09d985fb253df578ff2e",
+      "target": "240aaa10402ca85a453c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "09d985fb253df578ff2e",
+      "target": "350553eb20779a674215",
+      "type": "NoFilter"
+    },
+    {
+      "source": "09d985fb253df578ff2e",
+      "target": "ab1aa2c3c1acb207db6b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "df2bc1ee741027d4bcfc",
+      "target": "ab1aa2c3c1acb207db6b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "09d985fb253df578ff2e",
+      "target": "85352787e01e75b24444",
+      "type": "DataFilter"
+    },
+    {
+      "source": "09d985fb253df578ff2e",
+      "target": "c4cff14f41ab321881cf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a4ff79be19cd397da529",
+      "target": "c4cff14f41ab321881cf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "df2bc1ee741027d4bcfc",
+      "target": "c4cff14f41ab321881cf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "df2bc1ee741027d4bcfc",
+      "target": "a4ff79be19cd397da529",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+table FMD
+	lineageTag: 6ac530ef-653b-4be6-8295-8c58230df2d6
+
+	column Description
+		dataType: string
+		lineageTag: 61a6a9e4-27f7-4166-988a-812d9c43aa70
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FR Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: f9407200-8048-4531-9880-076237276950
+		summarizeBy: count
+		sourceColumn: FR Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FR Description'
+		dataType: string
+		lineageTag: d497a756-356e-433c-9588-424bf935e093
+		summarizeBy: none
+		sourceColumn: FR Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 8853a15b-96ae-4ea3-943e-a78657f79012
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Local/Export
+		dataType: string
+		lineageTag: e5a1c796-3e2c-4bf6-ba7b-b6df70f1b0ac
+		summarizeBy: none
+		sourceColumn: Local/Export
+
+		annotation SummarizationSetBy = Automatic
+
+	column Caps/Non-caps
+		dataType: string
+		lineageTag: 7b75623d-a69c-48be-8daf-3fa1dbc5fec1
+		summarizeBy: none
+		sourceColumn: Caps/Non-caps
+
+		annotation SummarizationSetBy = Automatic
+
+	column BR/Multi
+		dataType: string
+		lineageTag: 0d8d6cbe-99ed-4e44-8653-711be46fca99
+		summarizeBy: none
+		sourceColumn: BR/Multi
+
+		annotation SummarizationSetBy = Automatic
+
+	column Group
+		dataType: string
+		lineageTag: e0a6bb06-f31b-4b97-8771-d937caa09d27
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column line
+		dataType: string
+		lineageTag: 83877334-f1ec-4fe4-b6d7-aa48d397cc5f
+		summarizeBy: none
+		sourceColumn: line
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FMD = m
+		mode: import
+		queryGroup: Vocabulary
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "FMD", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Description", type text}, {"FR Code", Int64.Type}, {"FR Description", type text}, {"line", type text}, {"Country", type text}, {"Local/Export", type text}, {"Caps/Non-caps", type text}, {"BR/Multi", type text}, {"Group", type text}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

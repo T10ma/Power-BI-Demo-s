@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "6ebd0acdd975b60419e7",
+  "position": {
+    "x": 0,
+    "y": 668.05970149253733,
+    "z": 14000,
+    "height": 51.940298507462686,
+    "width": 560.59701492537317,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "🟢 Green status — Produced according to plan or >",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "color": "#09124f"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "🟠 Orange status — Fact and prod. planned according to plan or >",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "color": "#09124f"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "🔴 Red status — Fact and prod. planned volume < plan",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "color": "#09124f"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'🟢 Green status — Produced according to plan or >\n\n🟠 Orange status — Fact and prod. planned according to plan or >\n\n🔴 Red status — Fact and prod. planned volume < plan'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

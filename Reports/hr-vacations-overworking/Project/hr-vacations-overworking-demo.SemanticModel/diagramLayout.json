@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 456.54994923385061,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 837.33376644733153,
+            "y": 877.86707112016359
+          },
+          "nodeIndex": "OverWorking",
+          "nodeLineageTag": "7d3f4cc4-d2b8-416d-b4a3-b7e5bc60db31",
+          "size": {
+            "height": 173,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1129.0852936881231,
+            "y": 874.61005037707616
+          },
+          "nodeIndex": "Vacations",
+          "nodeLineageTag": "e6fc4add-48a8-42a5-850d-22bc9b99f8cf",
+          "size": {
+            "height": 177,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1450.2901154442156,
+            "y": 620.68953283240842
+          },
+          "nodeIndex": "Calendar_Month",
+          "nodeLineageTag": "ae336426-7798-4ba0-b21c-f20462f0d5cd",
+          "size": {
+            "height": 179.48570418026895,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1727.8304859181872,
+            "y": 626.46097656200482
+          },
+          "nodeIndex": "Measure_Overtime_T",
+          "nodeLineageTag": "a5e17a73-1867-4c41-8fed-97eab10309ab",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1726.3288256862429,
+            "y": 801.17361015193489
+          },
+          "nodeIndex": "Measure_Vacation_T",
+          "nodeLineageTag": "30a7c971-5326-466a-8ec9-916df322fb13",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1174.4967194708556,
+            "y": 322.35676971647
+          },
+          "nodeIndex": "Test_Prev_Year",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 79.553182037699813,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

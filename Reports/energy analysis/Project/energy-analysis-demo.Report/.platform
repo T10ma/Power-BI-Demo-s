@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "energy-analysis-demo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "720dee0f-e474-478b-aca6-9e9a212ee540"
+  }
+}

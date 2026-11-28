@@ -1,0 +1,108 @@
+table 'Vocabulary Main'
+	lineageTag: 20431141-d5cc-4242-aa5c-5828f9451eff
+
+	column 'Тип енергоресурсу'
+		dataType: string
+		lineageTag: 093c33ed-3abf-425e-8c01-b74d09ab8f99
+		summarizeBy: none
+		sourceColumn: Тип енергоресурсу
+
+		annotation SummarizationSetBy = Automatic
+
+	column Відділ
+		dataType: string
+		lineageTag: 7e0efb66-16a2-42a6-9164-d69a3a96b92e
+		summarizeBy: none
+		sourceColumn: Відділ
+
+		annotation SummarizationSetBy = Automatic
+
+	column Процес
+		dataType: string
+		lineageTag: 5879ee21-b080-4126-b8f4-0b912538f7c8
+		summarizeBy: none
+		sourceColumn: Процес
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Одиниця обладнання'
+		dataType: string
+		lineageTag: cb51d44a-926c-4cb7-ba45-3c6270d32bea
+		summarizeBy: none
+		sourceColumn: Одиниця обладнання
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Підтип енергоресурсу'
+		dataType: string
+		lineageTag: 58d3758e-9ad8-4c53-a7cc-d8a7caf7dcac
+		summarizeBy: none
+		sourceColumn: Підтип енергоресурсу
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internal / Comercial (1/0)'
+		dataType: string
+		lineageTag: 9f0a12c1-5036-4881-9f0b-912f8526e322
+		summarizeBy: none
+		sourceColumn: Internal / Comercial (1/0)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Impact on production (1/0)'
+		dataType: string
+		lineageTag: f9cb0b6d-e7fc-44e0-96ff-75669262d293
+		summarizeBy: none
+		sourceColumn: Impact on production (1/0)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Таргет
+		dataType: int64
+		formatString: 0
+		lineageTag: 6950c72e-565a-4511-aeeb-8035466702de
+		summarizeBy: sum
+		sourceColumn: Таргет
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sum
+		dataType: int64
+		formatString: 0
+		lineageTag: 5800760d-bb93-44b0-858f-3b52ee1a36af
+		summarizeBy: sum
+		sourceColumn: Sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Обладнання
+		dataType: string
+		lineageTag: dfab0873-0dc5-4965-afb7-8349fd32925e
+		summarizeBy: none
+		sourceColumn: Обладнання
+
+		annotation SummarizationSetBy = Automatic
+
+	column Лічильник
+		dataType: string
+		lineageTag: 9e4f1732-1d19-495a-b8c2-138b1c6e4e32
+		summarizeBy: none
+		sourceColumn: Лічильник
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Vocabulary Main' = m
+		mode: import
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Vocabulary main", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Тип енергоресурсу", type text}, {"Відділ", type text}, {"Процес", type text}, {"Обладнання", type text}, {"Одиниця обладнання", type text}, {"Лічильник", type text}, {"Підтип енергоресурсу", type text}, {"Internal / Comercial (1/0)", type text}, {"Impact on production (1/0)", type text}, {"Таргет", Int64.Type}, {"Sum", Int64.Type}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

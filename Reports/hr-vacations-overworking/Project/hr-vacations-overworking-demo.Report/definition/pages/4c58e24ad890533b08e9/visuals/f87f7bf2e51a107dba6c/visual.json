@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "f87f7bf2e51a107dba6c",
+  "position": {
+    "x": 864,
+    "y": 440,
+    "z": 0,
+    "height": 280,
+    "width": 416,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Slicer Box",
+    "groupMode": "ScaleMode"
+  }
+}

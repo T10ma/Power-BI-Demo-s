@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ee06e5df5545623c95c2",
+  "displayName": "Water",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter3295ccd85724795d61e9",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Vocabulary Main"
+              }
+            },
+            "Property": "Тип енергоресурсу"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "v",
+              "Entity": "Vocabulary Main",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "v"
+                          }
+                        },
+                        "Property": "Тип енергоресурсу"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'ВОДА'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Вода'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 1,
+                    "Percent": 0.2
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 2,
+                    "Percent": -0.5
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "230dc6b5c54c9e84901f",
+      "target": "1b72b6c00bb644297848",
+      "type": "DataFilter"
+    },
+    {
+      "source": "230dc6b5c54c9e84901f",
+      "target": "b305812fa40d48c9b3b2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "1b72b6c00bb644297848",
+      "target": "230dc6b5c54c9e84901f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b305812fa40d48c9b3b2",
+      "target": "230dc6b5c54c9e84901f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1b72b6c00bb644297848",
+      "target": "b305812fa40d48c9b3b2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fe1aa57b8a6aed80adcd",
+      "target": "b305812fa40d48c9b3b2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "230dc6b5c54c9e84901f",
+      "target": "7ce2e6572174c7cbe297",
+      "type": "NoFilter"
+    },
+    {
+      "source": "230dc6b5c54c9e84901f",
+      "target": "9dc51f2fbdaaf85d0835",
+      "type": "NoFilter"
+    },
+    {
+      "source": "230dc6b5c54c9e84901f",
+      "target": "29601608f849da96a75a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "a38905b4d52b2a4f2d6e",
+      "target": "7ce2e6572174c7cbe297",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a38905b4d52b2a4f2d6e",
+      "target": "9dc51f2fbdaaf85d0835",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a5e29a3fe4d0a13bb1ba",
+      "target": "7ce2e6572174c7cbe297",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a5e29a3fe4d0a13bb1ba",
+      "target": "9dc51f2fbdaaf85d0835",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fe1aa57b8a6aed80adcd",
+      "target": "7ce2e6572174c7cbe297",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b305812fa40d48c9b3b2",
+      "target": "7ce2e6572174c7cbe297",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6a429cb11764a7487cfc",
+      "target": "7ce2e6572174c7cbe297",
+      "type": "NoFilter"
+    }
+  ]
+}

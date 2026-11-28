@@ -1,0 +1,104 @@
+table Fact
+	lineageTag: fda69b0d-b888-45e6-9595-649b8c005569
+
+	column Tab&Name = [Tab #] & " " & [Name]
+		lineageTag: 47a9fc3d-538d-4821-bb84-505c50605bca
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Year = FORMAT('Fact'[Date], "mmm.yyyy")
+		lineageTag: b480e48d-83ae-4dd0-b7d0-0c83bc1945a6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a934363f-0143-4933-afd9-64cf28295e40
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Години
+		dataType: int64
+		formatString: 0
+		lineageTag: aeeba9ea-f37a-4600-9a87-d6ee956bbe69
+		summarizeBy: sum
+		sourceColumn: Години
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Tab&Line
+		dataType: string
+		lineageTag: 688adce6-218e-47d1-90f9-14a0daf8d379
+		summarizeBy: none
+		sourceColumn: Tab&Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shift
+		dataType: double
+		lineageTag: bbc77d45-6175-4d18-b697-684c9da2d957
+		summarizeBy: sum
+		sourceColumn: Shift
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tab #'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8071c6ea-82bb-4280-9ca9-160c5788b66a
+		summarizeBy: sum
+		sourceColumn: Tab #
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: e769e8f1-e21e-4f28-8aea-b98f11503f6e
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		lineageTag: 84b65ada-6bd4-4f6d-b94d-39fb78e82a5c
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Old'
+		dataType: string
+		lineageTag: 2155996f-13f8-4614-a0b2-aa75809f1a09
+		summarizeBy: none
+		sourceColumn: Line Old
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact = m
+		mode: import
+		queryGroup: Final
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Fact", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Tab #", Int64.Type}, {"Name", type text}, {"Date", type date}, {"Години", Int64.Type}, {"Tab&Line", type text}, {"Line", type text}, {"Line Old", type text}, {"Shift", type number}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

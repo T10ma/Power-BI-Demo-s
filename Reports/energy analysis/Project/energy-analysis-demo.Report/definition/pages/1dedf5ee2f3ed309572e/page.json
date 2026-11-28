@@ -1,0 +1,454 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "1dedf5ee2f3ed309572e",
+  "displayName": "EE",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filtercfebe457a64b32e5365a",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Vocabulary Main"
+              }
+            },
+            "Property": "Тип енергоресурсу"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "v",
+              "Entity": "Vocabulary Main",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "v"
+                          }
+                        },
+                        "Property": "Тип енергоресурсу"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'ЕЕ'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      },
+      {
+        "name": "3ed503060adc3ea58f87",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Vocabulary Main"
+              }
+            },
+            "Property": "Одиниця обладнання"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "v",
+              "Entity": "Vocabulary Main",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "v"
+                              }
+                            },
+                            "Property": "Одиниця обладнання"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'DG-1'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'DG-2'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'DG-3'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'DG-4'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Kohler 2800'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'КРПЗ-35'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ДГУ-1'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ДГУ-2'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ДГУ-3'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ДГУ-4'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ТП76-B T2'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ТП76-C T1'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ТП76-D T1'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ТП76-D T2'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ТП76-E T1'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ТП76-E T2'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ТП76-А Т1'"
+                            }
+                          }
+                        ],
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'ТП76-B T1'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 2,
+                    "Percent": -0.5
+                  }
+                }
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "Literal": {
+                    "Value": "''"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 2,
+                    "Percent": -0.5
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "100D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "439f9ca5b50b4d3d6738",
+      "target": "ccbc18bf370d223cf7c9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "439f9ca5b50b4d3d6738",
+      "target": "58af3442579cfaf0fc59",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ccbc18bf370d223cf7c9",
+      "target": "439f9ca5b50b4d3d6738",
+      "type": "NoFilter"
+    },
+    {
+      "source": "58af3442579cfaf0fc59",
+      "target": "439f9ca5b50b4d3d6738",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ccbc18bf370d223cf7c9",
+      "target": "58af3442579cfaf0fc59",
+      "type": "DataFilter"
+    },
+    {
+      "source": "58af3442579cfaf0fc59",
+      "target": "b06cc201cc077cf3c974",
+      "type": "DataFilter"
+    },
+    {
+      "source": "439f9ca5b50b4d3d6738",
+      "target": "b06cc201cc077cf3c974",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b06cc201cc077cf3c974",
+      "target": "58af3442579cfaf0fc59",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b06cc201cc077cf3c974",
+      "target": "8a2c44b015a6861173f3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ff5a80c598c5671e5fe1",
+      "target": "58af3442579cfaf0fc59",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f898a088a2816882e2c5",
+      "target": "8a2c44b015a6861173f3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "439f9ca5b50b4d3d6738",
+      "target": "9ebbfb77f2c75b54e022",
+      "type": "NoFilter"
+    },
+    {
+      "source": "439f9ca5b50b4d3d6738",
+      "target": "09c99a1fde8b80c09723",
+      "type": "NoFilter"
+    },
+    {
+      "source": "89203f62624bf57755e9",
+      "target": "9ebbfb77f2c75b54e022",
+      "type": "NoFilter"
+    },
+    {
+      "source": "89203f62624bf57755e9",
+      "target": "09c99a1fde8b80c09723",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a01f24b69052469c153a",
+      "target": "9ebbfb77f2c75b54e022",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a01f24b69052469c153a",
+      "target": "09c99a1fde8b80c09723",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a2f72309f8fb266e1da9",
+      "target": "9ebbfb77f2c75b54e022",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a2f72309f8fb266e1da9",
+      "target": "09c99a1fde8b80c09723",
+      "type": "NoFilter"
+    },
+    {
+      "source": "439f9ca5b50b4d3d6738",
+      "target": "668add24549089325269",
+      "type": "NoFilter"
+    },
+    {
+      "source": "89203f62624bf57755e9",
+      "target": "668add24549089325269",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a01f24b69052469c153a",
+      "target": "668add24549089325269",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a2f72309f8fb266e1da9",
+      "target": "668add24549089325269",
+      "type": "NoFilter"
+    },
+    {
+      "source": "341967f292679d478a7c",
+      "target": "b6f55038e6902ebe9072",
+      "type": "DataFilter"
+    }
+  ]
+}

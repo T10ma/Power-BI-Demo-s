@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "b486a1cfa052722a4708",
+  "position": {
+    "x": 251,
+    "y": 110,
+    "z": 7000,
+    "height": 48.000000000000043,
+    "width": 152.83333333333312,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "Balance Undertime",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "ad4b916bce9eed43b243"
+}

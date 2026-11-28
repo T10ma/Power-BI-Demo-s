@@ -1,0 +1,9 @@
+expression 'Data Folder' =
+		let
+		    Source = "C:\Users\User\OneDrive\Документы\GitHub\Power BI Demo's\Reports\hr-vacations-overworking\Data\Overworking_Vacations_sample.xlsx" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+		in
+		    Source
+	lineageTag: aab1c486-e3dc-42bd-97b5-44e690234b9f
+
+	annotation PBI_ResultType = Text
+

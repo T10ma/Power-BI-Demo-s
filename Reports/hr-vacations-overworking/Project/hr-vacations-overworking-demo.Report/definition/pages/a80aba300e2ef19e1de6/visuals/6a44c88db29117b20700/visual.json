@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "6a44c88db29117b20700",
+  "position": {
+    "x": 314.69858597465605,
+    "y": 504,
+    "z": 2000,
+    "height": 216.66666666666666,
+    "width": 524.77934891704888,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Overworking Balance",
+    "groupMode": "ScaleMode"
+  }
+}

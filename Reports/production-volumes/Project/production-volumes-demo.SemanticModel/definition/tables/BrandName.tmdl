@@ -1,0 +1,133 @@
+table BrandName
+	lineageTag: 4ee4fb41-40b2-44b9-b7db-1a0fbe3d7ae7
+
+	column MD
+		dataType: string
+		lineageTag: 30a63232-938d-4b16-be10-d9912979ccbf
+		summarizeBy: none
+		sourceColumn: MD
+
+		annotation SummarizationSetBy = Automatic
+
+	column MD&Line
+		dataType: string
+		lineageTag: ff42b1de-86b8-42e8-9fc5-a51ab5acf1dc
+		summarizeBy: none
+		sourceColumn: MD&Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Brand Variant'
+		dataType: string
+		lineageTag: 522d3d09-e07f-41e9-bba0-2ac19d792aaa
+		summarizeBy: none
+		sourceColumn: Brand Variant
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Brand house'
+		dataType: string
+		lineageTag: 661ff16e-7432-493c-8e3d-995b10d303c3
+		summarizeBy: none
+		sourceColumn: Brand house
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 501b6a50-c6f0-48d2-a91c-ae3545104b63
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		lineageTag: 215ed010-ff93-4424-8b26-6b67933705c1
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column Format
+		dataType: string
+		lineageTag: 0dcdabe3-1bea-4d31-bbb4-1b7a794fd16c
+		summarizeBy: none
+		sourceColumn: Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Capsule or no'
+		dataType: string
+		lineageTag: 3f4399a6-8f09-4aeb-8b34-fb4aefa5ef1a
+		summarizeBy: none
+		sourceColumn: Capsule or no
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		lineageTag: c6f213c0-b7fc-41bb-90cb-9911e6add55f
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Brand Variant + Plan Group' = ```
+			CONCATENATE(BrandName[Brand Variant] & " | ", BrandName[Planning Group]) 
+			```
+		lineageTag: 05de428c-9573-437a-bcbe-d0e220d24bc3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Planning Group'
+		dataType: string
+		lineageTag: 3a467a68-5e44-45b9-8e8f-ab9b6100ced0
+		summarizeBy: none
+		sourceColumn: Planning Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Key For Monthly'
+		dataType: string
+		lineageTag: c4dc57fb-2555-4f23-9440-ec0c89d0f23b
+		summarizeBy: none
+		sourceColumn: Key For Monthly
+
+		annotation SummarizationSetBy = Automatic
+
+	column Koef
+		dataType: double
+		lineageTag: 24253bbf-42d5-413c-81a0-a5ccc8930610
+		summarizeBy: sum
+		sourceColumn: Koef
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Local/Export
+		dataType: string
+		lineageTag: 7b27d790-bc47-4a21-bdd4-b2cb0a4b48d9
+		summarizeBy: none
+		sourceColumn: Local/Export
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BrandName = m
+		mode: import
+		queryGroup: Vocabulary
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "BrandName", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"MD", type text}, {"MD&Line", type text}, {"Brand Variant", type text}, {"Brand house", type text}, {"Category", type text}, {"Market", type text}, {"Format", type text}, {"Capsule or no", type text}, {"Line", type text}, {"Local/Export", type text}, {"Planning Group", type text}, {"Key For Monthly", type text}, {"Koef", type number}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

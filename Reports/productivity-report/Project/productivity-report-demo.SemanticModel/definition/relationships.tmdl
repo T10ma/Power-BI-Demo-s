@@ -1,0 +1,56 @@
+relationship 0bf8b936-4785-4767-8220-d691448ab4fe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_617f1dcb-a179-49ef-a0b8-aca28c381409.Date
+
+relationship AutoDetected_6b5fd78e-26bd-41d3-bea5-90583138b1af
+	fromColumn: AMO.Line
+	toColumn: Voc_Line.Line
+
+relationship 85ce72cd-f9ce-61a9-61d3-7716a8d344d8
+	fromColumn: 'Monthly Volume'.Date
+	toColumn: Calendar.Date
+
+relationship 51f45c9c-2210-ecbc-ec27-ac9c37807801
+	fromColumn: 'Monthly Volume'.Line
+	toColumn: Voc_Line.Line
+
+relationship 398d00f8-4be4-3fab-17a6-0f604155c8e0
+	fromColumn: Plan.Line
+	toColumn: Voc_Line.Line
+
+relationship AutoDetected_7b0beb4b-359e-4486-9ba5-c1bdb2d9327c
+	fromColumn: 'Crew Model'.Line
+	toColumn: Voc_Line.Line
+
+relationship 75b502bd-1dd5-c430-f283-27d38c28166a
+	fromColumn: 'Crew Model'.Date
+	toColumn: Calendar.Date
+
+relationship d6a78a1b-28f3-d603-0a66-211f0d3503b2
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Plan.Month_Year
+	toColumn: Calendar.Month_Year
+
+relationship 4e6abaa0-4668-4869-b7da-a6570bec4858
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Plan.Date
+	toColumn: LocalDateTable_dee1693a-70fd-49a1-b837-02479cffffa3.Date
+
+relationship 6339665f-86bf-bd25-6f75-613eb4e42ede
+	fromColumn: ProdPlan_Fact_.'Basic start date'
+	toColumn: Calendar.Date
+
+relationship 2e781814-99de-3dfa-3399-2efa1015cbf0
+	fromColumn: ProdPlan_Fact_.'Production Version'
+	toColumn: Voc_Line.Line
+
+relationship d30c204a-2e0c-bc8c-6d41-065eac3c6ff7
+	fromColumn: Fact.Date
+	toColumn: Calendar.Date
+
+relationship AutoDetected_86fe073d-203b-4738-a4a6-3faf373391bb
+	fromColumn: Fact.Line
+	toColumn: Voc_Line.Line
+

@@ -1,0 +1,204 @@
+table Calendar
+	lineageTag: 361b7ee0-2d2d-4532-8481-cad372b429bd
+
+	column Date
+		formatString: Short Date
+		lineageTag: 4ae5046a-1bcd-4d85-8fd7-a43d40932229
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 65ee25ae-7e74-4dae-b4c8-7c91789e8290
+			defaultHierarchy: LocalDateTable_d822d8aa-d6f1-44ad-91fb-8b6343e7ac66.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR([Date])
+		formatString: 0
+		lineageTag: 98d9ecbd-3f5a-492b-9a3f-09bea541d443
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quater = QUARTER([Date]) & " q"
+		lineageTag: 73f7bee2-26e2-4c4e-ac71-de0342c6f8e7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month №' = MONTH([Date])
+		formatString: 0
+		lineageTag: 63e0e8c9-b6dd-4067-8507-a5aba657ace8
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week = WEEKNUM([Date]-1,1)
+		formatString: 0
+		lineageTag: 6a32f2ba-2c9c-4f8b-af1c-da35c0ee6176
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT([Date],"MMM")
+		lineageTag: e88e5483-bb8d-47ec-8d77-f0eef25c1a94
+		summarizeBy: none
+		sortByColumn: 'Month №'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of week' = WEEKDAY([Date])
+		formatString: 0
+		lineageTag: 7ed1ceca-ad18-4f49-b2d9-c19cb42bc51c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year - Quater' = FORMAT([Date],"YY - Q") & " q"
+		lineageTag: 653322bd-ae62-461f-a666-49e28d9a3cea
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Year = FORMAT('Calendar'[Date], "mmm.yyyy")
+		lineageTag: 80384eca-9ca8-4be3-be3a-c668ba290d08
+		summarizeBy: none
+		sortByColumn: Month_Year_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Year_Sort = FORMAT('Calendar'[Date], "yyyy.mm")
+		lineageTag: e401ebd4-0e3c-45d9-84fb-e43f6dd3532e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProdPeriod = ```
+			
+			IF(
+			    DAY('Calendar'[Date]) <= 14, 
+			    FORMAT(MONTH('Calendar'[Date]), "00") & ".1", 
+			    FORMAT(MONTH('Calendar'[Date]), "00") & ".2"
+			)
+			```
+		lineageTag: 29752256-e421-47e1-99dd-c4bdf32077b5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year&Period = 'Calendar'[Year] & "." & 'Calendar'[ProdPeriod]
+		lineageTag: db53aad5-97ab-46ae-859d-1a6650ea7851
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayMonth = FORMAT('Calendar'[Date], "dd mmm")
+		lineageTag: 00ffe8de-4533-40f9-b102-89fcfdf26811
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForReportFiltering = ```
+			
+			VAR StartDate = [ReportStartDate]
+			VAR EndDate = DATE(2027,12,31)
+			RETURN
+			IF(
+			    'Calendar'[Date] >= StartDate && 'Calendar'[Date] <= EndDate,
+			    TRUE(),
+			    FALSE()
+			)
+			
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cb242f04-ea1d-4b51-82cc-ac5a8c46d332
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year&Week = 'Calendar'[Year] & "." & 'Calendar'[Week]
+		lineageTag: 1656fcb2-a1f7-4184-9fa5-b643f477a27c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = DAY('Calendar'[Date])
+		formatString: 0
+		lineageTag: 5a10cdf4-03f8-48a2-b6d2-90c3e0b16987
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPastDate = ```
+			
+			IF(
+			    'Calendar'[Date] < TODAY(),
+			    TRUE(),
+			    FALSE()
+			)
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fe525632-c629-4224-a364-379c9ea1716d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateText = FORMAT('Calendar'[Date], "dd.mm.yyyy")
+		lineageTag: ef83b31c-231b-45b2-b320-3c82d8b6d740
+		summarizeBy: none
+		sortByColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsFutureMonth = ```
+			
+			IF(
+			    'Calendar'[Month_Year_Sort] >= FORMAT(TODAY(), "yyyy.mm"),
+			    TRUE(),
+			    FALSE()
+			)
+			
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cf6c09d1-f309-4820-a021-527d8028c75e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Year Hierarchy'
+		lineageTag: 80737293-70b1-47d3-8824-996ba4101df3
+
+		level Year
+			lineageTag: da2d3b19-3413-4d34-a41e-a2c145d88f8c
+			column: Year
+
+		level Month
+			lineageTag: d103b971-af00-4745-87bd-1407f2a5cef8
+			column: Month
+
+		level Week
+			lineageTag: 78c2900a-3e2b-40e0-b6e7-8f05a29f2120
+			column: Week
+
+		level Day
+			lineageTag: 19b01d61-910e-4bdb-9cd2-4a3ec2b89663
+			column: Day
+
+	partition Calendar-2416c013-2961-4b20-9242-a3d12a33f7f1 = calculated
+		mode: import
+		source = CALENDARAUTO()
+
+	annotation PBI_Id = a8f448b1c4984e39b2aae8c2366aad64
+

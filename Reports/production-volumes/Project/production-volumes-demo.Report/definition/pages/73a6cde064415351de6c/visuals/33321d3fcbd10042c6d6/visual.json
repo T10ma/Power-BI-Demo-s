@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "33321d3fcbd10042c6d6",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 240.40404040404042,
+    "width": 320.20202020202021,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "↑ - Перехід на рівень вище розбиття таблиці"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "↓ - Перехід на рівень нижче розбиття таблиці"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "⇊ - Відкрити на один рівень нижче розподілу ієрархії даних та переглянути лише його"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "(тоді ↑ - повернення на один рівень вище розподілу ієрархії даних та переглянути лише його)"
+                  }
+                ],
+                "indent": 1
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Об'єднана ⇊ - Відкрити на кожен наступний рівень розподілу ієрархії даних та переглянути відкриті рівні"
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "(тоді ↑ - повернення на один рівень вище розподілу ієрархії даних та переглянути відкриті рівні)"
+                  }
+                ],
+                "indent": 1
+              }
+            ]
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "expr": {
+              "expr": {
+                "Min": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "Subquery": {
+                          "Query": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "a",
+                                "Entity": "AMO",
+                                "Type": 0
+                              }
+                            ],
+                            "Select": [
+                              {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "a"
+                                        }
+                                      },
+                                      "Property": "AMO, TH"
+                                    }
+                                  },
+                                  "Function": 0
+                                },
+                                "Name": "Sum(AMO.AMO, TH)"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "Property": "Sum(AMO.AMO, TH)"
+                    }
+                  },
+                  "IncludeAllTypes": 1
+                },
+                "Annotations": {
+                  "NaturalLanguage": {
+                    "version": 1,
+                    "kind": "NaturalLanguage",
+                    "annotation": {
+                      "name": "Value",
+                      "utterance": "AVERAGE(AMO, TH)"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "Value"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lockAspect": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

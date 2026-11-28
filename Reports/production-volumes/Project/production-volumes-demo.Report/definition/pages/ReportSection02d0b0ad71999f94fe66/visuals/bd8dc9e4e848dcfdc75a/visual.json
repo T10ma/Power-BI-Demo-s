@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bd8dc9e4e848dcfdc75a",
+  "position": {
+    "x": 0,
+    "y": 3.7085642403019108,
+    "z": 17250,
+    "height": 93.30296127562643,
+    "width": 604.52543659832963,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "SKU Filters",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "eaed5ce3268bd34b500b"
+}

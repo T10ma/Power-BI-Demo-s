@@ -1,0 +1,207 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a80aba300e2ef19e1de6",
+  "displayName": "Overtime",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ffba0a2d3b88d99a3a5e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "OverWorking"
+              }
+            },
+            "Property": "Підрозділ"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "o",
+              "Entity": "OverWorking",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "o"
+                              }
+                            },
+                            "Property": "Підрозділ"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Звільнений'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true,
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "b4f229a0a90898cbb02d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar_Month"
+              }
+            },
+            "Property": "Scope_Date_Overworking"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "Calendar_Month",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "c"
+                          }
+                        },
+                        "Property": "Scope_Date_Overworking"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      }
+    ]
+  },
+  "objects": {
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#262C3F'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "7b664b308601b76d8ed0",
+      "target": "0771ca8f22290534d262",
+      "type": "DataFilter"
+    },
+    {
+      "source": "83da6efa1c0bd28975d7",
+      "target": "a012c96918ae245753a8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "83da6efa1c0bd28975d7",
+      "target": "0771ca8f22290534d262",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fdea4e7d582d1ac00753",
+      "target": "a012c96918ae245753a8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fdea4e7d582d1ac00753",
+      "target": "0771ca8f22290534d262",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8a1d86ee2d78bae06814",
+      "target": "a012c96918ae245753a8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8a1d86ee2d78bae06814",
+      "target": "0771ca8f22290534d262",
+      "type": "NoFilter"
+    },
+    {
+      "source": "99486fb4048635546b70",
+      "target": "a012c96918ae245753a8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "99486fb4048635546b70",
+      "target": "0771ca8f22290534d262",
+      "type": "NoFilter"
+    }
+  ]
+}

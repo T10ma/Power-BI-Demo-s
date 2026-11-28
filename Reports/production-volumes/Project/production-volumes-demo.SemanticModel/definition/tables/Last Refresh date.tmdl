@@ -1,0 +1,56 @@
+table 'Last Refresh date'
+	lineageTag: b6ff0a16-1b64-4efd-9a11-198f3bbdd058
+
+	column Column1
+		dataType: string
+		lineageTag: bcc1a819-1e6a-440d-98a0-7d5ec0d25f65
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custom
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cc3073db-edf9-42da-94e8-1b45f9274735
+		summarizeBy: none
+		sourceColumn: Custom
+
+		variation Variation
+			isDefault
+			relationship: a2a23c9b-fe64-4174-948a-0a3ef31e243a
+			defaultHierarchy: LocalDateTable_37b5ea1b-f4b1-4816-88d3-2146668e2482.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastTimeRefreshWorkspace =
+			
+			[Custom] + TIME(2, 0, 0)
+		formatString: General Date
+		lineageTag: a1fd0a15-2dc4-4be5-9069-090500f554dc
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: b427585f-3aff-4a4d-87df-f726b66e8a57
+			defaultHierarchy: LocalDateTable_ffaa30da-4fa1-464b-9d73-9b47fa0d1ea5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last Refresh date-7f20f665-9c60-4bc9-a06d-ee27fb621964' = m
+		mode: import
+		queryGroup: measures
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WSkksSVSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Changed Type", "Index", 0, 1, Int64.Type),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Index",{"Index"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Columns", "Custom", each DateTimeZone.UtcNow()+#duration(0, 2, 0, 0)),
+				    #"Extracted Text Before Delimiter" = Table.TransformColumns(#"Added Custom", {{"Custom", each Text.BeforeDelimiter(Text.From(_, "uk-UA"), "+"), type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Extracted Text Before Delimiter",{{"Custom", type datetime}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+

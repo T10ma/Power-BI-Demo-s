@@ -1,0 +1,691 @@
+table _Measures
+	lineageTag: a6551ed6-9d78-43b9-aa5f-7e51e74f30b8
+
+	measure Plan = SUM('Plan'[Order quantity (GMEIN)])
+		formatString: #,0
+		lineageTag: d6c6af72-29d9-4780-8fc7-5e5aa7e723a8
+
+		changedProperty = FormatString
+
+	measure Fact = ```
+			CALCULATE(
+			    SUM('ProdPlan_Fact'[Confirmed quantity (GMEIN)]),
+			    FILTER(
+			        'ProdPlan_Fact',
+			        'ProdPlan_Fact'[Basic start date] < TODAY() 
+			    )
+			)
+			```
+		formatString: #,0
+		lineageTag: 6936e85d-abc8-4b5b-8c39-21656697957c
+
+		changedProperty = FormatString
+
+	measure % = DIVIDE('_Measures'[Fact],'_Measures'[Plan])
+		formatString: 0%;-0%;0%
+		lineageTag: ec6d4e35-9120-48a7-b642-4aa3caa9e237
+
+		changedProperty = FormatString
+
+	measure 'Diff SMD Week' = [Fact] - [Plan]
+		formatString: #,0
+		lineageTag: e51c49af-9512-44f3-886f-78377d2f136e
+
+	measure 'PECO Plan' = SUM('Finance Plan'[Order quantity (GMEIN)])
+		formatString: #,0
+		lineageTag: 9ae381b0-05bf-4e3b-ada5-707ce97d7e6c
+
+		changedProperty = FormatString
+
+	measure '% vs Plan' = DIVIDE('_Measures'[Fact],'_Measures'[Static PECO Plan SMD])
+		formatString: 0%;-0%;0%
+		lineageTag: cc4e9dfe-c475-43b7-ab6c-09509cd3bfbc
+
+		changedProperty = FormatString
+
+	measure 'Diff SMD 2' = [Fact] - [Static PECO Plan SMD]
+		formatString: #,0
+		lineageTag: 41d55e09-972e-4076-a853-8f3664798c43
+
+		changedProperty = FormatString
+
+	measure 'SNO Plan' = SUM('Volume SNO'[Order quantity (GMEIN)])
+		formatString: #,0
+		lineageTag: 53f221c8-2f38-4dec-8b96-a94e91c34ea0
+
+	measure 'PP value' = CALCULATE(SUM('Production plan'[Volume]))
+		formatString: 0
+		lineageTag: 453a94fc-bf7f-4265-abd8-fcef9687eab2
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Diff PP vs SNO' = [PP value] - [SNO Plan]
+		formatString: 0
+		lineageTag: 59a51c5e-e0d8-4e31-9418-55906d7c4fb5
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure IFsno =
+			IF(
+			    [Diff PP vs SNO] < 0,
+			    "#CA3c3c",
+			    "#0e2b63"
+			)
+		lineageTag: 99fa20a7-9316-42c7-9d17-db800ef17b1e
+
+	measure '% SNO' = DIVIDE([SNO Plan], [PP value])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5432d718-df19-446d-9c65-e4be3e21ded3
+
+	measure CheckBlankValues = ```
+			
+			IF(
+			    OR(
+			        AND(
+			            OR(ISBLANK([PP Value]), [PP Value] = 0),
+			            NOT(OR(ISBLANK([SNO Plan]), [SNO Plan] = 0))
+			        ),
+			        AND(
+			            OR(ISBLANK([SNO Plan]), [SNO Plan] = 0),
+			            NOT(OR(ISBLANK([PP Value]), [PP Value] = 0))
+			        )
+			    ),
+			    1,
+			    0
+			)
+			
+			
+			```
+		formatString: 0
+		lineageTag: 8b9e3a18-7476-4a1c-9f53-cd81350a0159
+
+	measure FactFMD =
+			CALCULATE(
+			    SUM('ProdPlan_Fact'[Confirmed quantity (GMEIN)]),
+			    'ProdPlan_Fact'[Prodn Supervisor] = "FMD")
+		formatString: #,0
+		lineageTag: ddff4bce-1c7a-4e4e-ab87-3a339c851246
+
+	measure 'Static PECO Plan SMD' = ```
+			CALCULATE(
+			    SUM('Finance Plan'[Order quantity (GMEIN)]),
+			    REMOVEFILTERS('Calendar'[Date], 'Calendar'[Month], 'Calendar'[Day], 'Calendar'[Week], 'Calendar'[Year]),
+			    VALUES('Calendar'[Year&Period])
+			)
+			
+			```
+		formatString: #,0
+		lineageTag: 90fa681f-8f32-4c11-8e0a-20c6188d02dd
+
+	measure 'Static PECO Plan FMD' = ```
+			CALCULATE(
+			    SUM('Plan'[Order quantity (GMEIN)]),
+			    REMOVEFILTERS('Calendar'[Date], 'Calendar'[Month]),
+			    VALUES('Calendar'[Year&Week])
+			)
+			
+			
+			```
+		formatString: #,0
+		lineageTag: 592cf3fe-72b5-443b-8d86-b9cc6345ab97
+
+	measure ProdPlan =
+			CALCULATE(
+			    SUM('ProdPlan_Fact'[Order quantity (GMEIN)]),
+			    FILTER(
+			        'ProdPlan_Fact',
+			        'ProdPlan_Fact'[Basic start date] >= [LastRefreshDate] -1
+			    )
+			)
+		formatString: #,0
+		lineageTag: 85ab48e1-08f9-4dcd-a16c-ae806a0cf092
+
+	measure LastRefreshDate = FIRSTDATE('Last Refresh date'[Custom])
+		formatString: dd.mm.yyyy
+		lineageTag: f780af02-9d2a-4d9e-9d68-62506685cd8e
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Diff SMD' = ```
+			
+			    ([Fact]
+			    +
+			    [ProdPlan]
+			    )
+			    - [Static PECO Plan SMD]
+			```
+		formatString: #,0
+		lineageTag: 41bd6376-4c76-4af6-950d-47b91a0e3f7f
+
+	measure 'Diff FMD' = ```
+			
+			    ([Fact]
+			    +
+			    [ProdPlan]
+			    )
+			    - [Static PECO Plan FMD]
+			```
+		formatString: #,0
+		lineageTag: 931e6bfa-c5a5-4c17-ad88-05b2f87d493c
+
+	measure 'Diff FMD 2' = ```
+			
+			    [Fact]
+			    - 
+			    [Static PECO Plan FMD]
+			```
+		formatString: #,0
+		lineageTag: f49e4680-2d82-4f00-bc55-8c3189c1487c
+
+	measure VisibleComment = ```
+			
+			IF(
+			    ISINSCOPE('BrandName'[Brand Variant]),
+			    CALCULATE(
+			        MAX('Comments BI'[Comment]),
+			        'Comments BI'[Date] = MAX('Comments BI'[Date]) &&
+			        'Comments BI'[Date] <= MAX('Calendar'[Date])
+			    ),
+			    BLANK()
+			)
+			
+			```
+		lineageTag: 6fe8a74d-c0ea-410d-8b80-11f44d14afab
+
+	measure '% With Prod SMD' = ```
+			TRUNC(
+			    DIVIDE(
+			        ([Fact]
+			        + 
+			        [ProdPlan]
+			        ),
+			        [Static PECO Plan SMD]
+			    ),
+			    3
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 33e1c663-2c88-4a09-9a50-5866b398fc1c
+
+	measure '% SMD' = TRUNC(DIVIDE([Fact],[Static PECO Plan SMD]),3)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bdf9c1b5-d5e2-4841-9d4f-084e6ca6106a
+
+	measure '% FMD' = TRUNC(DIVIDE([Fact],[Static PECO Plan FMD]),3)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d1354ef2-8382-4c16-ad9d-cd5bb75b0075
+
+	measure ForCombinedColorRuleSMDPECO = ```
+			
+			IF(
+			    ISBLANK([Static PECO Plan SMD]),
+			    4, -- Сірий
+			    IF(
+			        [Fact] >= 0.95 * [Static PECO Plan SMD],
+			        1, -- Зелений
+			        IF(
+			            AND(
+			                [Fact] < 0.95 * [Static PECO Plan SMD],
+			                [Fact&Total] >= 0.95 * [Static PECO Plan SMD]
+			            ),
+			            2, -- Оранжевий
+			            IF(
+			                OR(
+			                    [Fact&Total] < 0.95 * [Static PECO Plan SMD],
+			                    AND(
+			                        ISBLANK([Fact]),
+			                        ISBLANK([ProdPlan])
+			                    )
+			                ),
+			                3, -- Червоний
+			                4  -- Сірий
+			            )
+			        )
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 6402ca2e-3120-4769-93ab-5a3465f62a58
+
+	measure Fact&Total =
+			[Fact]
+			    +
+			    [ProdPlan]
+		formatString: 0
+		lineageTag: 101806a4-24f2-43c2-8394-0a172eff0d1b
+
+	measure ReportStartDate = DATE(2023,1,1)
+		formatString: dd.mm.yyyy
+		lineageTag: b6fd276d-9c2f-401a-81ab-7127f70b07d1
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure LastDayOfCurrentPeriod = ```
+			
+			VAR CurrentMonth = MONTH([CurrentDate])
+			VAR CurrentYear = YEAR([CurrentDate])
+			VAR CurrentProdPeriod = [CurrentProdPeriod]
+			VAR IsFirstHalf = RIGHT(CurrentProdPeriod, 2) = ".1"
+			VAR LastDay = IF(
+			    IsFirstHalf,
+			    DATE(CurrentYear, CurrentMonth, 14),  // Останній день для періоду ".1"
+			    EOMONTH(DATE(CurrentYear, CurrentMonth, 1), 0)  // Останній день для періоду ".2"
+			)
+			RETURN
+			    LastDay
+			
+			```
+		lineageTag: 9ae644d0-0768-4c94-a708-e000ee040dbf
+
+	measure CurrentDate = TODAY()
+		formatString: General Date
+		lineageTag: fd77212b-b169-4ebe-80de-bc74f67b795e
+
+	measure CurrentProdPeriod = ```
+			
+			VAR CurrentDay = DAY([CurrentDate])
+			VAR CurrentMonth = MONTH([CurrentDate])
+			
+			RETURN 
+			IF(
+			    CurrentDay <= 14, 
+			    FORMAT(CurrentMonth, "00") & ".1", 
+			    FORMAT(CurrentMonth, "00") & ".2")
+			```
+		lineageTag: 025d4ef0-9700-42ac-b93a-26f7c2a0eada
+
+	measure '% With Prod FMD' = ```
+			TRUNC(
+			    DIVIDE(
+			        ([Fact]
+			        + 
+			        [ProdPlan]
+			        ),
+			        [Static PECO Plan FMD]
+			    ),
+			    3
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d5e7ea2f-dbd2-4a72-9cc1-3c373bbcd728
+
+	measure 'Weekly Plan FMD' = SUM('Plan'[Order quantity (GMEIN)])
+		lineageTag: 22cd1f77-88dc-42f5-8404-598eb18e60dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ForCombinedColorRuleFMD = ```
+			
+			IF(
+			    ISBLANK([Static PECO Plan FMD]),
+			    4, -- Сірий 
+			    IF(
+			        [Fact] >= 0.95 * [Static PECO Plan FMD],
+			        1, -- Зелений 
+			        IF(
+			            AND(
+			                [Fact] < 0.95 * [Static PECO Plan FMD],
+			                [Fact&Total] >= 0.95 * [Static PECO Plan FMD]
+			            ),
+			            2, -- Оранжевий
+			            IF(
+			                OR(
+			                    [Fact&Total] < 0.95 * [Static PECO Plan FMD],
+			                    AND(                                                             -- змінить
+			                        ISBLANK([Fact]),           -- змінить
+			                        ISBLANK([ProdPlan])           -- змінить
+			                    )
+			                ),
+			                3, -- Червоний
+			                4  -- Сірий
+			            )
+			        )
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 0517389f-54d3-4aac-a74e-f1770845f459
+
+	measure '% Raid Alarm Week 2' = ```
+			
+			VAR Days = DISTINCTCOUNT('Calendar'[Date])*24
+			VAR Total_Hours = 
+			    SUMX(
+			        'Alarms_Slicer',
+			        Hour('Alarms_Slicer'[Value]) + MINUTE('Alarms_Slicer'[Value])/60 + SECOND('Alarms_Slicer'[Value])/3600
+			    )
+			VAR DaysTotal = DIVIDE(Total_Hours, 24)
+			VAR HoursTotal = DaysTotal * 24
+			VAR HoursINT = TRUNC(HoursTotal)
+			VAR MinutesTotal = (HoursTotal - HoursINT) * 60
+			VAR MinutesINT = TRUNC(MinutesTotal)
+			Return 
+			    DIVIDE(HoursINT+(MinutesINT/60), Days)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f4a78c0f-ac07-4977-be1c-832f61be3d04
+
+	measure Alarms = SUM(Alarms_Slicer[Value])
+		formatString: General Date
+		lineageTag: d10b49c6-4dd0-4aac-a65b-eb40d2eb333a
+
+	measure Max_Value_Gauge_SMD = MAX([Fact], [Static PECO Plan SMD]) * 1.2
+		lineageTag: 6b416f48-8ec7-41c6-81ab-fbd5de12db66
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ForCombinedColorRuleSMDDaily = ```
+			
+			IF(
+			    ISBLANK([Plan]),
+			    4, -- Сірий 
+			    IF(
+			        [Fact] >= 0.95 * [Plan],
+			        1, -- Зелений 
+			        IF(
+			            AND(
+			                [Fact] < 0.95 * [Plan],
+			                [Fact&Total] >= 0.95 * [Plan]
+			            ),
+			            2, -- Оранжевий
+			            IF(
+			                OR(
+			                    [Fact&Total] < 0.95 * [Plan],
+			                    AND(                                                             -- змінить
+			                        ISBLANK([Fact]),           -- змінить
+			                        ISBLANK([ProdPlan])           -- змінить
+			                    )
+			                ),
+			                3, -- Червоний
+			                4  -- Сірий
+			            )
+			        )
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 0d077b04-4d21-4aed-9703-38260ab5eb49
+
+	measure '% With Prod SMD Daily' = ```
+			IF(
+			    NOT ISINSCOPE('BrandName'[Brand Variant]),
+			    TRUNC(
+			        DIVIDE(
+			            ([Fact]
+			                + 
+			            [ProdPlan]),
+			            [Plan]
+			        ),
+			        3
+			    ),
+			    BLANK()
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a39a15cb-56c1-46f4-8d52-47ed0302058e
+
+	measure Max_Value_Gauge_SMD_Daily = MAX([Fact], [Plan]) * 1.2
+		lineageTag: 7cb56b64-5458-4eae-8fbb-f704cf5ea2f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Diff SMD Week 2' = [Fact] + [ProdPlan] - [Plan]
+		formatString: #,0
+		lineageTag: 73529933-8c6e-4029-8679-98c2d79ae472
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% SMD Week' = TRUNC(DIVIDE([Fact],[Plan]),3)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4506ddab-29b0-4da5-bc95-d6dc16c425a2
+
+	measure Max_Value_Gauge_FMD = ```
+			MAX([Fact], [Static PECO Plan FMD]) * 1.2 
+			```
+		lineageTag: 6e401f26-b3ff-448e-b727-e89cc8d0e938
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AVG_PECO_Plan_SMD = ```
+			CALCULATE(
+			    DIVIDE(
+			        [Static PECO Plan SMD], 
+			        CALCULATE(
+			            COUNT('Calendar'[Date]), 
+			            REMOVEFILTERS('Calendar'[Date], 'Calendar'[Month], 'Calendar'[Day], 'Calendar'[Week], 'Calendar'[Year]),
+			            VALUES('Calendar'[Year&Period])
+			        )
+			    ),
+			    'Finance Plan',
+			    NOT ISBLANK('Finance Plan'[Basic start date]) && 'Finance Plan'[Order quantity (GMEIN)] <> 0 
+			)
+			```
+		lineageTag: f57faead-92b2-41e0-91fb-d1de42dceea7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AVG_PPTD = ```
+			CALCULATE(
+			    DIVIDE(
+			        [Fact], 
+			        CALCULATE(
+			            COUNTROWS('Calendar'),
+			            KEEPFILTERS('Calendar'[Date] < TODAY())
+			        )
+			    ),
+			    'ProdPlan_Fact',
+			    NOT ISBLANK('ProdPlan_Fact'[Basic start date]) && 'ProdPlan_Fact'[Confirmed quantity (GMEIN)] <> 0
+			)
+			
+			```
+		lineageTag: 3d1b1e10-2f87-4f1e-be2a-4d46934a5c0b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AVG_Weekly_Plan_FMD = ```
+			CALCULATE(
+			    DIVIDE([Static PECO Plan FMD], 
+			        CALCULATE(
+			            COUNT('Calendar'[Date]), 
+			            REMOVEFILTERS('Calendar'[Date], 'Calendar'[Month], 'Calendar'[Day], 'Calendar'[Week], 'Calendar'[Year]),
+			            VALUES('Calendar'[Year&Week])
+			        )
+			    ),
+			    'Plan',
+			    NOT ISBLANK('Plan'[Basic start date]) && 'Plan'[Order quantity (GMEIN)] <> 0 
+			)
+			```
+		lineageTag: 79be7bf2-8d29-47f5-afbf-1db17579e8de
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AVG_Daily_Plan_SMD = ```
+			CALCULATE(
+			    DIVIDE([Plan], COUNT('Calendar'[Date])),
+			    'Plan',
+			    NOT ISBLANK('Plan'[Basic start date]) && 'Plan'[Order quantity (GMEIN)] <> 0 
+			)
+			```
+		lineageTag: 95c1bdce-933c-480a-b584-43cc2acb142b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% SMD Daily' = ```
+			
+			    TRUNC(DIVIDE(
+			        [Fact],
+			        [Plan] ), 3
+			    )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a37f4588-505a-463b-88ab-103ad6c182bb
+
+	measure Smart_MtHrs =
+			IF(
+			    ISBLANK(SUM('Motohours'[Motohours])),
+			    [MtHrs_Predict],
+			    SUM('Motohours'[Motohours])
+			)
+		formatString: 0
+		lineageTag: ac3060ac-f6d4-4cd6-88d4-6a97be9d2ebf
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure MtHrs_Predict = ```
+			
+			VAR IsTotal =
+			    NOT HASONEVALUE('Smart_Motohours'[Line])
+			
+			RETURN
+			IF(
+			    IsTotal,
+			    -- Рахуємо тотал як суму рядків матриці
+			    SUMX(
+			        VALUES('Smart_Motohours'[Line]),
+			        CALCULATE(
+			            DIVIDE(
+			                [Leftover_Plan],
+			                DIVIDE(
+			                    SUMX(
+			                        'Smart_Motohours',
+			                        [Leftover_Plan] * 'Smart_Motohours'[Coef]
+			                    ),
+			                    SUMX(
+			                        'Smart_Motohours',
+			                        [Leftover_Plan]
+			                    )
+			                )
+			            )
+			        )
+			    ),
+			    -- Рядок матриці: звичайний зважений коефіцієнт
+			    DIVIDE(
+			        [Leftover_Plan],
+			        DIVIDE(
+			            SUMX(
+			                'Smart_Motohours',
+			                [Leftover_Plan] * 'Smart_Motohours'[Coef]
+			            ),
+			            SUMX(
+			                'Smart_Motohours',
+			                [Leftover_Plan]
+			            )
+			        )
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 1cd2bdf4-aef6-4591-8143-7179781cfec3
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Smart_Volume = ```
+			
+			VAR CurrentMonth = FORMAT(TODAY(), "yyyy.MM")
+			VAR ThisMonth = MIN('Calendar'[Month_Year])
+			
+			RETURN
+			    IF(
+			        ThisMonth <= CurrentMonth,
+			        [Fact],
+			        [SNO Plan]
+			    )
+			
+			```
+		formatString: #,0
+		lineageTag: 9c850f99-0ccb-44c4-b684-2da89144a179
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Smart_Formating =
+			IF(
+			    ISBLANK(SUM('Motohours'[Motohours])),
+			    0,
+			    1
+			)
+		formatString: 0
+		lineageTag: 9370c2b2-0064-47a4-95c8-4c9b651e5a59
+
+	measure Smart_Formating_Volume = ```
+			
+			VAR CurrentMonth = FORMAT(TODAY(), "yyyy.MM")
+			VAR ThisMonth = SELECTEDVALUE('Calendar'[Month_Year])
+			
+			RETURN
+			    IF(
+			        ThisMonth <= CurrentMonth,
+			        0,
+			        1
+			    )
+			
+			```
+		formatString: 0
+		lineageTag: 36900ac5-1c4f-4b19-b07e-78bfad5d6b59
+
+	measure Coef_Mthrs = DIVIDE([Fact], SUM('Motohours'[Motohours]), 0)
+		formatString: 0
+		lineageTag: eda6eb7a-9cf3-4fe4-9146-9023fba018ae
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Leftover =
+			IF(
+			    SUM('Monthly'[Volumes]) = 0,
+			    BLANK(),
+			    SUM('Monthly'[Volumes])
+			)
+		formatString: #,0
+		lineageTag: 73efd4c0-a4ee-457f-80dd-fc796eaf2523
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Leftover_Plan = SUM('Monthly'[Volumes]) - [Fact]
+		formatString: #,0
+		lineageTag: 566cbef5-0f84-4cf0-918c-b7f2cedab697
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% With Prod FMD 2' = ```
+			TRUNC(
+			    DIVIDE(
+			        ([Fact]
+			        + 
+			        [ProdPlan]
+			        ),
+			        [Plan]
+			    ),
+			    3
+			)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6b110ed3-bf64-4d17-a7dc-baf061322419
+
+	measure 'Diff FMD 3' = ```
+			(
+			    [Fact]
+			    + 
+			    [ProdPlan]
+			) - [Plan]
+			```
+		formatString: #,0
+		lineageTag: c68f646d-5d8c-4137-99af-62eca0d88619
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition _Measures-99b02a39-35e9-4daa-93f3-90198a2f1c30 = m
+		mode: import
+		queryGroup: measures
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

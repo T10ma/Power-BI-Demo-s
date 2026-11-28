@@ -1,0 +1,50 @@
+table Voc_Line
+	lineageTag: 78af1bdc-97fb-4062-acce-0762940a9a72
+
+	column Department
+		dataType: string
+		lineageTag: 98e9904e-6cd1-4eca-929b-ee0603d7a45d
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Structure
+		dataType: string
+		lineageTag: d3756f38-c47b-4393-ab65-9b71ec58f811
+		summarizeBy: none
+		sourceColumn: Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		lineageTag: d1ef25da-143a-4b27-bf53-b6abb0230a4a
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line alt'
+		dataType: string
+		lineageTag: de30cb7d-9ad6-4345-abdd-4c00972d43ea
+		summarizeBy: none
+		sourceColumn: Line alt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Voc_Line = m
+		mode: import
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Voc_Line", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Department", type text}, {"Structure", type text}, {"Line", type text}, {"Line alt", type text}})
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,184 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "8158947fa5d90537e286",
+  "displayName": "Steam",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter3ff4213ddbf5aef8675d",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Vocabulary Main"
+              }
+            },
+            "Property": "Тип енергоресурсу"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "v",
+              "Entity": "Vocabulary Main",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "v"
+                          }
+                        },
+                        "Property": "Тип енергоресурсу"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'ПАР'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 0,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 2,
+                    "Percent": -0.5
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "e8bd0866c85d8096d5e5",
+      "target": "bc888bee72946c53202b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bc888bee72946c53202b",
+      "target": "db9e3420000e4c013208",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bc888bee72946c53202b",
+      "target": "597f5521317a1d970787",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bc888bee72946c53202b",
+      "target": "c2a7b62bcec298eb5952",
+      "type": "NoFilter"
+    },
+    {
+      "source": "81838034742107941a40",
+      "target": "bc888bee72946c53202b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dc8a1cb0301666cc8080",
+      "target": "db9e3420000e4c013208",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dc8a1cb0301666cc8080",
+      "target": "c2a7b62bcec298eb5952",
+      "type": "NoFilter"
+    },
+    {
+      "source": "604124580798e31ce782",
+      "target": "c2a7b62bcec298eb5952",
+      "type": "NoFilter"
+    },
+    {
+      "source": "604124580798e31ce782",
+      "target": "db9e3420000e4c013208",
+      "type": "NoFilter"
+    },
+    {
+      "source": "604124580798e31ce782",
+      "target": "8c7e48272e364ecec90e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "bc888bee72946c53202b",
+      "target": "604124580798e31ce782",
+      "type": "DataFilter"
+    },
+    {
+      "source": "604124580798e31ce782",
+      "target": "cefd2d5f68d1d55e6000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dc8a1cb0301666cc8080",
+      "target": "cefd2d5f68d1d55e6000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "81838034742107941a40",
+      "target": "cefd2d5f68d1d55e6000",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30ec28c1778a5344d593",
+      "target": "cefd2d5f68d1d55e6000",
+      "type": "NoFilter"
+    }
+  ]
+}

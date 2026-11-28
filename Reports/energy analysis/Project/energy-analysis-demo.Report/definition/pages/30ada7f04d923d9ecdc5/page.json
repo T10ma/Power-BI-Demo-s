@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "30ada7f04d923d9ecdc5",
+  "displayName": "TOP 15",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filtercfebe457a64b32e5365a",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Vocabulary Main"
+              }
+            },
+            "Property": "Тип енергоресурсу"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "v",
+              "Entity": "Vocabulary Main",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "v"
+                          }
+                        },
+                        "Property": "Тип енергоресурсу"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'ЕЕ'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      },
+      {
+        "name": "1dd62ce315b980ed0a08",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Main"
+              }
+            },
+            "Property": "Time"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "isLockedInViewMode": true,
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "pageBinding": {
+    "name": "9dc2f1ebb1ce03eed5a5",
+    "type": "Default",
+    "parameters": []
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 0,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 2,
+                    "Percent": -0.5
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "225345d8488ec4234bc1",
+      "target": "63430cca8e2298171158",
+      "type": "DataFilter"
+    },
+    {
+      "source": "63430cca8e2298171158",
+      "target": "4c6aab37a4d0d7045315",
+      "type": "DataFilter"
+    },
+    {
+      "source": "4c6aab37a4d0d7045315",
+      "target": "63430cca8e2298171158",
+      "type": "DataFilter"
+    },
+    {
+      "source": "4c6aab37a4d0d7045315",
+      "target": "43c4a1e70c936c906bc7",
+      "type": "DataFilter"
+    },
+    {
+      "source": "fa8844b52abc05a89c1e",
+      "target": "63430cca8e2298171158",
+      "type": "DataFilter"
+    },
+    {
+      "source": "381d917630b525ce61dc",
+      "target": "43c4a1e70c936c906bc7",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6be3badf35b049c2e673",
+      "target": "8653ec164741a73865ac",
+      "type": "DataFilter"
+    }
+  ]
+}

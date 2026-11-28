@@ -1,0 +1,308 @@
+table Table_measure
+	lineageTag: 155a304f-8abb-471f-acd5-e016538c7d57
+
+	measure AVG_Value = AVERAGE('Main'[Value])
+		lineageTag: 8b2fdd26-5185-40b8-a247-2591c4dad454
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MAX_Value = MAX('Main'[Value])
+		lineageTag: 89ab7f11-6767-4e02-936f-11be6b5520fc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SUM_Value =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Internal / Comercial (1/0)] = "Internal" &&
+			        'Vocabulary Main'[Процес] <> "Solar Energy"
+			    )
+			)
+		formatString: 0.0
+		lineageTag: 10d69d4f-bd0b-4c97-8331-932358911874
+
+	measure SUM_Value_Comm =
+			CALCULATE(
+			    SUM('Main'[Value]),
+			    FILTER('Vocabulary Main',
+			    'Vocabulary Main'[Internal / Comercial (1/0)] = "Commercial" &&
+			        'Vocabulary Main'[Тип енергоресурсу] = "Вода"
+			    )
+			)
+		formatString: 0
+		lineageTag: 370c7936-34b9-43fb-be2f-d082bea6d936
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure %_Tracking_Water_SUM = DIVIDE([Internal Daily],[SUM_Value_Comm])
+		formatString: 0%;-0%;0%
+		lineageTag: 2d4f80f6-8fb6-45dd-8190-df6023e8be92
+
+	measure SUM_Value_Reuse = [Reuse_+] - [Reuse_-]
+		formatString: 0
+		lineageTag: f234ce77-4e73-4056-a14e-2a9548ba0c1d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Diff_Value = [SUM_Value_Comm_CAir] - [SUM_Value]
+		formatString: 0.0
+		lineageTag: ba7fd915-b66a-49a9-a4d0-774ca85fa61e
+
+	measure Reuse_+ =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Internal / Comercial (1/0)] = "Reuse"
+			    )
+			)
+		formatString: 0
+		lineageTag: b4af2f7f-7980-420a-8dcf-38a547a18137
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure SUM_Value_ГВ =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Internal / Comercial (1/0)] = "Internal" &&
+			        'Vocabulary Main'[Підтип енергоресурсу] = "ГВ"
+			    )
+			) * 1000
+		formatString: 0
+		lineageTag: 9cfa415b-bbc4-4dff-b2ed-0f31ad89aed6
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure SUM_Value_ХВ =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Internal / Comercial (1/0)] = "Internal" &&
+			        'Vocabulary Main'[Підтип енергоресурсу] = "ХВ"
+			    )
+			)
+		formatString: 0
+		lineageTag: f9d0ce54-1ab8-4fcd-a4ab-0f512c91ee76
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure ShowVisualDep =
+			
+			IF (
+			    ISFILTERED('Vocabulary Main'[Відділ]),
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: e3dd3a98-77ad-4b83-ae39-f4912b506c94
+
+	measure ShowVisualProcess =
+			
+			IF (
+			    ISFILTERED('Vocabulary Main'[Процес]),
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 6e3c1239-81f7-4034-b2bc-af07a138e2fc
+
+	measure ShowVisualEquip =
+			
+			IF (
+			    ISFILTERED('Vocabulary Main'[Обладнання]),
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 246796fc-114a-421c-ba53-1020ed8f0be5
+
+	measure ShowVisualEquipUn =
+			
+			IF (
+			    ISFILTERED('Vocabulary Main'[Одиниця обладнання]),
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: d351dc70-682a-4b2e-a963-944cdbfe7d87
+
+	measure Reuse_- =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Internal / Comercial (1/0)] = "Reuse -"
+			    )
+			)
+		lineageTag: da819a99-60f9-43b0-9bc1-488ff1ae2eb4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TOP_SUM_Value = ```
+			
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER(
+			        TOPN(
+			            15,
+			            SUMMARIZE(
+			                'Vocabulary Main',
+			                'Vocabulary Main'[Одиниця обладнання]
+			            ),
+			            [SUM_Value],
+			            DESC
+			        ),
+			        TRUE()
+			    )
+			)
+			
+			```
+		lineageTag: 98ab98ed-77c0-4570-96ad-fcee390404da
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SUM_Value_STEAM = ```
+			
+			
+			CALCULATE(
+			
+			    SUM(Main[Value]),
+			
+			    FILTER(
+			
+			        'Vocabulary Main',
+			
+			        'Vocabulary Main'[Тип енергоресурсу] = "ПАР"
+			&& 'Vocabulary Main'[Internal / Comercial (1/0)] = "Internal"
+			
+			    )
+			
+			)
+			 
+			```
+		formatString: 0
+		lineageTag: 24f2da10-c123-4cef-94f2-ca07dfcf8d98
+
+	measure Target_Daily_Water =
+			IF(
+			    SUM('Daily Water'[Сумарна]) < SUM('Vocabulary Main'[Таргет]),
+			    0,
+			    1
+			)
+		formatString: 0
+		lineageTag: dfabfe30-bd2d-48ff-8643-253155733224
+
+	measure 'Internal Daily' =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Sum] = 2
+			    )
+			)
+		formatString: 0
+		lineageTag: ba3c4a5f-7338-49a7-94db-8c5b4cff3756
+
+	measure 'Різниця ВОДА' = [SUM_Value_Comm] - [Internal Daily]
+		lineageTag: a2ae7753-50f5-4d1a-8e4e-f82e4f343d73
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure %_Tracking_Water_Units = DIVIDE([SUM_Value],[SUM_Value_Comm])
+		formatString: 0%;-0%;0%
+		lineageTag: 6a372e0d-5e54-443f-b75b-0ac60ff10bb7
+
+	measure SUM_ТЕПЛО_Comm =
+			CALCULATE(
+			    SUM('Main'[Value]),
+			    FILTER('Vocabulary Main',
+			    'Vocabulary Main'[Internal / Comercial (1/0)] = "Commercial" &&
+			        'Vocabulary Main'[Тип енергоресурсу] = "Тепло"
+			    )
+			)
+		lineageTag: 59cd4566-289a-45f1-bba3-3b192ef93e46
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SUM_Value_ТЕПЛО = ```
+			
+			
+			CALCULATE(
+			
+			    SUM(Main[Value]),
+			
+			    FILTER(
+			
+			        'Vocabulary Main',
+			
+			        'Vocabulary Main'[Тип енергоресурсу] = "Тепло"
+			&& 'Vocabulary Main'[Internal / Comercial (1/0)] = "Internal"
+			
+			    )
+			
+			)
+			 
+			```
+		lineageTag: 6d05247d-907e-42f5-93c8-7b573e0cdc25
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Diff_ТЕПЛО = [SUM_ТЕПЛО_Comm] - [SUM_Value_ТЕПЛО]
+		lineageTag: 8cf1b58b-7b0b-49ca-86c0-9235b9ba0343
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SUM_Value_Comm_CAir =
+			CALCULATE(
+			    SUM('Main'[Value]),
+			    FILTER('Vocabulary Main',
+			    'Vocabulary Main'[Internal / Comercial (1/0)] = "Commercial" &&
+			        'Vocabulary Main'[Тип енергоресурсу] = "СП"
+			    ))
+		lineageTag: fef70d3e-ce2d-4a4f-b191-ba820dacce52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Internal_CAir =
+			CALCULATE(
+			    SUM('Main'[Value]),
+			    FILTER('Vocabulary Main',
+			    'Vocabulary Main'[Internal / Comercial (1/0)] = "Internal" &&
+			        'Vocabulary Main'[Тип енергоресурсу] = "СП"
+			    ))
+		lineageTag: 3ddbccca-b116-410d-9068-39b6f7b02b9f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SUM_Value_Comm_STEAM =
+			CALCULATE(
+			    SUM('Main'[Value]),
+			    FILTER('Vocabulary Main',
+			    'Vocabulary Main'[Internal / Comercial (1/0)] = "Commercial" &&
+			        'Vocabulary Main'[Тип енергоресурсу] = "ПАР"
+			    ))
+		lineageTag: d8cc23fa-bded-4769-8cad-2fe82c7be886
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure %_Tracking_STEAM = DIVIDE([SUM_Value_STEAM],[SUM_Value_Comm_STEAM])
+		formatString: 0%;-0%;0%
+		lineageTag: f08a201b-0aad-4426-9ce6-ee485bf22527
+
+	measure Diff_STEAM = [SUM_Value_Comm_STEAM] - [SUM_Value_STEAM]
+		formatString: 0
+		lineageTag: 6ab16be8-32f8-4abd-9b9e-8c6041b92c39
+
+	partition Table_measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [test = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"test", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"test"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Навігація
+

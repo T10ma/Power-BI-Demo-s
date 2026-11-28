@@ -1,0 +1,18 @@
+relationship e3cc1575-b048-4187-bbd5-b54141f9d822
+	joinOnDateBehavior: datePartOnly
+	fromColumn: OverWorking.Date
+	toColumn: LocalDateTable_a9332ec8-a917-4334-b1b1-1f4c7e6716fb.Date
+
+relationship 38106a04-302d-4255-b3f9-8355b25a61d3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar_Month.Date
+	toColumn: LocalDateTable_417557b6-fc7d-4b3d-be63-6fa13675af3a.Date
+
+relationship 013dcd6b-3c89-7f0e-13a0-cf2dea4c2168
+	fromColumn: Vacations.MonthYear
+	toColumn: Calendar_Month.MonthYear
+
+relationship 53f8ab70-5126-0fa9-fd27-c9465b617965
+	fromColumn: OverWorking.MonthYear
+	toColumn: Calendar_Month.MonthYear
+

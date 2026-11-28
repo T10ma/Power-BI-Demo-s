@@ -1,0 +1,54 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: uk-UA
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Final
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'Productivity Fact'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Productivity Plan'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Productivity Plan\AMO'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Productivity Plan\Monthly Volume'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup 'Productivity Plan\Crew Model Data'
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["AMO","Crew Model","Table_Measur","Voc_Line","Monthly Volume","Fact","Plan","ProdPlan_Fact_","Data Folder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table AMO
+ref table Calendar
+ref table DateTableTemplate_67eba311-dd34-4f78-a3ba-ee0b96b575cf
+ref table LocalDateTable_617f1dcb-a179-49ef-a0b8-aca28c381409
+ref table Table_Measur
+ref table Voc_Line
+ref table 'Monthly Volume'
+ref table Plan
+ref table 'Crew Model'
+ref table Fact
+ref table LocalDateTable_dee1693a-70fd-49a1-b837-02479cffffa3
+ref table ProdPlan_Fact_
+
+ref cultureInfo en-US
+

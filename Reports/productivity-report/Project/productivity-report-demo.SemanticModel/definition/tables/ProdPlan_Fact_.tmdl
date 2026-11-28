@@ -1,0 +1,56 @@
+table ProdPlan_Fact_
+	lineageTag: 1300047d-0824-4bd3-b704-6186df1dd4e0
+
+	column 'Prodn Supervisor'
+		dataType: string
+		lineageTag: 7b1de70c-6a8f-4efc-b59d-ee2a31c06ce9
+		summarizeBy: none
+		sourceColumn: Prodn Supervisor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Production Version'
+		dataType: string
+		lineageTag: d385affd-0f75-4b07-84f8-f1b7f3d102bb
+		summarizeBy: none
+		sourceColumn: Production Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Basic start date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8f820ae3-592a-47b2-bc38-936cb705df1d
+		summarizeBy: none
+		sourceColumn: Basic start date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Confirmed quantity (GMEIN)'
+		dataType: double
+		lineageTag: 94e971cf-d9c6-47fe-85ac-27c76cb82150
+		summarizeBy: sum
+		sourceColumn: Confirmed quantity (GMEIN)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ProdPlan_Fact_ = m
+		mode: import
+		queryGroup: 'Productivity Fact'
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "ProdPlan_Fact_", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Prodn Supervisor", type text}, {"Production Version", type text}, {"Basic start date", type date}, {"Confirmed quantity (GMEIN)", type number}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

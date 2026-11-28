@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a753380d0d11d0eec38c",
+  "position": {
+    "x": 919.47812739831147,
+    "y": 382.13353798925556,
+    "z": 13000,
+    "height": 317,
+    "width": 272.413178984862,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Measures Cost",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

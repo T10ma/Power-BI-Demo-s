@@ -1,0 +1,194 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY22SU03",
+      "reportVersionAtImport": {
+        "visual": "1.8.70",
+        "report": "2.0.70",
+        "page": "1.3.70"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1a6d9a8cd6200566bb16",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar"
+              }
+            },
+            "Property": "ForReportFiltering"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "Calendar",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "c"
+                          }
+                        },
+                        "Property": "ForReportFiltering"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "ChicletSlicer1448559807354",
+    "selectionSlicer75918E1108FD45E0B85F2A29F491BBA8"
+  ],
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "ak_logo_whitebox28209758310120203.png",
+          "path": "ak_logo_whitebox28209758310120203.png",
+          "type": "Image"
+        },
+        {
+          "name": "ak_logo_whitebox3260121187727152.png",
+          "path": "ak_logo_whitebox3260121187727152.png",
+          "type": "Image"
+        },
+        {
+          "name": "ak_logo_whitebox42140132139836506.png",
+          "path": "ak_logo_whitebox42140132139836506.png",
+          "type": "Image"
+        },
+        {
+          "name": "ak_logo_whitebox5222532100507182.png",
+          "path": "ak_logo_whitebox5222532100507182.png",
+          "type": "Image"
+        },
+        {
+          "name": "ak_logo_whitebox5833661603203691.png",
+          "path": "ak_logo_whitebox5833661603203691.png",
+          "type": "Image"
+        },
+        {
+          "name": "ak_logo_whitebox6583502383445862.png",
+          "path": "ak_logo_whitebox6583502383445862.png",
+          "type": "Image"
+        },
+        {
+          "name": "ak_logo_whitebox6741663657997471.png",
+          "path": "ak_logo_whitebox6741663657997471.png",
+          "type": "Image"
+        },
+        {
+          "name": "ak_logo_whitebox7376714682322424.png",
+          "path": "ak_logo_whitebox7376714682322424.png",
+          "type": "Image"
+        },
+        {
+          "name": "ak_logo_whitebox8030380304159109.png",
+          "path": "ak_logo_whitebox8030380304159109.png",
+          "type": "Image"
+        },
+        {
+          "name": "BTI_BIG.D-dfbf5b817508595123701911.png",
+          "path": "BTI_BIG.D-dfbf5b817508595123701911.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY22SU03",
+          "path": "BaseThemes/CY22SU03.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9cafa5e68ea63809b916",
+  "position": {
+    "x": 607.44115413819293,
+    "y": 13.427622706513006,
+    "z": 17125,
+    "height": 73.864844343204254,
+    "width": 172.99924069855734,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Alarm Filters",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "eaed5ce3268bd34b500b"
+}

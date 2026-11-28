@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "hr-vacations-overworking-demo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d1f8adf1-e0d1-49d6-84bc-e7c84c1c4d31"
+  }
+}

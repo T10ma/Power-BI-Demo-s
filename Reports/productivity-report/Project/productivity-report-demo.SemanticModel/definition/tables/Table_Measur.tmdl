@@ -1,0 +1,135 @@
+table Table_Measur
+	lineageTag: bd618da7-182d-49ad-9db6-f35a30c54390
+
+	measure P_CF_4_Brigades_Or_> = ```
+			
+			VAR Ratio =
+			    DIVIDE(
+			        SUM('Plan'[People Need]),
+			        SUM('Crew Model'[Value])
+			    )
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    Ratio >= 4, 2,
+			    Ratio >= 3, 1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: b5130753-3c35-4928-bbe7-9907f844a08e
+
+	measure 'P_Brigade Needed' =
+			DIVIDE(
+			        SUM('Plan'[People Need]),
+			        SUM('Crew Model'[Value])
+			    )
+		lineageTag: 48cbcf10-5175-42ee-a7a8-8f2fa89b830d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure P_Capacity_Utilization =
+			DIVIDE(
+			    SUM(Plan[People Need]),
+			    4 * SUM('Crew Model'[Value]),
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 79e4cb2c-0b8b-45d2-ba33-36cff996b5c9
+
+	measure P_Overloaded_MonthLines =
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS(Plan),
+			        FILTER(
+			            Plan,
+			            'Plan'[Work Days] >= 28
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 543c6b3c-9fa3-46d1-9856-b807fb037245
+
+	measure P_Peak_Vs_AVG_Ratio =
+			DIVIDE(
+			    MAX(Plan[People Need]),
+			    AVERAGE(Plan[People Need]),
+			    0
+			)
+		lineageTag: e54d376c-5d4b-4468-8ba7-6d498e7c5552
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure F_Workers_Qty = DISTINCTCOUNT('Fact'[Tab&Name])
+		formatString: 0
+		lineageTag: b125142e-da7d-47b2-aa79-41d60683f8dd
+
+	measure F_People_Actuals_Qty = ```
+			(SUM('Fact'[Години]) / 21) 
+			```
+		lineageTag: 4550edfc-d4ca-4b1a-8d68-6a16f441ddb8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PF_Volume_Var =
+			(
+			    SUM('ProdPlan_Fact_'[Confirmed quantity (GMEIN)])
+			    /
+			    SUM('Monthly Volume'[Volumes])
+			    - 1
+			) * [PF_Total_Diff]
+		formatString: 0.00
+		lineageTag: f7a3eadb-8281-45f0-8d04-325be926a256
+
+	measure PF_Total_Diff = [F_People_Actuals_Qty] - SUM(Plan[People Need])
+		lineageTag: 48903593-de4d-4412-806c-c42f76b1341d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure F_AMO =
+			DIVIDE(
+			    SUM(ProdPlan_Fact_[Confirmed quantity (GMEIN)]),
+			    DISTINCTCOUNT(ProdPlan_Fact_[Basic start date]),
+			    0
+			)
+		formatString: 0
+		lineageTag: 335d3f4d-6a77-44d1-a2fb-fed7a6b10534
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure PF_Perf_Var = [PF_Total_Diff] - [PF_Volume_Var]
+		lineageTag: f6123d19-74b4-4cb9-bccb-9b687e5ab7bc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure F_Shifts =
+			CALCULATE(
+			    SUM('Fact'[Shift]),
+			    FILTER(
+			        'Fact',
+			        'Fact'[Line] <> "ВТК" &&
+			        'Fact'[Line] <> "AM" &&
+			        'Fact'[Line] <> "n/a" &&
+			        'Fact'[Line] <> "фільтромати"
+			    )
+			)
+		lineageTag: 72b83220-bc92-4ea6-81a8-2945a07e1f59
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Table_Measur = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

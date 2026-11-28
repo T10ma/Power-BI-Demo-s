@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "productivity-report-demo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4f1d14d1-84c9-4cc6-b863-0d31255bd7e9"
+  }
+}

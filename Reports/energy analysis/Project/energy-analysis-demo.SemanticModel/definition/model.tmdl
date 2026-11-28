@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: uk-UA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Table_measure","Main","Daily Water","Vocabulary Main","Commercial EE","Teble_measure_EE","Data Folder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Table_measure
+ref table DateTableTemplate_768e1c67-c14a-4f03-a99e-8b9c7f362c44
+ref table Calendar
+ref table LocalDateTable_ebe5ee72-a68a-4536-b0d7-658f3270feab
+ref table Main
+ref table 'Vocabulary Main'
+ref table 'Commercial EE'
+ref table Teble_measure_EE
+ref table LocalDateTable_3eff6e38-4910-410b-97ab-698feb333553
+ref table 'Daily Water'
+
+ref cultureInfo en-US
+

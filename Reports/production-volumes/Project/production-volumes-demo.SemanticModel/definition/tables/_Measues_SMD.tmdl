@@ -1,0 +1,218 @@
+table _Measues_SMD
+	lineageTag: f44d70e1-e457-465b-828e-2bd2d0948a7e
+
+	measure 'Total Stocks BAT S&M' = ```
+			
+			CALCULATE(
+			    SUMX('DiS_Stock', 'DiS_Stock'[Unrestricted]),
+			    'DiS_Stock'[Plant] IN {"UA19", "UA15", "UA20", "UA21", "UA24", "UA23", "UA22", "UA16", "UA25"}
+			)
+			
+			```
+		lineageTag: 39663ae9-5c52-4123-8ea5-21d6d2b9e13b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Forecast Sales' = ```
+			
+			VAR MinDate = MIN('DiS_Demand'[Date])
+			RETURN
+			    CALCULATE(SUM('DiS_Demand'[Value]), 'DiS_Demand'[Date] = MinDate)
+			
+			```
+		formatString: #,0
+		lineageTag: c77a8f3e-84b7-489e-911a-a6e23e83d125
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Forecast AV Daily Sales' = [Total Forecast Sales]/30
+		formatString: #,0.0
+		lineageTag: aec1efad-4305-4c0d-814e-4ee96a0226b7
+
+	measure DOS = ```
+			
+			IF(
+			    ISINSCOPE('BrandName'[Brand Variant]),
+			    IF(
+			        [Forecast AV Daily Sales] = 0 || ISBLANK([Forecast AV Daily Sales]), 
+			        BLANK(), 
+			        CALCULATE(
+			            [Total Stocks BAT S&M] / [Forecast AV Daily Sales], 
+			            FILTER('DiS_Stock', 'DiS_Stock'[Data] = MAX('DiS_Stock'[Data]))
+			        )
+			    ),
+			    BLANK()
+			)
+			
+			```
+		formatString: 0.0
+		lineageTag: b450e11e-daae-4dfb-aece-9cdd5f69f2a6
+
+	measure ShowSKU_Daily = ```
+			
+			IF (
+			    NOT (
+			        ISBLANK([Fact]) &&
+			        ISBLANK([Plan]) &&
+			        ISBLANK([ProdPlan])
+			    ),
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: edd2fdb3-1248-4f54-865b-cdd53d3ec773
+
+	measure ShowSKU_PECO = ```
+			
+			IF (
+			    NOT (
+			        ISBLANK([Fact]) &&
+			        ISBLANK([Static PECO Plan SMD]) &&
+			        ISBLANK([ProdPlan])
+			    ),
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: fa054909-ab79-40f7-8c1d-952d4576d429
+
+	measure 'SNO Plan From Now' =
+			CALCULATE(
+			    SUM('Volume SNO'[Order quantity (GMEIN)]),
+			    FILTER('Volume SNO',
+			        'Volume SNO'[Basic start date] > [CurrentDate]))
+		formatString: #,0
+		lineageTag: f9c9bdf4-35c2-4e21-aaff-fb26082c063e
+
+	measure Visible_BrandVariants_Count = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('BrandName'[MD&Line]),
+			    FILTER(
+			        'BrandName',
+			        'BrandName'[MD&Line] IN VALUES('Plan'[MD&Line]) ||
+			        'BrandName'[MD&Line] IN VALUES('ProdPlan_Fact'[MD&Line])
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: b1e08b47-ce97-416f-8a51-7d598232df8a
+
+	measure Visible_Hits_Count = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('BrandName'[MD&Line]),
+			    FILTER(
+			        'BrandName',
+			        (
+			            'BrandName'[MD&Line] IN VALUES('Plan'[MD&Line]) ||
+			            'BrandName'[MD&Line] IN VALUES('ProdPlan_Fact'[MD&Line])
+			        )
+			        &&
+			        CALCULATE([% SMD Daily]) > 0.9 &&
+			        CALCULATE([% SMD Daily]) < 1.1
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 16ef43df-f491-42b3-9e18-1091f65c26ac
+
+	measure 'Daily C2S' = ```
+			
+			COALESCE(
+			    DIVIDE([Visible_Hits_Count], [Visible_BrandVariants_Count]),
+			    0
+			)
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d93710d1-5924-46a9-8440-0cdecc40304d
+
+	measure '% S2P Daily' = ```
+			
+			VAR ShowForLine = ISINSCOPE('BrandName'[Line]) && NOT ISINSCOPE('BrandName'[Brand Variant])
+			VAR IsTotal = NOT ISINSCOPE('BrandName'[Line])
+			RETURN
+			    IF(
+			        ShowForLine || IsTotal,
+			        [% SMD Daily],
+			        BLANK()
+			    )
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 91d38110-2013-4197-a9e0-490c9625d186
+
+	measure 'Daily C2S ByLine' =
+			
+			COALESCE(
+			    DIVIDE([Visible_Lines_Hits_Count], [Visible_Lines_Count]),
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: aaae7be6-08c4-4cf5-b17d-a59eed1413d1
+
+	measure Visible_Lines_Hits_Count = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('BrandName'[Line]),
+			    FILTER(
+			        'BrandName',
+			        (
+			            'BrandName'[Line] IN VALUES('Plan'[Production Version]) ||
+			            'BrandName'[Line] IN VALUES('ProdPlan_Fact'[Production Version])
+			        )
+			        &&
+			        CALCULATE(
+			            [% SMD Daily],
+			            ALLEXCEPT('BrandName', 'BrandName'[Line])
+			        ) > 0.9 &&
+			        CALCULATE(
+			            [% SMD Daily],
+			            ALLEXCEPT('BrandName', 'BrandName'[Line])
+			        ) < 1.1
+			
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: dc53099e-9a9e-49e2-bfe7-3aafc7db7537
+
+	measure Visible_Lines_Count =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('BrandName'[Line]),
+			    FILTER(
+			        'BrandName',
+			        'BrandName'[Line] IN VALUES('Plan'[Production Version]) ||
+			        'BrandName'[Line] IN VALUES('ProdPlan_Fact'[Production Version])
+			    )
+			)
+		formatString: 0
+		lineageTag: 092bb080-03fd-464c-9027-ee63793918fd
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: feace779-8ab1-4ab2-be16-8b17f7511b9a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measues_SMD = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = b4ba796497be443a840b5ec431bf55d3
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

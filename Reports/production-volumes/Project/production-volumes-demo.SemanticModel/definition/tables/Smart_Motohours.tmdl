@@ -1,0 +1,55 @@
+table Smart_Motohours
+	lineageTag: 1363745a-eaf0-45c7-bd18-301554fae61c
+
+	column Line
+		dataType: string
+		lineageTag: d9d4941e-81c9-4c49-9b51-5b2257f04d0a
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coef_MtHrs
+		dataType: double
+		formatString: 0
+		lineageTag: 93e3b9c3-5a8e-4083-bc7a-53d8f265580a
+		summarizeBy: average
+		sourceColumn: Coef_MtHrs
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Coef_Manual
+		dataType: double
+		formatString: 0
+		lineageTag: 35ccdb31-cb82-47c4-82b8-3b2267a17aa6
+		summarizeBy: sum
+		sourceColumn: Coef_Manual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coef
+		dataType: double
+		formatString: 0
+		lineageTag: 85c0a6a3-59ad-4c9e-9947-064df83c3135
+		summarizeBy: sum
+		sourceColumn: Coef
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Smart_Motohours = m
+		mode: import
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Smart_Motohours", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Line", type text}, {"Coef_MtHrs", type number}, {"Coef_Manual", type number}, {"Coef", type number}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

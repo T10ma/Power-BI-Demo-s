@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "323ce5f6d36f374ae590",
+  "position": {
+    "x": 1096.1194029850747,
+    "y": 89.552238805970148,
+    "z": 1000,
+    "height": 50.149253731343279,
+    "width": 183.58208955223881,
+    "tabOrder": 8000
+  },
+  "visualGroup": {
+    "displayName": "SMD",
+    "groupMode": "ScaleMode"
+  }
+}

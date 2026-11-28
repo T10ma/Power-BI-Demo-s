@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "5a2efbbcd995e6ab7990",
+  "position": {
+    "x": 40,
+    "y": 100,
+    "z": 6000,
+    "height": 70.030395136778111,
+    "width": 920,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Slicers SMD",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

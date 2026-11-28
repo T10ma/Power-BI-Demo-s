@@ -1,0 +1,342 @@
+table Teble_measure_EE
+	lineageTag: 94018b08-c954-413a-aae3-be5b65de2d67
+
+	measure %_Cons_EE = DIVIDE([SUM_Value],[Commercial_Value_EE])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e1a7b800-56fe-4012-9cc7-f3b4fbad3233
+
+	measure Cost_Internal_EE =
+			CALCULATE(
+			    SUM('Main'[Cost relevant EE]),
+			    FILTER(
+			        'Vocabulary Main',
+			        'Vocabulary Main'[Процес] <> "Solar Energy"
+			    )
+			)
+		formatString: #,0.00\ "₴";-#,0.00\ "₴";#,0.00\ "₴"
+		lineageTag: 02cd9cbf-234a-4d85-a6f8-6f676d55069e
+
+		annotation PBI_FormatHint = {"currencyCulture":"uk-UA"}
+
+	measure Commercial_Value_EE =
+			CALCULATE(
+			    SUM('Commercial EE'[Value]),
+			    FILTER('Commercial EE',
+			        'Commercial EE'[Name] = "P00EC01"
+			    )
+			)
+		formatString: 0.0
+		lineageTag: 8ecfc137-7b79-41a6-953b-fbc0f83dd69f
+
+	measure Diff_Cons_EE = [Commercial_Value_EE] - [SUM_Value]
+		formatString: 0.0
+		lineageTag: b9d394ec-efb0-4e63-b9a1-2ff964a12aed
+
+	measure AVG_Price_kW*h = AVERAGE('Main'[Price EE])
+		lineageTag: 71067297-6b9a-4933-9c6e-3c73eb91627c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure tariff_OCP = 0.74291
+		lineageTag: ce588977-09f1-4da9-9a1c-81e214a9f9f5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure tariff_rozpodil = 0.6407
+		lineageTag: 71ebaa60-3755-4244-8aaa-79973e9aff64
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Weighted_AVG_Price = ```
+			
+			DIVIDE(
+			    SUMX('Main', 'Main'[Price relevant EE] * 'Main'[Value]),
+			    SUM('Main'[Value])
+			)
+			
+			```
+		formatString: #,0.00\ "₴";-#,0.00\ "₴";#,0.00\ "₴"
+		lineageTag: a7a145d9-d92e-40f6-a6e2-816cb28dba11
+
+		annotation PBI_FormatHint = {"currencyCulture":"uk-UA"}
+
+	measure 'Solar Energy' =
+			CALCULATE(SUM('Main'[Value]),
+			'Vocabulary Main'[Процес]= "Solar Energy")
+		formatString: 0
+		lineageTag: e80b4cc1-ba40-4913-a632-99b61c22f5d6
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Відсоток покриття' = DIVIDE([Solar1],[SUM_Value])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: abdc12b0-0fb7-4105-9f78-824857127c4d
+
+	measure 'Internal 2' = [Solar Energy]/([Solar Energy]+[Commercial_Value_EE])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b31d3d4f-522e-49ea-90c5-0d5099091893
+
+	measure tariff_rozpodil_2 = 3.09391
+		lineageTag: 4691c2d5-82de-436e-ae91-9e4b4950ac6b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% TOP 15' = ```
+			
+			DIVIDE(
+			    CALCULATE(
+			        [SUM_Value],
+			        KEEPFILTERS(
+			            TOPN(
+			                15,
+			                FILTER(
+			                    ALLSELECTED('Vocabulary Main'),
+			                    'Vocabulary Main'[Процес] <> "Solar Energy"
+			                ),
+			                [SUM_Value],
+			                DESC
+			            )
+			        )
+			    ),
+			    CALCULATE(
+			        [SUM_Value],
+			        ALLEXCEPT(
+			            'Vocabulary Main',
+			            'Vocabulary Main'[Тип енергоресурсу]
+			        ),
+			        ALL('Main'[Time])
+			    )
+			)
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3e732e2e-2728-43b3-b204-1ef850c6133b
+
+	measure Static_Sum_Value = ```
+			
+			CALCULATE(
+			    [SUM_Value],
+			    ALLEXCEPT(
+			        'Vocabulary Main',
+			        'Vocabulary Main'[Тип енергоресурсу]
+			    ),
+			    ALL('Main'[Time])
+			)
+			
+			```
+		lineageTag: 76222472-5e02-45ab-945b-353872968d11
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cost_Solar_Energy_EE =
+			CALCULATE(
+			    SUM('Main'[Cost relevant EE]),
+			    FILTER(
+			        'Vocabulary Main',
+			        'Vocabulary Main'[Процес] = "Solar Energy"
+			    )
+			)
+		formatString: #,0.00\ "₴";-#,0.00\ "₴";#,0.00\ "₴"
+		lineageTag: c75d0297-d64d-46f3-9968-a7ced94d6798
+
+		annotation PBI_FormatHint = {"currencyCulture":"uk-UA"}
+
+	measure Diesel_Energy =
+			CALCULATE(SUM('Main'[Value]),
+			'Vocabulary Main'[Процес]= "Виробництво")
+		lineageTag: a3c6a286-d3c5-4d5c-be9a-06082f64fc51
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Internal 3' = [Diesel_Energy]/([Solar Energy]+[Commercial_Value_EE]+[Diesel_Energy])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ab4251f6-791e-4564-bac7-bc45acd98740
+
+	measure DG1 =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Підтип енергоресурсу] = "ДГ-1"
+			    )
+			)
+		lineageTag: 9b71650d-b7c7-451f-8a49-ab33c809df1a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DG2 =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Підтип енергоресурсу] = "ДГ-2"
+			    )
+			)
+		lineageTag: c94d5330-e9d7-40e1-abd4-ee1bb18c475c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DG3 =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Підтип енергоресурсу] = "ДГ-3"
+			    )
+			)
+		lineageTag: 0f721279-3ed5-4704-8078-ac107843047b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DG4 =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Підтип енергоресурсу] = "ДГ-4"
+			    )
+			)
+		lineageTag: 3bc47aea-5673-4da2-8e50-fd7d42c788ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cost_Diesel_Energy_EE =
+			CALCULATE(
+			    SUM('Main'[Cost relevant EE]),
+			    FILTER(
+			        'Vocabulary Main',
+			        'Vocabulary Main'[Процес] = "Diesel Energy"
+			    )
+			)
+		lineageTag: f0b90ba9-295d-47da-9c2b-5b62dd235903
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Solar = [Solar1]-[Solar Export]
+		lineageTag: b0fc623e-47d8-4ce9-bcfc-90a135478540
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ТП =
+			CALCULATE(
+			    CALCULATE(
+			        SUM(Main[Value]),
+			        FILTER(
+			            'Main',
+			            'Main'[Value] >= 0
+			        )
+			    ),
+			    FILTER(
+			        'Vocabulary Main',
+			        'Vocabulary Main'[Процес] = "Solar Energy"
+			    )
+			)
+		lineageTag: b9a06027-d94b-44d6-964a-1b40589645bf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ДГУ =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Процес] = "Diesel Energy"
+			    ))
+		lineageTag: 99957579-b664-40c9-8732-805fbba791da
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DG5 =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Підтип енергоресурсу] = "ДГ-5"
+			    ))
+		lineageTag: e79ea150-cade-48ac-acd2-5f3ea92acc12
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Solar Export' =
+			-CALCULATE(
+			    CALCULATE(
+			        SUM(Main[Value]),
+			        FILTER(
+			            'Main',
+			            'Main'[Value] <= 0
+			        )
+			    ),
+			    FILTER(
+			        'Vocabulary Main',
+			        'Vocabulary Main'[Процес] = "Solar Energy"
+			    )
+			)
+		lineageTag: 47c42516-1341-4586-9bfe-823efd5f1164
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Solar1 =
+			CALCULATE(
+			    SUM(Main[Value]),
+			    FILTER('Vocabulary Main',
+			        'Vocabulary Main'[Процес] = "Solar Energy"
+			    ))
+		lineageTag: 814eb78c-084a-465b-a9b4-bf9125629b01
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Підсумок Спожито кВт' = [ТП]+[ДГУ]+[Solar]
+		lineageTag: 98af0fba-0a8c-4dda-9662-0426acbc5a9a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure VAR =
+			
+			
+			CALCULATE(
+			
+			    SUM(Main[Value]),
+			
+			    FILTER(
+			
+			        'Vocabulary Main',
+			
+			        'Vocabulary Main'[Impact on production (1/0)] = "Yes"
+			&& 'Vocabulary Main'[Internal / Comercial (1/0)] = "Internal"
+			
+			    )
+			
+			)
+		lineageTag: 41966983-5251-4237-96a5-1c0daeff38a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure FIX =
+			
+			
+			CALCULATE(
+			
+			    SUM(Main[Value]),
+			
+			    FILTER(
+			
+			        'Vocabulary Main',
+			
+			        'Vocabulary Main'[Impact on production (1/0)] = "No"
+			&& 'Vocabulary Main'[Internal / Comercial (1/0)] = "Internal"
+			
+			    )
+			
+			)
+		lineageTag: 5ff98f69-575f-4203-beac-3c0e9ba21f16
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Teble_measure_EE = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Навігація
+

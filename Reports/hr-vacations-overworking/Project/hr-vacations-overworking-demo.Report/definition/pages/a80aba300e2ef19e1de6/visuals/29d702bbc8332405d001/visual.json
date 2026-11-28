@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "29d702bbc8332405d001",
+  "position": {
+    "x": 7,
+    "y": 110,
+    "z": 3000,
+    "height": 48,
+    "width": 153.49999999999986,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "Balance Overtime",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "ad4b916bce9eed43b243"
+}

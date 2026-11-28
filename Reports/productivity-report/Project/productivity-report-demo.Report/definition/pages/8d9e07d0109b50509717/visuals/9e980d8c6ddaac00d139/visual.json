@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9e980d8c6ddaac00d139",
+  "position": {
+    "x": 799.69811320754707,
+    "y": 80,
+    "z": 1000,
+    "height": 640.50526315789466,
+    "width": 480.63872889771608,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Side Pane Visual",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

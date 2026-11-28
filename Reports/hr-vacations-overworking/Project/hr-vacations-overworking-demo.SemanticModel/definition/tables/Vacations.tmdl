@@ -1,0 +1,76 @@
+table Vacations
+	lineageTag: e6fc4add-48a8-42a5-850d-22bc9b99f8cf
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 810b49c0-ef56-4f79-b5ba-301c99e51490
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column ПІБ
+		dataType: string
+		lineageTag: 8f8ead6a-0b6e-4b16-aa1e-904443c2959d
+		summarizeBy: none
+		sourceColumn: ПІБ
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Лінійний керівник'
+		dataType: string
+		lineageTag: 05fa54ce-b417-4909-abe5-d8d5b524a150
+		summarizeBy: none
+		sourceColumn: Лінійний керівник
+
+		annotation SummarizationSetBy = Automatic
+
+	column Відділ
+		dataType: string
+		lineageTag: 8db01f05-09d7-4ff3-887e-717c16926550
+		summarizeBy: none
+		sourceColumn: Відділ
+
+		annotation SummarizationSetBy = Automatic
+
+	column Відпусток
+		dataType: double
+		formatString: 0
+		lineageTag: e804d580-3a33-4370-9dda-d6593350710b
+		summarizeBy: sum
+		sourceColumn: Відпусток
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear = 'Vacations'[Year] & "." & 'Vacations'[Month]
+		lineageTag: 1ee9729e-393f-40c7-b6d3-eb33edc476b8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 062f25ff-18f2-49d6-a023-6136efdbc4de
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Vacations = m
+		mode: import
+		queryGroup: Vacations
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Vacations", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Year", Int64.Type}, {"Months", type text}, {"ПІБ", type text}, {"Лінійний керівник", type text}, {"Відділ", type text}, {"Відпусток", type number}}, "en-US"),
+				  #"Renamed columns" = Table.RenameColumns(#"Changed column type", {{"Months", "Month"}})
+				in
+				 #"Renamed columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

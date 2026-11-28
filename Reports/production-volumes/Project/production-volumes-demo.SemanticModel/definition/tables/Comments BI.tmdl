@@ -1,0 +1,65 @@
+table 'Comments BI'
+	lineageTag: d70c9ed5-3af3-4210-8987-72ec8d5358a5
+
+	column User
+		dataType: string
+		lineageTag: f8e275e0-cc9f-4030-a68d-d767b2fba1ab
+		summarizeBy: none
+		sourceColumn: User
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comment
+		dataType: string
+		lineageTag: 9f9d85c7-650a-4c2f-a5b0-43b9185d096e
+		summarizeBy: none
+		sourceColumn: Comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 80d81ddb-1387-4c72-a2ce-52802238a2d3
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProdPeriod = ```
+			
+			IF(
+			    DAY('Comments BI'[Date]) <= 14, 
+			    FORMAT(MONTH('Comments BI'[Date]), "00") & ".1", 
+			    FORMAT(MONTH('Comments BI'[Date]), "00") & ".2"
+			)
+			```
+		lineageTag: 30699c16-4a4a-486c-8a0b-1d702a4ce84b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MD&Line
+		dataType: string
+		lineageTag: 1f224aa7-3b67-4136-8d17-d523bdf8c436
+		summarizeBy: none
+		sourceColumn: MD&Line
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Comments BI' = m
+		mode: import
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Comments BI", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"User", type text}, {"MD&Line", type text}, {"Comment", type text}, {"Date", type date}, {"ProdPeriod", type number}}, "en-US"),
+				  #"Removed columns" = Table.RemoveColumns(#"Changed column type", {"ProdPeriod"})
+				in
+				 #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

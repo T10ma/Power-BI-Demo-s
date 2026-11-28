@@ -1,0 +1,30 @@
+relationship eaaa7cc6-0afa-4813-a8ab-b2dddfc48f72
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_ebe5ee72-a68a-4536-b0d7-658f3270feab.Date
+
+relationship f561f3a3-152f-4331-8ffd-817b3bd2a204
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Main.DateTime
+	toColumn: LocalDateTable_3eff6e38-4910-410b-97ab-698feb333553.Date
+
+relationship e79c699d-4b2d-0025-0b43-4609d7fbb8cb
+	fromColumn: 'Commercial EE'.Дата
+	toColumn: Calendar.Date
+
+relationship AutoDetected_13d3229d-71a3-4b88-afca-1bbb98231c92
+	fromColumn: Main.Лічильник
+	toColumn: 'Vocabulary Main'.Лічильник
+
+relationship AutoDetected_e7ed0756-2271-4e56-9377-ed32ff0346cb
+	fromColumn: 'Daily Water'.Лічильник
+	toColumn: 'Vocabulary Main'.Лічильник
+
+relationship b3658c63-2e48-5514-0058-81438445b03f
+	fromColumn: Main.Date
+	toColumn: Calendar.Date
+
+relationship bb9c88b4-1f5b-dc90-6b08-66456e6cce32
+	fromColumn: 'Daily Water'.Date
+	toColumn: Calendar.Date
+

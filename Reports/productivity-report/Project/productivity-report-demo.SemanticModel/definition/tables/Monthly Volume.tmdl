@@ -1,0 +1,49 @@
+table 'Monthly Volume'
+	lineageTag: 78211a64-821e-4d35-9f5f-cb1094e70108
+
+	column Line
+		dataType: string
+		lineageTag: 43ef6af0-330e-4223-ada8-9bc35adb10ad
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1dca2670-e114-481c-8beb-91e8abf7ebcd
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Volumes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 195ad613-fd2a-4407-b914-af733ca472cb
+		summarizeBy: sum
+		sourceColumn: Volumes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition 'Monthly Volume' = m
+		mode: import
+		queryGroup: 'Productivity Plan\Monthly Volume'
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Monthly Volume", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Line", type text}, {"Date", type date}, {"Volumes", Int64.Type}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

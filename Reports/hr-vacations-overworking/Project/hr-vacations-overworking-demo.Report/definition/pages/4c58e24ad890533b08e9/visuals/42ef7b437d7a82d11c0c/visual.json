@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "42ef7b437d7a82d11c0c",
+  "position": {
+    "x": 0,
+    "y": 96,
+    "z": 5000,
+    "height": 224,
+    "width": 840,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "Measure Box",
+    "groupMode": "ScaleMode"
+  }
+}

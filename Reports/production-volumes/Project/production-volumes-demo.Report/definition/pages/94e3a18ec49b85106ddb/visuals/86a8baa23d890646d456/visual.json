@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "86a8baa23d890646d456",
+  "position": {
+    "x": 1088,
+    "y": 88,
+    "z": 10000,
+    "height": 64.40251572327044,
+    "width": 189.49201741654571,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "FMD MtHrs",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

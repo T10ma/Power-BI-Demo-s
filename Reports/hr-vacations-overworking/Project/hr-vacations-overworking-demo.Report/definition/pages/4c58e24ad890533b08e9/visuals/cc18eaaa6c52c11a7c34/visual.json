@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "cc18eaaa6c52c11a7c34",
+  "position": {
+    "x": 448,
+    "y": 344,
+    "z": 1000,
+    "height": 376.49484536082468,
+    "width": 392.24742268041228,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Column Chart",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,90 @@
+table Monthly
+	lineageTag: 4a61733c-eedb-439b-a7f9-738614e33b3f
+
+	column Line
+		dataType: string
+		lineageTag: 03779fea-258c-4fca-b88d-e9abf4c830d2
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 386ee3b7-54d7-43d0-b92b-e00da0cbd805
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Volumes
+		dataType: double
+		formatString: #,0
+		lineageTag: 16367c6f-eded-434a-9b5e-ca605892aaa8
+		summarizeBy: sum
+		sourceColumn: Volumes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Brand Variant'
+		dataType: string
+		lineageTag: d64f226e-4599-4055-89f8-9166d7f51990
+		summarizeBy: none
+		sourceColumn: Brand Variant
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Confirmed'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5a2a1de5-ced7-410c-bc4e-5c2e626b71c2
+		summarizeBy: none
+		sourceColumn: Is Confirmed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Key For Monthly'
+		dataType: string
+		lineageTag: eaa206e3-6033-4894-add2-4808169f957b
+		summarizeBy: none
+		sourceColumn: Key For Monthly
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Key For FMD'
+		dataType: string
+		lineageTag: 31f1ba05-e3dc-4fd4-8170-38b48bf25f2b
+		summarizeBy: none
+		sourceColumn: Key For FMD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supervisor
+		dataType: string
+		lineageTag: 6544df95-10e9-4a31-9218-d35f448338de
+		summarizeBy: none
+		sourceColumn: Supervisor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Monthly = m
+		mode: import
+		queryGroup: Monthly
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Monthly", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Line", type text}, {"Date", type date}, {"Volumes", type number}, {"Brand Variant", type text}, {"Is Confirmed", type logical}, {"Key For Monthly", type text}, {"Key For FMD", type text}, {"Supervisor", type text}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

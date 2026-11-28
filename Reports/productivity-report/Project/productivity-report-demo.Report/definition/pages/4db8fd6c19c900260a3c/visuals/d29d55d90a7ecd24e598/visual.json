@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "d29d55d90a7ecd24e598",
+  "position": {
+    "x": 8,
+    "y": 216,
+    "z": 0,
+    "height": 488.00000000000006,
+    "width": 544,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Monthly Volume"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Monthly Volume.Date",
+              "nativeQueryRef": "Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Monthly Volume"
+                    }
+                  },
+                  "Property": "Line"
+                }
+              },
+              "queryRef": "Monthly Volume.Line",
+              "nativeQueryRef": "Line"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Monthly Volume"
+                        }
+                      },
+                      "Property": "Volumes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Monthly Volume.Volumes)",
+              "nativeQueryRef": "Sum of Volumes"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,98 @@
+table Plan
+	lineageTag: abaee276-84f3-4708-bc01-2f2be91b96bf
+
+	column Line
+		dataType: string
+		lineageTag: 82fe240c-d3a2-4840-b0b6-497993372c85
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 52dc5a81-70db-48d9-bd5e-77aa0a5d8149
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 4e6abaa0-4668-4869-b7da-a6570bec4858
+			defaultHierarchy: LocalDateTable_dee1693a-70fd-49a1-b837-02479cffffa3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Work Days'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 51fe2b20-df96-40e7-93aa-cc3f34748fdf
+		summarizeBy: sum
+		sourceColumn: Work Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'People Need'
+		dataType: double
+		lineageTag: b6e77eab-332d-4404-99e3-1da1e10cb37b
+		summarizeBy: sum
+		sourceColumn: People Need
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Human Hours'
+		dataType: double
+		lineageTag: 1ca9db6e-1a6e-4449-9cae-068d608b0114
+		summarizeBy: sum
+		sourceColumn: Human Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CPMH
+		dataType: double
+		lineageTag: 1ee8d46b-b9eb-4e4b-84c3-79a9f1f7146b
+		summarizeBy: sum
+		sourceColumn: CPMH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Standart, d'
+		dataType: int64
+		lineageTag: f7b75eda-457d-4c89-a1f9-0610c061e903
+		summarizeBy: sum
+		sourceColumn: Standart, d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Month_Year = FORMAT(Plan[Date], "mmm.yyyy")
+		lineageTag: 32aba41a-322e-4927-85c5-00196c4d26fc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Plan = m
+		mode: import
+		queryGroup: Final
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Plan", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Line", type text}, {"Date", type date}, {"Work Days", type number}, {"People Need", type number}, {"Human Hours", type number}, {"CPMH", type number}, {"Standart, d", Int64.Type}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

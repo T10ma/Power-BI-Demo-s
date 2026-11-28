@@ -1,0 +1,58 @@
+table Line_Alt
+	lineageTag: 7fa30ffb-cc66-4580-a37b-bacd09e77670
+
+	column Structure
+		dataType: string
+		lineageTag: 64a50054-0dfb-46b5-9130-a37b037ff50a
+		summarizeBy: none
+		sourceColumn: Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		lineageTag: 8fb05258-65bb-43fb-b665-bca8c64c38cf
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line alt'
+		dataType: string
+		lineageTag: f7d30dd5-77e8-4af4-81ca-e0d2514a4a94
+		summarizeBy: none
+		sourceColumn: Line alt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 351e7160-797d-434a-ad8f-58c14dce0294
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line_AMO = [Line] & " (" & LOOKUPVALUE('AMO'[AMO, TH], 'AMO'[Line],'Line_Alt'[Line]) & ")"
+		lineageTag: 546d8f6c-0ce1-4d0d-b743-42d5da0dc2c3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Line_Alt = m
+		mode: import
+		queryGroup: Vocabulary
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Line_Alt", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Structure", type text}, {"Line", type text}, {"Line alt", type text}, {"Department", type text}, {"Line_AMO", type text}}, "en-US"),
+				  #"Removed columns" = Table.RemoveColumns(#"Changed column type", {"Line_AMO"})
+				in
+				 #"Removed columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

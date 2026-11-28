@@ -1,0 +1,119 @@
+table Calendar
+	lineageTag: c9512001-45f0-417a-8153-9af573208047
+
+	column Date
+		formatString: Short Date
+		lineageTag: 1e606f08-3880-42d0-b5d3-b7b2029d6373
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 0bf8b936-4785-4767-8220-d691448ab4fe
+			defaultHierarchy: LocalDateTable_617f1dcb-a179-49ef-a0b8-aca28c381409.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Year = FORMAT('Calendar'[Date], "mmm.yyyy")
+		lineageTag: 04d0eac8-4934-4208-8c47-0f867d2b613a
+		summarizeBy: none
+		sortByColumn: Month_Year_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Year_Sort = FORMAT('Calendar'[Date], "yyyy.mm")
+		lineageTag: 11e8c788-8d44-4ee0-ae2f-21177176dcad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week = WEEKNUM('Calendar'[Date], 2)
+		formatString: 0
+		lineageTag: fe5f2e65-cdf7-408a-8453-3289ee9564f0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week K' = "W" & " " & 'Calendar'[Week]
+		lineageTag: 519ac384-7caf-4879-99af-1704018a11ff
+		summarizeBy: none
+		sortByColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = DAY('Calendar'[Date])
+		formatString: 0
+		lineageTag: a78f71dd-d342-4071-affe-6fcd425e4309
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaySort = ```
+			YEAR('Calendar'[Date]) * 10000
+			        + MONTH('Calendar'[Date]) * 100
+			        + DAY('Calendar'[Date])
+			
+			```
+		formatString: 0
+		lineageTag: 76443b14-2bb3-40c8-946b-026bb0113ee1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateLabel = FORMAT('Calendar'[Date], "d")
+		lineageTag: e1b611cc-1f2b-4e65-9f6c-9c223535b7ca
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateText = FORMAT('Calendar'[Date], "d.MMM.yy")
+		lineageTag: 35333c60-82b5-4caf-9cdc-7b009266d501
+		summarizeBy: none
+		sortByColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Key_For_AMO = 1
+		formatString: 0
+		lineageTag: bc5f0c32-bc55-4dcf-a525-93e2f2cc03b8
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Week K Hierarchy'
+		lineageTag: 1015713a-b234-49eb-b2da-ed54c8dbe152
+
+		level 'Week K'
+			lineageTag: 9774fa67-e27a-4c38-acc8-e25f47f07f56
+			column: 'Week K'
+
+		level Day
+			lineageTag: 1bbbc3f7-5d72-45fd-9528-e4017a1926c0
+			column: Day
+
+		level DateText
+			lineageTag: ba48a63f-1680-48dd-86d6-7338e4eaecac
+			column: DateText
+
+	hierarchy 'Month_Year Hierarchy'
+		lineageTag: c6455e7b-0c92-4f52-8e8d-d9d8417441b2
+
+		level Month_Year
+			lineageTag: f46c5146-c073-43a8-9455-13b6b7756459
+			column: Month_Year
+
+		level 'Week K'
+			lineageTag: 553fcf7e-4252-4428-b250-7e582757f360
+			column: 'Week K'
+
+		level DateText
+			lineageTag: 75ec4dd1-3ade-40f7-b3d7-ba497fef2d34
+			column: DateText
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDARAUTO()
+
+	annotation PBI_Id = 5bcc71817802474783be101a62e85a80
+

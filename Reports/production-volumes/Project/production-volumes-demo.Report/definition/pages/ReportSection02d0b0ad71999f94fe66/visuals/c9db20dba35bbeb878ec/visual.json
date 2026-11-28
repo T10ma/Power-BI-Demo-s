@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c9db20dba35bbeb878ec",
+  "position": {
+    "x": 805.07462686567158,
+    "y": 0,
+    "z": 17062,
+    "height": 100.29850746268656,
+    "width": 464.77611940298505,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "Time Filters",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "eaed5ce3268bd34b500b"
+}

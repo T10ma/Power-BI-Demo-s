@@ -1,0 +1,109 @@
+table 'Finance Plan'
+	lineageTag: af00af3a-60ae-4630-84b3-fa2bb5db8b36
+
+	column Plant
+		dataType: string
+		lineageTag: 408b07d9-4d9b-411c-a78c-ee5efd97bbe1
+		summarizeBy: none
+		sourceColumn: Plant
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prodn Supervisor'
+		dataType: string
+		lineageTag: 3387b728-6387-4c6b-9d48-8fd95b3ceaa8
+		summarizeBy: none
+		sourceColumn: Prodn Supervisor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Production Version'
+		dataType: string
+		lineageTag: 0cfd1208-c295-4320-a2c4-718054352dfc
+		summarizeBy: none
+		sourceColumn: Production Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: d7033586-bb41-41ef-9c3f-7808e67b25e6
+		summarizeBy: sum
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Material description'
+		dataType: string
+		lineageTag: bae9c3ee-e8ff-4364-b27a-3f27b803b5a1
+		summarizeBy: none
+		sourceColumn: Material description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Material Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4844c78a-d144-4ca5-8b5b-a955ea2017d0
+		summarizeBy: sum
+		sourceColumn: Material Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Basic start date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 596b2b92-8cbb-41c8-9ba7-1f512b01bfef
+		summarizeBy: none
+		sourceColumn: Basic start date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Order quantity (GMEIN)'
+		dataType: double
+		formatString: 0
+		lineageTag: 3879dc50-9e28-45e5-9176-9763a41c7a3e
+		summarizeBy: sum
+		sourceColumn: Order quantity (GMEIN)
+
+		annotation SummarizationSetBy = Automatic
+
+	column MD&Line = [Brand1] & " " & [Production Version]
+		lineageTag: 77f554f4-52d0-49ec-9ef5-63a1bf0268ed
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description = [Material Number] & [Production Version]
+		lineageTag: 7f67ad80-1b74-4c66-ab9d-165e97e59181
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand1
+		dataType: string
+		lineageTag: e799dac8-d921-4f2c-8dee-b7f3ef6a9290
+		summarizeBy: none
+		sourceColumn: Brand1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Finance Plan' = m
+		mode: import
+		queryGroup: Plan/Fact
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Finance Plan", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Plant", type text}, {"Prodn Supervisor", type text}, {"Production Version", type text}, {"Order", Int64.Type}, {"Material description", type text}, {"Material Number", Int64.Type}, {"Basic start date", type date}, {"Order quantity (GMEIN)", type number}, {"Brand1", type text}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

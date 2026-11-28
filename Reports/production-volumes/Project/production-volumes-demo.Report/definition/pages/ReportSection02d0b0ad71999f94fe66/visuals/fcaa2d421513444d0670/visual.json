@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "fcaa2d421513444d0670",
+  "position": {
+    "x": 136.11990853978162,
+    "y": 187.01922039486666,
+    "z": 15000,
+    "height": 168,
+    "width": 320,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Gauge",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "b32b650e321e54ba5924"
+}

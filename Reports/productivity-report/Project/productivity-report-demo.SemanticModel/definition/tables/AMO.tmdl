@@ -1,0 +1,44 @@
+table AMO
+	lineageTag: df015756-c239-48c0-8f6a-2632824d90f9
+
+	column Line
+		dataType: string
+		lineageTag: f1acc7fe-f564-4730-89b1-947062b80180
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AMO, TH'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8cdfa00d-a25e-4b5d-9909-cdcdfdf60b56
+		summarizeBy: sum
+		sourceColumn: AMO, TH
+
+		annotation SummarizationSetBy = Automatic
+
+	column Key_For_Calendar = 1
+		formatString: 0
+		lineageTag: b7a1331a-b78e-4b04-a315-4fb3d4810ba3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AMO = m
+		mode: import
+		queryGroup: 'Productivity Plan\AMO'
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "AMO", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Line", type text}, {"AMO, TH", Int64.Type}, {"Key_For_Calendar", Int64.Type}}, "en-US"),
+				  #"Removed columns" = Table.RemoveColumns(#"Changed column type", {"Key_For_Calendar"})
+				in
+				 #"Removed columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

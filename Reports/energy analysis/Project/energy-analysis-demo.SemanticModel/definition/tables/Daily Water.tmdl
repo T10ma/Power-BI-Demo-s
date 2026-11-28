@@ -1,0 +1,71 @@
+table 'Daily Water'
+	lineageTag: e5f239f1-b5b6-480f-9ad5-2d113af7330a
+
+	column 'Тип енергоресурсу'
+		dataType: string
+		lineageTag: 88faf4e5-6dad-49ab-872f-de0bd07148a6
+		summarizeBy: none
+		sourceColumn: Тип енергоресурсу
+
+		annotation SummarizationSetBy = Automatic
+
+	column Лічильник
+		dataType: string
+		lineageTag: 54116399-f77a-4d05-b8e0-c4fb0860cc89
+		summarizeBy: none
+		sourceColumn: Лічильник
+
+		annotation SummarizationSetBy = Automatic
+
+	column Сумарна
+		dataType: double
+		formatString: 0
+		lineageTag: 6c37df85-cd00-4aec-b15a-f28764694ee1
+		summarizeBy: sum
+		sourceColumn: Сумарна
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Од. виміру'
+		dataType: string
+		lineageTag: fa452b6d-55a9-466c-8733-d48ff6cdc288
+		summarizeBy: none
+		sourceColumn: Од. виміру
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 3895deac-2f58-4925-af44-89fa4ecdadf7
+		summarizeBy: sum
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8b8b02c7-6f11-44a9-9ae4-82a8c88a05e5
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Daily Water' = m
+		mode: import
+		source =
+				let
+				 Source = Excel.Workbook(File.Contents(#"Data Folder"), null, true),
+				  Navigation = Source{[Item = "Daily Water", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Тип енергоресурсу", type text}, {"Date", type date}, {"Лічильник", type text}, {"Сумарна", type number}, {"Од. виміру", type text}, {"Index", Int64.Type}}, "en-US")
+				in
+				 #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
